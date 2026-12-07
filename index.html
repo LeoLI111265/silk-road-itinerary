@@ -206,6 +206,8 @@ svg.ico{width:1.1em;height:1.1em;vertical-align:-.18em;flex:none}
 .tab.tm-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--indigo-2),var(--indigo));color:var(--gold-3);box-shadow:0 1px 2px rgba(16,20,47,.3),0 6px 16px -6px rgba(16,20,47,.55)}
 .tab.tm-tab[aria-selected="true"]::before,.tab.tm-tab[aria-selected="true"]::after{background:var(--gold-2)}
 .tab:focus-visible{outline-offset:-2px;border-radius:var(--r-pill)}
+.tab-ico,.tab-short{display:none}
+.stop-list{display:none}
 
 /* ---------- Panels ---------- */
 main{padding:48px 0 40px}
@@ -716,33 +718,54 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
 
   /* route map: fit the screen width (no sideways panning); labels and Day pills are scaled up so they stay readable at phone width */
   .route-map{min-width:0}
-  .route-map .lbl{font-size:29px;stroke-width:9px}
-  .route-map .lbl-en{font-size:21px;stroke-width:6px;fill:var(--ink-2);transform:translateY(6px)}
+  .route-map .lbl{font-size:31px;font-weight:700;stroke-width:10px}
+  .route-map .lbl-en{display:none}
+  .route-map path[stroke="#a2462a"]{stroke-width:3.6}
+  .route-map path[stroke="#0f6b69"]{stroke-width:3.4}
   .route-map .leg{display:none} /* phone map keeps transport icons only; durations live in the daily cards */
-  .route-map .daypill-t{font-size:23px}
+  .route-map .daypill-t{font-size:20px}
   .route-map .lbl-date{font-size:20px}
   .route-map .lbl-tm{font-size:20px}
   .route-map .pillg{transform:scale(1.85);transform-box:fill-box;transform-origin:center}
-  .route-map.tm-map .lbl{font-size:24px}
+  .route-map.tm-map .lbl{font-size:26px;font-weight:700}
   .route-map.tm-map .lbl-en{display:none}
-  .route-map.tm-map .pillg{transform:scale(1.2)}
+  .route-map.tm-map .pillg{transform:scale(1.05)}
   .route-map.tm-map .lbl-date{display:none}
-  .route-map.tm-map .pillg-kunya{transform:translate(-90px,-2px) scale(1.2)}
+  .route-map.tm-map .pillg-kunya{transform:translate(-90px,-2px) scale(1.05)}
   .route-map.tm-map .lbl-kunya{transform:translateY(20px)}
-  .route-map .tbadge{transform:scale(1.7);transform-box:fill-box;transform-origin:center}
-  .route-map .halo{r:22px}
-  .route-map .ring{r:16px}
-  .route-map .dot{r:5.5px}
+  .route-map .tbadge{display:none}
+  .route-map .lbl-date{display:none}
+  .route-map .dist-break{display:none}
+  .route-map .halo{r:17px}
+  .route-map .ring{r:12.5px}
+  .route-map .dot{r:4.5px}
   .route-map .deco-text{display:none}
   .map-box{padding:12px 10px 10px}
   .map-box h2{margin:0 2px 10px}
   .map-legend{font-size:.76rem;gap:6px 16px;margin:10px 2px 0}
-  .city-chips .chip{min-height:40px;padding:8px 14px}
+  .city-chips{display:none}
+  .stop-list{display:block;margin-top:10px}
+  .stop-row{display:flex;align-items:center;gap:10px;width:100%;padding:10px 4px;background:none;border:0;border-bottom:1px solid var(--hair);cursor:pointer;font-family:var(--sans);text-align:left}
+  .stop-row:last-child{border-bottom:0}
+  .stop-pill{flex:none;background:var(--turq);color:#fff;border-radius:9px;padding:3px 9px;font-size:.7rem;font-weight:700;letter-spacing:.02em}
+  .stop-pill.tm{background:#b7791f}
+  .stop-main{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}
+  .stop-main b{font-size:.95rem;color:var(--ink)}
+  .stop-main small{font-size:.74rem;color:var(--ink-soft)}
+  .stop-next{flex:none;font-size:.76rem;color:var(--ink-soft);white-space:nowrap}
+  #tmJump{display:none}
 
   /* navigation: fixed to the bottom of the screen on phones — always visible, within thumb reach, every tab shown (two rows, no sideways swiping) */
   .tabs-bar{position:fixed;bottom:0;top:auto;left:0;right:0;z-index:30;margin:0;padding-bottom:env(safe-area-inset-bottom);border-top:1px solid var(--hair);border-bottom:none;background:rgba(248,244,236,.95)}
-  .tabs{flex-wrap:wrap;justify-content:center;overflow:visible;width:auto;max-width:calc(100% - 12px);margin:6px auto;gap:4px;border-radius:20px}
-  .tab{padding:9px 12px;font-size:.84rem;min-height:42px}
+  .tabs{flex-wrap:nowrap;justify-content:stretch;overflow:visible;width:auto;max-width:none;margin:0;gap:0;border-radius:0;border:0;background:transparent;box-shadow:none;padding:0}
+  .tab{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 0 6px;font-size:.68rem;font-family:var(--sans);letter-spacing:.08em;min-height:56px;border-radius:0;color:var(--ink-soft)}
+  .tab-ico{display:block;width:22px;height:22px}
+  .tab-txt{display:none}
+  .tab-short{display:block}
+  .tab[aria-selected="true"]{background:transparent;color:var(--turq);box-shadow:inset 0 2.5px 0 var(--turq)}
+  .tab[aria-selected="true"]::after{display:none}
+  .tab.tm-tab::before{display:none}
+  .tab.tm-tab[aria-selected="true"]{background:transparent;color:#8a5f14;box-shadow:inset 0 2.5px 0 var(--gold)}
   body{padding-bottom:calc(var(--nav-h,112px) + 8px)}
 
   main{padding-top:16px}
@@ -1082,23 +1105,9 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
             <path d="M598 380.6h160" stroke="#6f6256" stroke-opacity=".5" stroke-width=".8" fill="none"/>
           </g>
           <!-- routes: ivory casing under each stroke for a clean halo -->
-          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <g stroke="#fbf7ef" stroke-width="7">
-              <path d="M794 181C760 230 700 262 658 272C625 262 600 236 582 222C560 240 530 260 504 265C420 250 320 214 262 177C240 160 226 140 216 117"/>
-              <path d="M262 177C210 190 160 210 144 239C130 280 140 330 144 368"/>
-            </g>
-            <!-- flight Shanghai → Tashkent -->
-            <path d="M940 330C930 250 880 190 794 181" stroke="#0f6b69" stroke-width="2.6" stroke-dasharray=".1 7.5"/>
-            <!-- companions' flight Nukus → Tashkent -->
-            <path d="M216 117C400 40 640 60 794 181" stroke="#0f6b69" stroke-opacity=".5" stroke-width="2" stroke-dasharray=".1 7"/>
-            <path d="M930 405C952 382 952 356 940 330" stroke="#0f6b69" stroke-opacity=".5" stroke-width="2" stroke-dasharray=".1 7"/>
-            <!-- overland Uzbekistan -->
-            <path d="M794 181C760 230 700 262 658 272C625 262 600 236 582 222C560 240 530 260 504 265C420 250 320 214 262 177C240 160 226 140 216 117" stroke="#a2462a" stroke-width="2.2"/>
-            <!-- Leo Turkmenistan -->
-            <path d="M262 177C210 190 160 210 144 239C130 280 140 330 144 368" stroke="#b7791f" stroke-width="3" stroke-dasharray="7 5"/>
-          </g>
+          <g id="mapRoutes" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
           <!-- Shanghai distance break -->
-          <g transform="translate(915 255) rotate(-14)" stroke="#6f6256" stroke-width="1.1" stroke-linecap="round">
+          <g class="dist-break" transform="translate(915 255) rotate(-14)" stroke="#6f6256" stroke-width="1.1" stroke-linecap="round">
             <rect x="-8" y="-5" width="16" height="10" fill="#fbf7ef" stroke="none"/>
             <path d="M-1 -6l-3 12M5 -6l-3 12"/>
           </g>
@@ -1136,6 +1145,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
         </svg>
         </div>
         <p class="scroll-hint map-hint">← 地圖可左右滑動 →</p>
+        <div class="stop-list" id="stopList" aria-label="站點清單"></div>
         <div class="map-legend" aria-hidden="true">
           <span><i class="daydot">Day 1</i>每天在哪裡</span>
           <span><i class="dot" style="color:#0f6b69"></i>航班</span>
@@ -1150,13 +1160,13 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
 
 <nav class="tabs-bar" aria-label="行程分頁">
   <div class="tabs" role="tablist" id="tablist">
-    <button class="tab" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="true">行程總表</button>
-    <button class="tab" role="tab" id="tab-daily" data-tab="daily" aria-controls="panel-daily" aria-selected="false" tabindex="-1">每日行程</button>
-    <button class="tab" role="tab" id="tab-reminders" data-tab="reminders" aria-controls="panel-reminders" aria-selected="false" tabindex="-1">打包清單</button>
-    <button class="tab" role="tab" id="tab-tools" data-tab="tools" aria-controls="panel-tools" aria-selected="false" tabindex="-1">小工具</button>
-    <button class="tab" role="tab" id="tab-costs" data-tab="costs" aria-controls="panel-costs" aria-selected="false" tabindex="-1">費用與文件</button>
-    <button class="tab" role="tab" id="tab-pending" data-tab="pending" aria-controls="panel-pending" aria-selected="false" tabindex="-1">出發前確認事項</button>
-    <button class="tab tm-tab" role="tab" id="tab-turkmen" data-tab="turkmen" aria-controls="panel-turkmen" aria-selected="false" tabindex="-1">Leo 的土庫曼行程</button>
+    <button class="tab" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="true"><svg class="tab-ico" aria-hidden="true"><use href="#i-pin"/></svg><span class="tab-txt">行程總表</span><span class="tab-short">總表</span></button>
+    <button class="tab" role="tab" id="tab-daily" data-tab="daily" aria-controls="panel-daily" aria-selected="false" tabindex="-1"><svg class="tab-ico" aria-hidden="true"><use href="#i-sun"/></svg><span class="tab-txt">每日行程</span><span class="tab-short">每日</span></button>
+    <button class="tab" role="tab" id="tab-reminders" data-tab="reminders" aria-controls="panel-reminders" aria-selected="false" tabindex="-1"><svg class="tab-ico" aria-hidden="true"><use href="#i-bag"/></svg><span class="tab-txt">打包清單</span><span class="tab-short">打包</span></button>
+    <button class="tab" role="tab" id="tab-tools" data-tab="tools" aria-controls="panel-tools" aria-selected="false" tabindex="-1"><svg class="tab-ico" aria-hidden="true"><use href="#i-clock"/></svg><span class="tab-txt">小工具</span><span class="tab-short">工具</span></button>
+    <button class="tab" role="tab" id="tab-costs" data-tab="costs" aria-controls="panel-costs" aria-selected="false" tabindex="-1"><svg class="tab-ico" aria-hidden="true"><use href="#i-coins"/></svg><span class="tab-txt">費用與文件</span><span class="tab-short">費用</span></button>
+    <button class="tab" role="tab" id="tab-pending" data-tab="pending" aria-controls="panel-pending" aria-selected="false" tabindex="-1"><svg class="tab-ico" aria-hidden="true"><use href="#i-flag"/></svg><span class="tab-txt">出發前確認事項</span><span class="tab-short">確認</span></button>
+    <button class="tab tm-tab" role="tab" id="tab-turkmen" data-tab="turkmen" aria-controls="panel-turkmen" aria-selected="false" tabindex="-1"><svg class="tab-ico" aria-hidden="true"><use href="#i-camel"/></svg><span class="tab-txt">Leo 的土庫曼行程</span><span class="tab-short">土庫曼</span></button>
   </div>
 </nav>
 
@@ -1685,6 +1695,13 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
         </svg>
         </div>
         <p class="scroll-hint map-hint">← 地圖可左右滑動 →</p>
+        <div class="stop-list" aria-label="土庫曼站點清單">
+          <button type="button" class="stop-row" data-goto="tm-0101"><span class="stop-pill tm">Day 1</span><span class="stop-main"><b>庫尼亞-烏爾根奇 → Darvaza</b><small>1/1 邊境入境、夜宿火山口旁蒙古包</small></span><span class="stop-next">專車 ›</span></button>
+          <button type="button" class="stop-row" data-goto="tm-0102"><span class="stop-pill tm">Day 2</span><span class="stop-main"><b>阿什哈巴德</b><small>1/2–5 住宿基地</small></span><span class="stop-next">專車約 4h ›</span></button>
+          <button type="button" class="stop-row" data-goto="tm-0103"><span class="stop-pill tm">Day 3</span><span class="stop-main"><b>梅爾夫 Merv</b><small>1/3 一日往返</small></span><span class="stop-next">專車／國內線 ›</span></button>
+          <button type="button" class="stop-row" data-goto="tm-0104"><span class="stop-pill tm">Day 4</span><span class="stop-main"><b>Kow-Ata・Nokhur</b><small>1/4 一日往返</small></span><span class="stop-next">專車 ›</span></button>
+          <button type="button" class="stop-row" data-goto="tm-0105"><span class="stop-pill tm">Day 5</span><span class="stop-main"><b>阿什哈巴德機場</b><small>1/5 16:00 離境</small></span><span class="stop-next">›</span></button>
+        </div>
         <div class="map-legend" aria-hidden="true">
           <span><i class="daydot" style="background:#b7791f">Day 1</i>每天在哪裡</span>
           <span><i style="color:#b7791f"></i>主路線</span>
@@ -1964,16 +1981,16 @@ var HOTELS = [
 
 /* ---------------- Map nodes ---------------- */
 var NODES = [
- {zh:'台北', en:'Taipei', day:'Day 1', x:930, y:405, go:'day-1220', lx:-16, ly:4, anchor:'end'},
- {zh:'上海', en:'Shanghai', day:'Day 1–2', x:940, y:330, go:'day-1220', lx:-16, ly:36, anchor:'end', pup:true},
- {zh:'塔什干', en:'Tashkent', day:'Day 2、11–12', x:794, y:181, go:'day-1221', lx:10, ly:-30},
- {zh:'撒馬爾罕', en:'Samarkand', day:'Day 3–4', x:658, y:272, go:'day-1222', lx:14, ly:34},
- {zh:'Nuratau', en:'Nurata', day:'Day 5', x:582, y:222, go:'day-1224', lx:0, ly:-40, anchor:'middle', pup:true},
- {zh:'布哈拉', en:'Bukhara', day:'Day 6–7', x:504, y:265, go:'day-1225', lx:0, ly:36, anchor:'middle'},
- {zh:'希瓦', en:'Khiva', day:'Day 8、11–13', x:262, y:177, go:'day-1227', lx:16, ly:-22},
- {zh:'努庫斯', en:'Nukus', day:'Day 9–11', x:216, y:117, go:'day-1228', lx:-18, ly:-4, anchor:'end'},
- {zh:'Darvaza', en:'Gas Crater', day:'土庫曼 Day 1', x:144, y:239, go:'tm-0101', lx:-18, ly:-2, anchor:'end', tm:true},
- {zh:'阿什哈巴德', en:'Ashgabat', day:'土庫曼 Day 2–5', x:144, y:368, go:'tm-0102', lx:18, ly:4, tm:true}
+ {zh:'台北', en:'Taipei', day:'Day 1', x:930, y:405, go:'day-1220', lx:-16, ly:4, anchor:'end', dates:'12/20 出發', next:'飛行 2h05', mx:905, my:428, mob:{lx:-20, ly:8, anchor:'end', pup:true}},
+ {zh:'上海', en:'Shanghai', day:'Day 1–2', x:940, y:330, go:'day-1220', lx:-16, ly:36, anchor:'end', pup:true, dates:'12/20–21 轉機過夜', next:'飛行 4h55', mx:925, my:318, mob:{lx:-20, ly:-18, anchor:'end', pup:true}},
+ {zh:'塔什干', en:'Tashkent', day:'Day 2、11–12', x:794, y:181, go:'day-1221', lx:10, ly:-30, dates:'12/21、12/30–31', next:'火車 3h10', mx:772, my:196, mob:{lx:16, ly:-34, pup:true}},
+ {zh:'撒馬爾罕', en:'Samarkand', day:'Day 3–4', x:658, y:272, go:'day-1222', lx:14, ly:34, dates:'12/22–24', next:'專車約 3h', mx:628, my:288, mob:{lx:16, ly:48}},
+ {zh:'Nuratau', en:'Nurata', day:'Day 5', x:582, y:222, go:'day-1224', lx:0, ly:-40, anchor:'middle', pup:true, dates:'12/24–25', next:'專車約 4h', mx:542, my:228, mob:{lx:0, ly:-48, anchor:'middle', pup:true}},
+ {zh:'布哈拉', en:'Bukhara', day:'Day 6–7', x:504, y:265, go:'day-1225', lx:0, ly:36, anchor:'middle', dates:'12/25–27', next:'火車 3h44', mx:452, my:278, mob:{lx:0, ly:44, anchor:'middle'}},
+ {zh:'希瓦', en:'Khiva', day:'Day 8、11–13', x:262, y:177, go:'day-1227', lx:16, ly:-22, dates:'12/27–28、12/30–1/1', next:'專車約 3h', mx:252, my:184, mob:{lx:18, ly:-14}},
+ {zh:'努庫斯', en:'Nukus', day:'Day 9–11', x:216, y:117, go:'day-1228', lx:-18, ly:-4, anchor:'end', dates:'12/28–30', next:'專車（經希瓦、邊境）', mx:202, my:104, mob:{lx:-20, ly:-8, anchor:'end'}},
+ {zh:'Darvaza', en:'Gas Crater', day:'土庫曼 Day 1', x:144, y:239, go:'tm-0101', lx:-18, ly:-2, anchor:'end', tm:true, dates:'1/1–2', next:'專車約 4h', mx:132, my:248, mob:{lx:22, ly:28}},
+ {zh:'阿什哈巴德', en:'Ashgabat', day:'土庫曼 Day 2–5', x:144, y:368, go:'tm-0102', lx:18, ly:4, tm:true, dates:'1/2–5', mx:138, my:378, mob:{lx:22, ly:2}}
 ];
 
 /* ---------------- Checklists ---------------- */
@@ -2285,7 +2302,34 @@ function renderAll(){
 
   // map nodes (Day pills scale up on phones so they stay readable when the map fits the screen width)
   function renderMapNodes(){
-  var ps = window.matchMedia('(max-width:640px)').matches ? 1.85 : 1;
+  var ps = window.matchMedia('(max-width:640px)').matches ? 1.6 : 1;
+  var isMob = ps > 1;
+  function P(n){ return isMob ? {x:n.mx, y:n.my} : {x:n.x, y:n.y}; }
+  function smooth(pts){
+    if (pts.length < 3) return 'M' + pts[0].x + ' ' + pts[0].y + 'L' + pts[1].x + ' ' + pts[1].y;
+    var d = 'M' + pts[0].x + ' ' + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++){
+      var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+      var c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
+      var c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+      d += 'C' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ' ' + p2.x + ' ' + p2.y;
+    }
+    return d;
+  }
+  function arc(a, b, lift, bow){
+    var mx = (a.x + b.x) / 2 + (bow || 0), my = (a.y + b.y) / 2 - lift;
+    return 'M' + a.x + ' ' + a.y + 'Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + b.x + ' ' + b.y;
+  }
+  var byZh = {}; NODES.forEach(function(n){ byZh[n.zh] = P(n); });
+  var land = smooth([byZh['塔什干'], byZh['撒馬爾罕'], byZh['Nuratau'], byZh['布哈拉'], byZh['希瓦'], byZh['努庫斯']]);
+  var tmR = smooth([byZh['希瓦'], {x:(byZh['希瓦'].x + byZh['Darvaza'].x) / 2 - 14, y:(byZh['希瓦'].y + byZh['Darvaza'].y) / 2}, byZh['Darvaza'], {x:(byZh['Darvaza'].x + byZh['阿什哈巴德'].x) / 2 - 6, y:(byZh['Darvaza'].y + byZh['阿什哈巴德'].y) / 2}, byZh['阿什哈巴德']]);
+  $('#mapRoutes').innerHTML =
+    '<g stroke="#fbf7ef" stroke-width="7"><path d="' + land + '"/><path d="' + tmR + '"/></g>' +
+    '<path d="' + arc(byZh['上海'], byZh['塔什干'], 64, -8) + '" stroke="#0f6b69" stroke-width="2.6" stroke-dasharray=".1 7.5"/>' +
+    '<path d="' + arc(byZh['努庫斯'], byZh['塔什干'], 88, 0) + '" stroke="#0f6b69" stroke-opacity=".5" stroke-width="2" stroke-dasharray=".1 7"/>' +
+    '<path d="' + arc(byZh['台北'], byZh['上海'], -6, 26) + '" stroke="#0f6b69" stroke-opacity=".5" stroke-width="2" stroke-dasharray=".1 7"/>' +
+    '<path d="' + land + '" stroke="#a2462a" stroke-width="2.2"/>' +
+    '<path d="' + tmR + '" stroke="#b7791f" stroke-width="3" stroke-dasharray="7 5"/>';
   function pillW(t){
     var w = 18 * ps;
     for (var i = 0; i < t.length; i++){
@@ -2296,17 +2340,19 @@ function renderAll(){
   }
   var g = '';
   NODES.forEach(function(n){
-    var anchor = n.anchor || 'start';
+    var m = (isMob && n.mob) ? n.mob : n;
+    var pt = P(n);
+    var anchor = m.anchor || 'start';
     var pw = pillW(n.day), ph = 19 * ps;
-    var px = anchor === 'end' ? (n.x + n.lx - pw) : (anchor === 'middle' ? (n.x + n.lx - pw / 2) : (n.x + n.lx));
+    var px = anchor === 'end' ? (pt.x + m.lx - pw) : (anchor === 'middle' ? (pt.x + m.lx - pw / 2) : (pt.x + m.lx));
     px = Math.max(4, Math.min(px, 996 - pw));
-    var py = n.pup ? (n.y + n.ly - 33 * ps) : (n.y + n.ly + 24 * ps);
+    var py = m.pup ? (pt.y + m.ly - 41 * ps) : (pt.y + m.ly + 24 * ps);
     g += '<g class="node" tabindex="0" role="link" data-goto="' + n.go + '" aria-label="' + n.zh + ' ' + n.en + '（' + n.day + '）：跳到行程">' +
-      '<circle class="halo" cx="' + n.x + '" cy="' + n.y + '" r="15" fill="#fbf7ef" fill-opacity=".92" stroke="' + (n.tm ? '#94712f' : '#463b32') + '" stroke-opacity=".22" stroke-width="1"/>' +
-      '<circle class="ring" cx="' + n.x + '" cy="' + n.y + '" r="10.5" fill="#fffdf9" stroke="' + (n.tm ? '#8a5f14' : '#1f1a16') + '" stroke-width="1.5"/>' +
-      '<circle class="dot" cx="' + n.x + '" cy="' + n.y + '" r="3.4" fill="' + (n.tm ? '#b7791f' : '#0f6b69') + '"/>' +
-      '<text class="lbl" x="' + (n.x + n.lx) + '" y="' + (n.y + n.ly) + '" text-anchor="' + anchor + '">' + n.zh + '</text>' +
-      '<text class="lbl-en" x="' + (n.x + n.lx) + '" y="' + (n.y + n.ly + 17) + '" text-anchor="' + anchor + '">' + n.en + '</text>' +
+      '<circle class="halo" cx="' + pt.x + '" cy="' + pt.y + '" r="15" fill="#fbf7ef" fill-opacity=".92" stroke="' + (n.tm ? '#94712f' : '#463b32') + '" stroke-opacity=".22" stroke-width="1"/>' +
+      '<circle class="ring" cx="' + pt.x + '" cy="' + pt.y + '" r="10.5" fill="#fffdf9" stroke="' + (n.tm ? '#8a5f14' : '#1f1a16') + '" stroke-width="1.5"/>' +
+      '<circle class="dot" cx="' + pt.x + '" cy="' + pt.y + '" r="3.4" fill="' + (n.tm ? '#b7791f' : '#0f6b69') + '"/>' +
+      '<text class="lbl" x="' + (pt.x + m.lx) + '" y="' + (pt.y + m.ly) + '" text-anchor="' + anchor + '">' + n.zh + '</text>' +
+      '<text class="lbl-en" x="' + (pt.x + m.lx) + '" y="' + (pt.y + m.ly + 17) + '" text-anchor="' + anchor + '">' + n.en + '</text>' +
       '<rect class="daypill' + (n.tm ? ' tm' : '') + '" x="' + px + '" y="' + py + '" width="' + pw + '" height="' + ph + '" rx="' + (9.5 * ps) + '"/>' +
       '<text class="daypill-t" x="' + (px + pw / 2) + '" y="' + (py + 13.5 * ps) + '">' + n.day + '</text></g>';
   });
@@ -2316,6 +2362,13 @@ function renderAll(){
   window.renderMapNodesRef = renderMapNodes;
   $('#cityChips').innerHTML = NODES.map(function(n){
     return '<button type="button" class="chip' + (n.tm ? ' tm' : '') + '" data-goto="' + n.go + '"><span class="pip"></span>' + n.zh + '</button>';
+  }).join('');
+  $('#stopList').innerHTML = NODES.map(function(n){
+    return '<button type="button" class="stop-row" data-goto="' + n.go + '">' +
+      '<span class="stop-pill' + (n.tm ? ' tm' : '') + '">' + n.day + '</span>' +
+      '<span class="stop-main"><b>' + n.zh + '</b><small>' + n.dates + '</small></span>' +
+      (n.next ? '<span class="stop-next">' + n.next + ' ›</span>' : '<span class="stop-next">›</span>') +
+      '</button>';
   }).join('');
 
   // pending
