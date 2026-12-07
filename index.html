@@ -41,8 +41,8 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden;scrollbar-color:rgba(58,42,28,.28) transparent}
-/* overflow-x safeguard: "clip" (not "hidden") on body so it doesn't become a scroll container and break the sticky tab bar */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip;scrollbar-color:rgba(58,42,28,.28) transparent}
+/* overflow-x safeguard: "clip" (not "hidden") on html+body so neither becomes a scroll container and breaks the sticky tab bar; hidden stays as fallback for engines without clip */
 body{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 body{
@@ -154,13 +154,18 @@ svg.ico{width:1.1em;height:1.1em;vertical-align:-.18em;flex:none}
 .route-map .node .ring,.route-map .node .dot{transition:fill .2s,stroke .2s}
 .route-map .node:hover .dot,.route-map .node:focus .dot{fill:var(--terra)}
 .route-map .node:hover .ring{stroke:var(--terra)}
-.route-map .num{font-family:var(--sans);font-size:12.5px;font-weight:700;fill:var(--ink);text-anchor:middle;pointer-events:none}
-.route-map .num.tm{fill:#8a5f14}
-.route-map .node:hover .num{fill:var(--terra)}
+.route-map .daypill{fill:var(--turq)}
+.route-map .daypill.tm{fill:#b7791f}
+.route-map .daypill-t{font-family:var(--sans);font-size:12.5px;font-weight:700;fill:#fff;text-anchor:middle;pointer-events:none;letter-spacing:.02em}
 .route-map .lbl-date{font-family:var(--sans);font-size:12px;font-weight:600;fill:#8a5f14;paint-order:stroke;stroke:#fbf7ef;stroke-width:4px;stroke-linejoin:round}
 .route-map .leg{font-family:var(--sans);font-size:12.5px;fill:var(--ink-soft);paint-order:stroke;stroke:#fbf7ef;stroke-width:4px;stroke-linejoin:round}
-.map-legend i.numdot{border:1.4px solid var(--ink);border-radius:50%;width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;font-size:.62rem;font-style:normal;font-weight:700;color:var(--ink);background:#fffdf9}
-.chip-num{font-weight:700;color:var(--ink-soft);margin-right:1px}
+.map-legend i.daydot{border-radius:9px;width:auto;height:17px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;font-size:.64rem;font-style:normal;font-weight:700;color:#fff;background:var(--turq);border-top:none}
+.chip-day{font-weight:800;color:var(--turq);font-size:.8rem;letter-spacing:.02em}
+#cityChips .chip{background:var(--turq-pale);border-color:rgba(15,107,105,.3);color:var(--ink);gap:7px;padding:7px 15px;font-weight:600}
+#cityChips .chip:hover{background:#d9eae7;border-color:var(--turq)}
+#cityChips .chip.tm{background:#f6ecd4;border-color:rgba(183,121,31,.4)}
+#cityChips .chip.tm:hover{background:#f1e2bd;border-color:#b7791f}
+#cityChips .chip.tm .chip-day{color:#8a5f14}
 .route-map .node:focus{outline:none}
 .route-map .node:focus-visible .halo{stroke:var(--turq-2);stroke-width:2.5;stroke-opacity:1}
 .route-map .lbl,.route-map .lbl-en{paint-order:stroke;stroke:#fbf7ef;stroke-linejoin:round}
@@ -206,7 +211,7 @@ svg.ico{width:1.1em;height:1.1em;vertical-align:-.18em;flex:none}
 
 /* ---------- Panels ---------- */
 main{padding:48px 0 40px}
-.tab-panel{animation:fadeIn .5s var(--ease)}
+.tab-panel{animation:fadeIn .5s var(--ease);padding-top:14px}
 .tab-panel:focus-visible{outline:2px solid var(--turq-2);outline-offset:10px;border-radius:var(--r-lg)}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .panel-head{display:flex;align-items:center;gap:22px;margin-bottom:30px;padding-bottom:24px;border-bottom:1px solid var(--hair)}
@@ -232,12 +237,12 @@ section.block{margin:0 0 52px}
 .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--hair);border-radius:var(--r);background:var(--card);box-shadow:var(--shadow)}
 table{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;font-size:.87rem;line-height:1.6}
 th,td{padding:13px 16px;border-bottom:1px solid var(--hair-2);text-align:left;vertical-align:top}
-thead th{font-family:var(--sans);font-size:.74rem;font-weight:600;letter-spacing:.16em;color:var(--ink-soft);background:var(--paper-2);position:sticky;top:0;border-bottom:1px solid var(--hair-strong);white-space:nowrap;padding-top:12px;padding-bottom:12px}
+thead th{font-family:var(--sans);font-size:.74rem;font-weight:600;letter-spacing:.16em;color:var(--ink-soft);background:var(--paper-2);position:sticky;top:0;z-index:6;border-bottom:1px solid var(--hair-strong);white-space:nowrap;padding-top:12px;padding-bottom:12px}
 tbody tr:last-child td{border-bottom:none}
 tbody td{transition:background-color .2s}
 tbody tr:hover td{background:#fbf7f0}
 td.date-cell,th.date-cell{position:sticky;left:0;background:var(--card);z-index:1;white-space:nowrap;box-shadow:inset -1px 0 0 var(--hair)}
-thead th.date-cell{background:var(--paper-2);z-index:2}
+thead th.date-cell{background:var(--paper-2);z-index:7}
 td.date-cell button{font:inherit;font-family:var(--num);font-size:1.08rem;font-weight:600;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1;color:var(--turq);background:none;border:none;padding:0;cursor:pointer;text-decoration:none;border-bottom:1px solid rgba(15,107,105,.3);line-height:1.35;transition:color .2s,border-color .2s}
 td.date-cell button:hover{color:var(--terra);border-color:currentColor}
 tr.today-row td{background:#fcf3e3!important}
@@ -245,6 +250,8 @@ tr.today-row td.date-cell{box-shadow:inset 3px 0 0 var(--terra),inset -1px 0 0 v
 .temp{white-space:nowrap;font-variant-numeric:tabular-nums}
 .scroll-hint{font-size:.74rem;letter-spacing:.06em;color:var(--ink-faint);margin:10px 4px 0;text-align:right}
 @media(min-width:1000px){.scroll-hint{display:none}}
+.map-hint{display:none}
+@media(max-width:760px){.map-hint{display:block}}
 
 /* ---------- Cards ---------- */
 .cards{display:grid;gap:14px}
@@ -411,6 +418,27 @@ tr.today-row td.date-cell{box-shadow:inset 3px 0 0 var(--terra),inset -1px 0 0 v
 @media(min-width:780px){.spots-in{grid-template-columns:1fr 1fr}}
 .spot{margin:0;border:1px solid var(--hair);border-radius:var(--r-md);overflow:hidden;background:var(--card)}
 .spot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#e9e2d2}
+.spot-link{position:relative;display:block}
+.spot-link img{cursor:zoom-in}
+.spot-link::after{content:"看大圖";position:absolute;right:8px;bottom:8px;font-size:.72rem;letter-spacing:.04em;color:#fff;background:rgba(34,48,46,.72);padding:3px 9px;border-radius:var(--r-pill);pointer-events:none}
+.spots-hint{grid-column:1/-1;margin:0;font-size:.8rem;color:var(--ink-soft)}
+.lb{position:fixed;inset:0;z-index:80;background:rgba(18,14,8,.96);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s ease;padding:14px;box-sizing:border-box}
+.lb.show{opacity:1}
+.lb[hidden]{display:none}
+.lb-fig{margin:0;width:min(100%,1100px);text-align:center}
+.lb-img{display:block;margin:0 auto;max-width:100%;max-height:78vh;object-fit:contain;border-radius:var(--r-md);box-shadow:0 18px 50px rgba(0,0,0,.5);background:#241c10}
+.lb-cap{color:#f3ead6;margin-top:12px;font-size:.95rem;line-height:1.6;overflow-wrap:break-word;padding:0 6px}
+.lb-cap b{display:block;font-size:1.05rem}
+.lb-cap span{display:block;font-size:.85rem;color:#cfc3a5;margin-top:2px}
+.lb-count{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#cfc3a5;font-size:.8rem;letter-spacing:.1em;margin:0}
+.lb-btn{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid rgba(243,234,214,.35);background:rgba(36,28,16,.65);color:#f3ead6;font-size:1.5rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.lb-btn:hover{background:rgba(60,47,26,.85)}
+.lb-btn[disabled]{opacity:.25;pointer-events:none}
+.lb-close{top:14px;right:14px}
+.lb-prev{left:10px;top:50%;transform:translateY(-50%)}
+.lb-next{right:10px;top:50%;transform:translateY(-50%)}
+body.lb-open{overflow:hidden}
+@media(max-width:640px){.lb-prev{left:4px}.lb-next{right:4px}.lb-img{max-height:72vh}}
 .spot figcaption{padding:10px 12px}
 .spot figcaption b{display:block;font-size:.95rem}
 .spot figcaption span{display:block;font-size:.85rem;color:var(--ink-soft);line-height:1.65;margin-top:4px}
@@ -609,18 +637,23 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
   .cd-units span{letter-spacing:.2em;text-indent:.2em}
   .cd-value{font-size:1.5rem;overflow-wrap:anywhere}
 
-  /* route map: scale to container width; enlarge labels so they stay legible when scaled down */
-  .route-map{min-width:0}
-  .route-map .lbl{font-size:31px;stroke-width:8px}
-  .route-map .lbl-en{font-size:23px;stroke-width:6px;fill:var(--ink-2);transform:translateY(11px)}
+  /* route map: keep a readable minimum width and let it scroll sideways on phones, instead of shrinking labels to illegibility */
+  .route-map{min-width:720px}
+  .route-map .lbl{font-size:24px;stroke-width:7px}
+  .route-map .lbl-en{font-size:18px;stroke-width:5px;fill:var(--ink-2);transform:translateY(4px)}
+  .route-map .leg{font-size:16px;stroke-width:5px}
+  .route-map .daypill-t{font-size:15px}
+  .route-map .lbl-date{font-size:15px}
+  .route-map .lbl-tm{font-size:15px}
   .route-map .deco-text{display:none}
   .map-box{padding:14px 12px 12px}
   .map-box h2{margin:0 2px 10px}
   .map-legend{font-size:.76rem;gap:6px 16px;margin:10px 2px 0}
+  .city-chips .chip{min-height:38px;padding:8px 14px}
 
   .tabs-bar{margin-top:26px}
   .tabs{max-width:calc(100% - 20px);margin:8px auto}
-  .tab{padding:9px 14px;font-size:.88rem}
+  .tab{padding:11px 15px;font-size:.88rem}
 
   main{padding-top:34px}
   .panel-head{gap:14px;margin-bottom:22px;padding-bottom:18px}
@@ -650,7 +683,8 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
   .night{padding:14px 12px 24px;border-radius:22px}
   .night::before{inset:6px;border-radius:17px}
   .tm-hero{border-radius:14px;margin-bottom:22px}
-  table{font-size:.84rem}
+  table{font-size:.84rem;min-width:720px}
+  .breakdown-wrap table{min-width:520px}
   th,td{padding:11px 12px}
   .progress-text{min-width:0}
 
@@ -668,7 +702,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
 @media (max-width:380px){
   .top-actions .btn{font-size:.76rem;padding:5px 10px}
   .cd-units b{font-size:1.95rem}
-  .tab{padding:8px 12px}
+  .tab{padding:10px 13px}
 }
 
 /* ---------- Print ---------- */
@@ -839,7 +873,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
       <div class="kicker">Via Serica · Winter 2026</div>
       <h1>冬季中亞<span class="gold">絲路</span>之旅</h1>
       <div class="dates">2026.12.20（日） — 2027.01.01（五）
-        <small>上海轉機 → 烏茲別克 Uzbekistan → Faith、Megan 返台<span class="sep" aria-hidden="true">◆</span><span class="sr-only">｜</span>Leo 延伸：土庫曼 Turkmenistan 至 01.05</small>
+        <small>上海轉機 → 烏茲別克 Uzbekistan → Faith、Megan 返台<span class="sep" aria-hidden="true">◆</span><span class="sr-only">｜</span>Leo 延伸行程至 01.05</small>
       </div>
     </div>
     <!-- editorial frieze: a symmetric skyline around a caravan, all at one hairline weight -->
@@ -892,9 +926,9 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
       </div>
 
       <div class="map-box">
-        <h2>商隊路線圖 <small>數字為停留順序・點城市標記跳到當日行程</small></h2>
+        <h2>商隊路線圖 <small>標示每天在哪裡・點城市標記跳到當日行程</small></h2>
         <div class="map-scroll">
-        <svg class="route-map" viewBox="0 0 1000 420" role="group" aria-label="絲路路線圖：上海、塔什干、撒馬爾罕、Nuratau、布哈拉、希瓦、努庫斯、Darvaza、阿什哈巴德">
+        <svg class="route-map" viewBox="0 0 1000 460" role="group" aria-label="絲路路線圖：台北、上海、塔什干、撒馬爾罕、Nuratau、布哈拉、希瓦、努庫斯、Darvaza、阿什哈巴德">
           <defs>
             <pattern id="mapSand" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
               <circle cx="2" cy="2" r=".75" fill="#94712f" fill-opacity=".38"/><circle cx="6.5" cy="6.5" r=".55" fill="#94712f" fill-opacity=".26"/>
@@ -958,6 +992,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
             <path d="M940 330C930 250 880 190 794 181" stroke="#0f6b69" stroke-width="2.6" stroke-dasharray=".1 7.5"/>
             <!-- companions' flight Nukus → Tashkent -->
             <path d="M216 117C400 40 640 60 794 181" stroke="#0f6b69" stroke-opacity=".5" stroke-width="2" stroke-dasharray=".1 7"/>
+            <path d="M930 405C952 382 952 356 940 330" stroke="#0f6b69" stroke-opacity=".5" stroke-width="2" stroke-dasharray=".1 7"/>
             <!-- overland Uzbekistan -->
             <path d="M794 181C760 230 700 262 658 272C625 262 600 236 582 222C560 240 530 260 504 265C420 250 320 214 262 177C240 160 226 140 216 117" stroke="#a2462a" stroke-width="2.2"/>
             <!-- Leo Turkmenistan -->
@@ -970,21 +1005,42 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
           </g>
           <!-- transport badges -->
           <g stroke-width="1">
-            <g transform="translate(880 214)"><circle r="12" fill="#fbf7ef" stroke="#0f6b69" stroke-opacity=".5"/><use href="#i-plane" x="-8" y="-8" width="16" height="16" color="#0f6b69" transform="rotate(-63)"/></g>
-            <g transform="translate(516 75)"><circle r="10" fill="#fbf7ef" stroke="#0f6b69" stroke-opacity=".35"/><use href="#i-plane" x="-6.5" y="-6.5" width="13" height="13" color="#0f6b69" opacity=".75" transform="rotate(96)"/></g>
-            <g transform="translate(729 241)"><circle r="12" fill="#fbf7ef" stroke="#a2462a" stroke-opacity=".5"/><use href="#i-train" x="-7.5" y="-7.5" width="15" height="15" color="#a2462a"/></g>
-            <g transform="translate(373 229)"><circle r="12" fill="#fbf7ef" stroke="#a2462a" stroke-opacity=".5"/><use href="#i-train" x="-7.5" y="-7.5" width="15" height="15" color="#a2462a"/></g>
-            <g transform="translate(138 305)"><circle r="12" fill="#fbf7ef" stroke="#b7791f" stroke-opacity=".6"/><use href="#i-car" x="-7.5" y="-7.5" width="15" height="15" color="#b7791f"/></g>
+            <g transform="translate(952 368)"><circle r="13" fill="#fbf7ef" stroke="#0f6b69" stroke-opacity=".5"/><use href="#i-plane" x="-8.5" y="-8.5" width="17" height="17" color="#0f6b69"/></g>
+            <g transform="translate(880 214)"><circle r="13" fill="#fbf7ef" stroke="#0f6b69" stroke-opacity=".5"/><use href="#i-plane" x="-8.5" y="-8.5" width="17" height="17" color="#0f6b69" transform="rotate(-63)"/></g>
+            <g transform="translate(516 75)"><circle r="12" fill="#fbf7ef" stroke="#0f6b69" stroke-opacity=".4"/><use href="#i-plane" x="-8" y="-8" width="16" height="16" color="#0f6b69" opacity=".85" transform="rotate(96)"/></g>
+            <g transform="translate(729 241)"><circle r="13" fill="#fbf7ef" stroke="#a2462a" stroke-opacity=".5"/><use href="#i-train" x="-8.5" y="-8.5" width="17" height="17" color="#a2462a"/></g>
+            <g transform="translate(625 240)"><circle r="13" fill="#fbf7ef" stroke="#a2462a" stroke-opacity=".5"/><use href="#i-car" x="-8.5" y="-8.5" width="17" height="17" color="#a2462a"/></g>
+            <g transform="translate(533 252)"><circle r="13" fill="#fbf7ef" stroke="#a2462a" stroke-opacity=".5"/><use href="#i-car" x="-8.5" y="-8.5" width="17" height="17" color="#a2462a"/></g>
+            <g transform="translate(373 229)"><circle r="13" fill="#fbf7ef" stroke="#a2462a" stroke-opacity=".5"/><use href="#i-train" x="-8.5" y="-8.5" width="17" height="17" color="#a2462a"/></g>
+            <g transform="translate(239 147)"><circle r="13" fill="#fbf7ef" stroke="#a2462a" stroke-opacity=".5"/><use href="#i-car" x="-8.5" y="-8.5" width="17" height="17" color="#a2462a"/></g>
+            <g transform="translate(197 203)"><circle r="13" fill="#fbf7ef" stroke="#b7791f" stroke-opacity=".6"/><use href="#i-car" x="-8.5" y="-8.5" width="17" height="17" color="#b7791f"/></g>
+            <g transform="translate(138 305)"><circle r="13" fill="#fbf7ef" stroke="#b7791f" stroke-opacity=".6"/><use href="#i-car" x="-8.5" y="-8.5" width="17" height="17" color="#b7791f"/></g>
+          </g>
+          <!-- leg transport labels -->
+          <g class="leg">
+            <text x="872" y="368" text-anchor="end">飛機 2 小時 5 分</text>
+            <text x="880" y="242" text-anchor="middle">飛機 7 小時 55 分</text>
+            <text x="729" y="270" text-anchor="middle">火車 3 小時 10 分</text>
+            <text x="625" y="264" text-anchor="middle">專車約 3 小時</text>
+            <text x="533" y="278" text-anchor="middle">專車約 4 小時</text>
+            <text x="373" y="258" text-anchor="middle">火車 3 小時 44 分</text>
+            <text x="222" y="177" text-anchor="middle">專車</text>
+            <text x="516" y="102" text-anchor="middle">飛機 1 小時 20 分</text>
+            <text x="203" y="236" text-anchor="middle">專車（過邊境）</text>
+            <text x="124" y="338" text-anchor="middle">專車約 4 小時</text>
           </g>
 
+          <!-- Taiwan island -->
+          <path d="M916 384C928 377 942 386 941 402C940 418 931 429 924 426C916 423 912 394 916 384Z" fill="#e9dfc9" stroke="#c9b896" stroke-width="1"/>
           <!-- nodes -->
           <g id="mapNodes"></g>
         </svg>
         </div>
+        <p class="scroll-hint map-hint">← 地圖可左右滑動 →</p>
         <div class="map-legend" aria-hidden="true">
-          <span><i class="numdot">1</i>停留順序</span>
+          <span><i class="daydot">Day 1</i>每天在哪裡</span>
           <span><i class="dot" style="color:#0f6b69"></i>航班</span>
-          <span><i style="color:#a2462a"></i>烏茲別克陸路／火車</span>
+          <span><i style="color:#a2462a"></i>烏茲別克段（火車・專車）</span>
           <span><i class="dash" style="color:#b7791f"></i>Leo 土庫曼段</span>
         </div>
         <div class="city-chips" id="cityChips" aria-label="城市快速跳轉"></div>
@@ -1011,7 +1067,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
   <section class="tab-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
     <div class="panel-head">
       <span class="medallion" aria-hidden="true"><svg viewBox="0 0 120 100"><use href="#i-mosque"/></svg></span>
-      <div><h2>行程總表</h2><p>2026/12/20 – 2027/01/01 ・ 三人主行程（Leo 1/1 起土庫曼段見最後一頁）</p></div>
+      <div><h2>行程總表</h2><p>2026/12/20 – 2027/01/01 ・ 三人主行程（Leo 1/1 起的後段行程見最後一頁）</p></div>
     </div>
     <div class="table-wrap">
       <table id="overviewTable">
@@ -1076,18 +1132,17 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
       <div class="card rem">
         <h3><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-alert"/></svg>旅行中要注意</h3>
         <ul>
-          <li><b>塔什干機場主動要求核發簽證＋入境章</b>：官員有時誤認台灣護照可免簽，務必堅持辦妥；被問職業據實回答</li>
-          <li>每一站的住宿登記單都留到離境為止，陸路出境時特別重要</li>
+          <li><b>塔什干入境先去 Visa Desk 貼簽證，不要排免簽通道</b>（完整流程見<a href="#pending" data-tablink="pending">出發前該確認事項</a>）</li>
+          <li><b>每一站退房時，記得跟櫃檯拿住宿登記證明（registration paper）</b>，全部收好留到離境為止，陸路出境時特別重要</li>
           <li>冬季日落早（17:00–18:00），白天把握日光；Muynak 和沙漠夜裡非常冷，防風保暖要做好</li>
           <li>市集逛逛拍照就好，不用買東西；議價和小費準備小額美金或當地貨幣</li>
           <li>喝瓶裝水；生冷食物適量；長途車程備暈車藥</li>
-          <li>Leo 土庫曼段注意：禁止無人機；政府建築、軍警、機場禁止拍攝，先問導遊；外國 SIM 幾乎無訊號</li>
         </ul>
       </div>
       <div class="card rem">
         <h3><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-coins"/></svg>建議準備金額<small>（每人，美金現金小額新鈔）</small></h3>
         <ul>
-          <li>烏茲別克落地簽：<b>US$65</b>（現場以櫃檯金額為準）</li>
+          <li>烏茲別克落地簽：約 <b>US$65–70</b>（平整美金現鈔，現場以櫃檯金額為準）</li>
           <li>餐飲、額外門票、小費、紀念品、雜支：約 <b>US$300–500</b></li>
           <li>團費尾款：見<a href="#costs" data-tablink="costs">費用頁</a>（出發前依最終帳單繳付）</li>
           <li>當地 ATM 和刷卡都不普及，不要只靠卡；現金分開放，不要全放一起</li>
@@ -1139,7 +1194,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
               </tbody>
             </table>
           </div>
-          <p class="phrase-note">註：「我不要購物」兩種語言皆用最常見的婉拒說法（字面為「我什麼都不需要／不需要」），配合微笑搖手即可。土庫曼亦通行俄語。</p>
+          <p class="phrase-note">註：「我不要購物」兩種語言皆用最常見的婉拒說法（字面為「我什麼都不需要／不需要」），配合微笑搖手即可。</p>
         </div>
       </div>
     </section>
@@ -1150,7 +1205,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
   <section class="tab-panel" id="panel-costs" role="tabpanel" aria-labelledby="tab-costs" tabindex="0" hidden>
     <div class="panel-head">
       <span class="medallion" aria-hidden="true"><svg class="wide" viewBox="0 0 200 80"><use href="#i-wall"/></svg></span>
-      <div><h2>費用與文件備忘</h2><p>三人分攤以 MIMFRI 修正後的數字計算；尾款還會再扣掉未用的機票，以旅行社最終帳單為準。Leo 全程還要付多少見下方總覽；土庫曼的明細在最後一頁</p></div>
+      <div><h2>費用與文件備忘</h2><p>三人分攤以 MIMFRI 修正後的數字計算；尾款還會再扣掉未用的機票，以旅行社最終帳單為準。Leo 全程還要付多少見下方總覽；Leo 後段行程的明細在最後一頁</p></div>
     </div>
     <section class="block" aria-labelledby="fee-title">
       <h3 class="sec-title" id="fee-title"><svg class="ico" aria-hidden="true"><use href="#i-coins"/></svg>烏茲別克團費（每人）</h3>
@@ -1188,19 +1243,15 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
             <tr><td>落地簽（機場現金）</td><td class="num">US$65</td><td>—</td></tr>
             <tr><td>Nukus→Khiva 接送（僅 Leo）</td><td class="num">約 US$100</td><td>—</td></tr>
             <tr class="subtotal"><td>烏茲別克小計</td><td class="num">US$1,869</td><td>1,302＋402＋65＋100</td></tr>
-            <tr class="group"><td colspan="3">土庫曼段<span class="tag-l">Leo 獨行</span></td></tr>
-            <tr><td>土庫曼團費</td><td class="num">US$1,565</td><td>—</td></tr>
-            <tr><td>Khiva→Shavat 接送</td><td class="num">US$35</td><td>—</td></tr>
-            <tr><td>土庫曼邊境現金</td><td class="num">約 US$50</td><td>約 25–60</td></tr>
-            <tr class="subtotal"><td>土庫曼小計</td><td class="num">約 US$1,650</td><td>1,565＋35＋50</td></tr>
-            <tr class="total"><td>兩段合計</td><td class="num">US$3,519</td><td>1,869 ＋ 1,650</td></tr>
+            <tr class="subtotal"><td>Leo 後段行程小計（明細見最後一頁）</td><td class="num">約 US$1,650</td><td>—</td></tr>
+            <tr class="total"><td>合計</td><td class="num">US$3,519</td><td>1,869 ＋ 1,650</td></tr>
             <tr><td>還 Megan（代墊分攤）</td><td class="num">US$311</td><td>933 ÷ 3</td></tr>
             <tr class="grand"><td>Leo 總共還要付</td><td class="num">US$3,830</td><td>3,519 ＋ 311</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="pay-sub">全程總費用約 US$3,819，再加轉帳手續費分攤 US$11（33÷3），Leo 總支出約 US$3,830。土庫曼 e-Visa US$40 旅行社說含在 US$900 裡，待帳單確認；如果帳單另外算，總額再加 40。Faith、Megan 每人還要付 <b>US$1,841</b>：尾款 1,206＋飯店現場付 259＋落地簽 65＋還 Megan 311。</p>
-      <p class="pay-sub">Leo 現金準備：只收現金的飯店約 US$230＋落地簽 65＋邊境現金約 50＋小費約 40，合計約 US$385；兩趟接送共 US$135，看旅行社怎麼收，建議也先備現金。其他現場付的飯店約 US$172 可以刷卡。以上是還沒扣未用機票和住宿前的數字。</p>
+      <p class="pay-sub">全程總費用約 US$3,819，再加轉帳手續費分攤 US$11（33÷3），Leo 總支出約 US$3,830。Leo 後段行程若有另計項目，總額再調整，明細在最後一頁。Faith、Megan 每人還要付 <b>US$1,841</b>：尾款 1,206＋飯店現場付 259＋落地簽 65＋還 Megan 311。</p>
+      <p class="pay-sub">Leo 現金準備：只收現金的飯店約 US$230＋落地簽 65＋小費約 40，合計約 US$335；後段行程另需現金約 US$50（見最後一頁），兩邊合計約 US$385。接送費用看旅行社怎麼收，建議也先備現金。其他現場付的飯店約 US$172 可以刷卡。以上是還沒扣未用機票和住宿前的數字。</p>
       <div class="two-col spaced">
         <div class="card list-card yes"><h3>團費包含</h3><ul>
           <li>住宿含早餐</li><li>行程內專車與火車</li><li>12/30 Faith、Megan 國內航班</li><li>當地英文導遊</li><li>景點門票</li><li>手抓飯課程</li>
@@ -1230,7 +1281,6 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
       <div class="card list-card"><ul>
         <li>護照、台胞證（已確認效期有效）</li>
         <li>烏茲別克邀請函、簽證申請表（抵達時簽名；被問職業據實回答；不需在職證明）</li>
-        <li><span class="who l">Leo</span>土庫曼 e-Visa 列印件</li>
         <li>火車與航班電子票（Leo 統一保管，截圖備份）</li>
         <li>旅平險保單、護照與證件影本（紙本＋雲端各一份）</li>
         <li>兩位在職者可攜帶在職證明備用</li>
@@ -1242,7 +1292,25 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
   <section class="tab-panel" id="panel-pending" role="tabpanel" aria-labelledby="tab-pending" tabindex="0" hidden>
     <div class="panel-head">
       <span class="medallion" aria-hidden="true"><svg viewBox="0 0 80 60"><use href="#i-scroll"/></svg></span>
-      <div><h2>出發前該確認事項</h2><p>依「出發前必須確認」與「可途中確認」分組</p></div>
+      <div><h2>出發前該確認事項</h2><p>入境流程、Megan 提醒，以及依負責方分組的待確認清單</p></div>
+    </div>
+    <div class="rem-grid" style="margin-bottom:20px">
+      <div class="card rem">
+        <h3><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-passport"/></svg>塔什干入境流程（12/21）</h3>
+        <ul>
+          <li><b>先去 Visa Desk 貼簽證，不要排免簽通道</b>：邀請函國籍欄寫 China Taiwan，官員有時會把台灣護照誤認成中國護照（中國免簽）直接放行；沒先貼簽證，後面飯店登記和離境都會出問題。</li>
+          <li><b>正確流程</b>：下飛機後三人先一起到 Visa Desk，交護照正本＋列印好的邀請函＋簽好名的申請表＋每人約 US$65–70 平整美金現鈔（另帶證件照 2 張備用），確認護照貼上簽證貼紙後，再去海關蓋入境章。落地簽是外交部已核准的，櫃檯只是核對、收款、貼貼紙。</li>
+          <li><b>櫃檯有疑問時</b>，出示邀請函上的送件方電話（Global Connect，Karimov Anvar +998 94 180 00 01），請機場人員聯繫。被問職業據實回答即可。</li>
+        </ul>
+      </div>
+      <div class="card rem">
+        <h3><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-alert"/></svg>Megan 入境提醒</h3>
+        <ul>
+          <li><b>不用重辦邀請函，也不要塗改申請表</b>：手上這張已核准的最穩，距離出發不到兩週，重送審查反而可能趕不上。申請表有條碼與系統綁定，列印出來在 Applicant's signature 簽名、填抵達日期 21.12.2026 就好。</li>
+          <li><b>櫃檯只核對護照、邀請函、簽名申請表和現鈔</b>，幾乎不會問職業，也不需要在職證明。</li>
+          <li><b>萬一被問到職業</b>，照實講一句就好："I worked as an administrative assistant, and I'm currently taking a break between jobs for this vacation."（我原本做行政助理，目前在換工作空檔出來旅遊。）不要回答 self-employed。</li>
+        </ul>
+      </div>
     </div>
     <div class="legend-row"><span class="legend-lbl">負責方</span><span class="owner agency">旅行社</span><span class="owner leo">Leo</span><span class="owner all">全員</span><span class="owner tm">Leo 段</span></div>
     <div id="pendingGroups"></div>
@@ -1408,77 +1476,86 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
           </g>
           <!-- leg labels -->
           <g class="leg">
-            <text x="533" y="70" text-anchor="middle">約 1 小時</text>
-            <text x="472" y="116">約 4 小時</text>
-            <text x="458" y="228">約 4 小時</text>
-            <text x="560" y="324" text-anchor="middle">約 360 公里・單程約 5 小時</text>
-            <text x="398" y="242" text-anchor="middle">約 110 公里</text>
-            <text x="370" y="264">山路</text>
+            <text x="550" y="70">專車約 1 小時</text>
+            <text x="470" y="144" text-anchor="middle">專車約 4 小時</text>
+            <text x="460" y="228">專車約 4 小時</text>
+            <text x="575" y="326" text-anchor="middle">約 360 公里・單程約 5 小時</text>
+            <text x="402" y="236" text-anchor="middle">專車約 110 公里</text>
+            <text x="352" y="288">山路</text>
+          </g>
+          <!-- transport badges -->
+          <g stroke-width="1">
+            <g transform="translate(533 84)"><circle r="11" fill="#fbf7ef" stroke="#b7791f" stroke-opacity=".6"/><use href="#i-car" x="-7" y="-7" width="14" height="14" color="#b7791f"/></g>
+            <g transform="translate(463 120)"><circle r="11" fill="#fbf7ef" stroke="#b7791f" stroke-opacity=".6"/><use href="#i-car" x="-7" y="-7" width="14" height="14" color="#b7791f"/></g>
+            <g transform="translate(443 224)"><circle r="11" fill="#fbf7ef" stroke="#b7791f" stroke-opacity=".6"/><use href="#i-car" x="-7" y="-7" width="14" height="14" color="#b7791f"/></g>
+            <g transform="translate(560 298)"><circle r="11" fill="#fbf7ef" stroke="#b7791f" stroke-opacity=".6"/><use href="#i-car" x="-7" y="-7" width="14" height="14" color="#b7791f"/></g>
+            <g transform="translate(401 266)"><circle r="11" fill="#fbf7ef" stroke="#b7791f" stroke-opacity=".6"/><use href="#i-car" x="-7" y="-7" width="14" height="14" color="#b7791f"/></g>
           </g>
           <!-- Dashoguz (pass-through city, no stop number) -->
           <circle cx="548" cy="90" r="3" fill="#8a7a66"/>
           <text x="542" y="110" text-anchor="end" font-size="11.5" fill="#8a7a66" paint-order="stroke" stroke="#fbf7ef" stroke-width="4" stroke-linejoin="round">達紹古茲 Dashoguz</text>
           <!-- nodes -->
-          <g class="node" tabindex="0" role="link" data-goto="tm-0101" aria-label="第 1 站 Shavat 邊境：跳到行程">
+          <g class="node" tabindex="0" role="link" data-goto="tm-0101" aria-label="Shavat 邊境（Day 1）：跳到行程">
             <circle class="halo" cx="575" cy="105" r="15" fill="#fbf7ef" fill-opacity=".92" stroke="#94712f" stroke-opacity=".22" stroke-width="1"/>
             <circle class="ring" cx="575" cy="105" r="10.5" fill="#fffdf9" stroke="#8a5f14" stroke-width="1.5"/>
-            <text class="num tm" x="575" y="109.5">1</text>
+            <circle class="dot" cx="575" cy="105" r="3.4" fill="#b7791f"/><rect class="daypill tm" x="591" y="139" width="60" height="19" rx="9.5"/><text class="daypill-t" x="621" y="152.5">Day 1</text>
             <text class="lbl" x="591" y="99">Shavat 邊境</text>
             <text class="lbl-en" x="591" y="116">Shavat Border</text>
             <text class="lbl-date" x="591" y="131">1/1 入境</text>
           </g>
-          <g class="node" tabindex="0" role="link" data-goto="tm-0101" aria-label="第 2 站 庫尼亞-烏爾根奇：跳到行程">
+          <g class="node" tabindex="0" role="link" data-goto="tm-0101" aria-label="庫尼亞-烏爾根奇（Day 1）：跳到行程">
             <circle class="halo" cx="492" cy="64" r="15" fill="#fbf7ef" fill-opacity=".92" stroke="#94712f" stroke-opacity=".22" stroke-width="1"/>
             <circle class="ring" cx="492" cy="64" r="10.5" fill="#fffdf9" stroke="#8a5f14" stroke-width="1.5"/>
-            <text class="num tm" x="492" y="68.5">2</text>
+            <circle class="dot" cx="492" cy="64" r="3.4" fill="#b7791f"/><rect class="daypill tm" x="462" y="2" width="60" height="19" rx="9.5"/><text class="daypill-t" x="492" y="15.5">Day 1</text>
             <text class="lbl" x="492" y="34" text-anchor="middle">庫尼亞-烏爾根奇</text>
             <text class="lbl-en" x="492" y="51" text-anchor="middle">Kunya-Urgench</text>
             <text class="lbl-date" x="492" y="90" text-anchor="middle">1/1</text>
           </g>
-          <g class="node" tabindex="0" role="link" data-goto="tm-0101" aria-label="第 3 站 Darvaza 火山口：跳到行程">
+          <g class="node" tabindex="0" role="link" data-goto="tm-0101" aria-label="Darvaza 火山口（Day 1）：跳到行程">
             <circle class="halo" cx="446" cy="167" r="15" fill="#fbf7ef" fill-opacity=".92" stroke="#94712f" stroke-opacity=".22" stroke-width="1"/>
             <circle class="ring" cx="446" cy="167" r="10.5" fill="#fffdf9" stroke="#8a5f14" stroke-width="1.5"/>
-            <text class="num tm" x="446" y="171.5">3</text>
+            <circle class="dot" cx="446" cy="167" r="3.4" fill="#b7791f"/><rect class="daypill tm" x="370" y="205" width="60" height="19" rx="9.5"/><text class="daypill-t" x="400" y="218.5">Day 1</text>
             <text class="lbl" x="430" y="165" text-anchor="end">Darvaza 火山口</text>
             <text class="lbl-en" x="430" y="182" text-anchor="end">Gas Crater</text>
             <text class="lbl-date" x="430" y="197" text-anchor="end">1/1 住蒙古包</text>
           </g>
-          <g class="node" tabindex="0" role="link" data-goto="tm-0102" aria-label="第 4 站 阿什哈巴德：跳到行程">
+          <g class="node" tabindex="0" role="link" data-goto="tm-0102" aria-label="阿什哈巴德（Day 2–5）：跳到行程">
             <circle class="halo" cx="442" cy="282" r="15" fill="#fbf7ef" fill-opacity=".92" stroke="#94712f" stroke-opacity=".22" stroke-width="1"/>
             <circle class="ring" cx="442" cy="282" r="10.5" fill="#fffdf9" stroke="#8a5f14" stroke-width="1.5"/>
-            <text class="num tm" x="442" y="286.5">4</text>
+            <circle class="dot" cx="442" cy="282" r="3.4" fill="#b7791f"/><rect class="daypill tm" x="458" y="320" width="76" height="19" rx="9.5"/><text class="daypill-t" x="496" y="333.5">Day 2–5</text>
             <text class="lbl" x="458" y="280">阿什哈巴德</text>
             <text class="lbl-en" x="458" y="297">Ashgabat</text>
             <text class="lbl-date" x="458" y="312">1/2–1/5 住宿基地</text>
           </g>
-          <g class="node" tabindex="0" role="link" data-goto="tm-0103" aria-label="第 5 站 梅爾夫古城：跳到行程">
+          <g class="node" tabindex="0" role="link" data-goto="tm-0103" aria-label="梅爾夫古城（Day 3）：跳到行程">
             <circle class="halo" cx="677" cy="296" r="15" fill="#fbf7ef" fill-opacity=".92" stroke="#94712f" stroke-opacity=".22" stroke-width="1"/>
             <circle class="ring" cx="677" cy="296" r="10.5" fill="#fffdf9" stroke="#8a5f14" stroke-width="1.5"/>
-            <text class="num tm" x="677" y="300.5">5</text>
+            <circle class="dot" cx="677" cy="296" r="3.4" fill="#b7791f"/><rect class="daypill tm" x="693" y="334" width="60" height="19" rx="9.5"/><text class="daypill-t" x="723" y="347.5">Day 3</text>
             <text class="lbl" x="693" y="294">梅爾夫古城</text>
             <text class="lbl-en" x="693" y="311">Merv</text>
             <text class="lbl-date" x="693" y="326">1/3 一日往返</text>
           </g>
-          <g class="node" tabindex="0" role="link" data-goto="tm-0104" aria-label="第 6 站 Kow-Ata 地下湖：跳到行程">
+          <g class="node" tabindex="0" role="link" data-goto="tm-0104" aria-label="Kow-Ata 地下湖（Day 4）：跳到行程">
             <circle class="halo" cx="360" cy="250" r="15" fill="#fbf7ef" fill-opacity=".92" stroke="#94712f" stroke-opacity=".22" stroke-width="1"/>
             <circle class="ring" cx="360" cy="250" r="10.5" fill="#fffdf9" stroke="#8a5f14" stroke-width="1.5"/>
-            <text class="num tm" x="360" y="254.5">6</text>
+            <circle class="dot" cx="360" cy="250" r="3.4" fill="#b7791f"/><rect class="daypill tm" x="286" y="199" width="60" height="19" rx="9.5"/><text class="daypill-t" x="316" y="212.5">Day 4</text>
             <text class="lbl" x="346" y="232" text-anchor="end">Kow-Ata 地下湖</text>
             <text class="lbl-en" x="346" y="249" text-anchor="end">Kow-Ata</text>
             <text class="lbl-date" x="346" y="264" text-anchor="end">1/4 一日往返</text>
           </g>
-          <g class="node" tabindex="0" role="link" data-goto="tm-0104" aria-label="第 7 站 Nokhur 山村：跳到行程">
+          <g class="node" tabindex="0" role="link" data-goto="tm-0104" aria-label="Nokhur 山村（Day 4）：跳到行程">
             <circle class="halo" cx="330" cy="278" r="15" fill="#fbf7ef" fill-opacity=".92" stroke="#94712f" stroke-opacity=".22" stroke-width="1"/>
             <circle class="ring" cx="330" cy="278" r="10.5" fill="#fffdf9" stroke="#8a5f14" stroke-width="1.5"/>
-            <text class="num tm" x="330" y="282.5">7</text>
+            <circle class="dot" cx="330" cy="278" r="3.4" fill="#b7791f"/><rect class="daypill tm" x="254" y="316" width="60" height="19" rx="9.5"/><text class="daypill-t" x="284" y="329.5">Day 4</text>
             <text class="lbl" x="314" y="276" text-anchor="end">Nokhur 山村</text>
             <text class="lbl-en" x="314" y="293" text-anchor="end">Nokhur</text>
             <text class="lbl-date" x="314" y="308" text-anchor="end">1/4 一日往返</text>
           </g>
         </svg>
         </div>
+        <p class="scroll-hint map-hint">← 地圖可左右滑動 →</p>
         <div class="map-legend" aria-hidden="true">
-          <span><i class="numdot">1</i>停留順序</span>
+          <span><i class="daydot" style="background:#b7791f">Day 1</i>每天在哪裡</span>
           <span><i style="color:#b7791f"></i>主路線</span>
           <span><i class="dash" style="color:#b7791f"></i>一日往返</span>
         </div>
@@ -1545,9 +1622,18 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
       </ul></div>
     </section>
 
-    <section class="block" aria-labelledby="tm-pend" style="margin-bottom:0">
+    <section class="block" aria-labelledby="tm-pend">
       <h3 class="sec-title" id="tm-pend">土庫曼待確認（旅行社）</h3>
       <div class="card list-card"><ul class="pend-list" id="tmPendList"></ul></div>
+    </section>
+
+    <section class="block" aria-labelledby="tm-emg" style="margin-bottom:0">
+      <h3 class="sec-title" id="tm-emg">緊急聯絡（土庫曼段）</h3>
+      <div class="emg-grid">
+        <div class="emg"><b>土庫曼導遊</b><span>待確認</span></div>
+        <div class="emg"><b>駐俄羅斯代表處</b>+7-916-394-0995</div>
+      </div>
+      <p class="emg-note">土庫曼外國 SIM 幾乎無訊號，請事先約定導遊聯絡方式與集合點。</p>
     </section>
    </div>
   </section>
@@ -1559,11 +1645,10 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
     <h2 id="emg-title"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>緊急聯絡</h2>
     <div class="emg-grid">
       <div class="emg"><b>旅行社當地聯絡人（烏茲別克）</b><span>待確認</span></div>
-      <div class="emg"><b>土庫曼導遊（Leo 段）</b><span>待確認</span></div>
       <div class="emg"><b>保險緊急專線</b><span>待確認</span></div>
       <div class="emg"><b>領隊／訂位聯絡</b>Leo（電話待填）</div>
     </div>
-    <p class="emg-note">飯店電話見各飯店卡片（Premiere Hotel：+998 93 700 11 00）。土庫曼外國 SIM 幾乎無訊號，請事先約定導遊聯絡方式與集合點。</p>
+    <p class="emg-note">飯店電話見各飯店卡片（Premiere Hotel：+998 93 700 11 00）。</p>
   </section>
 </main>
 
@@ -1573,7 +1658,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
     <g class="art" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M20 51.6h190" stroke-width="1" stroke-opacity=".55"/><path d="M60 55.6h110" stroke-width=".8" stroke-opacity=".3"/></g>
     <path d="M12 51.6l3-3 3 3-3 3zM212 51.6l3-3 3 3-3 3z" fill="#94712f" fill-opacity=".85"/>
   </svg>
-  <span class="foot-title">冬季中亞絲路之旅 ・ 旅伴共用行程手帳</span>標示「待確認」的項目以旅行社最終確認為準。<br>2026-12-07 更新：即時匯率改為三幣別卡片、每日行程新增景點詳情與照片、土庫曼台灣旅客注意事項、土庫曼費用移至土庫曼分頁、保險與 Leo 專屬費用標示補齊、地圖加停留順序與土庫曼路線圖；提醒事項改為打包清單。
+  <span class="foot-title">冬季中亞絲路之旅 ・ 旅伴共用行程手帳</span>標示「待確認」的項目以旅行社最終確認為準。<br>2026-12-07 更新：即時匯率改為三幣別卡片、每日行程新增景點詳情與照片、地圖標示每天位置與交通、退房拿登記證明提醒、Leo 後段行程內容集中至最後一頁、手機版介面優化、入境流程與 Megan 提醒移至確認事項頁；提醒事項改為打包清單。
 </footer>
 
 <!-- Driver overlay -->
@@ -1609,13 +1694,13 @@ var DAYS = [
  {key:'1221', iso:'2026-12-21', dow:'一', city:'塔什干 Tashkent', wx:['Shanghai','Tashkent'],
   plan:'上海→塔什干，入境辦落地簽', temp:'9°C / 0°C', hum:'約73%', wear:'羽絨外套＋保暖中層',
   stay:'Premiere Hotel', trans:'MU6037 13:25→18:20',
-  tl:[['上午','豫園（Yu Garden）／南京路（Nanjing Road）'],['10:00–10:30','出發赴浦東機場：計程車約 50 分鐘；地鐵 6 號線藍村路站 → 世紀大道轉 2 號線約 1 小時 15 分，11:30 前抵達','train'],['13:25','MU6037 浦東起飛 → 塔什干','plane'],['18:20','抵達塔什干（Tashkent）；機場簽證櫃檯辦落地簽，約 US$65/人現金，<b>務必主動要求核發簽證與入境章</b>'],['晚上','司機接機（已要求配合 18:20 抵達等候），協助買 SIM 卡，入住 Premiere Hotel','car']],
+  tl:[['上午','豫園（Yu Garden）／南京路（Nanjing Road）'],['10:00–10:30','出發赴浦東機場：計程車約 50 分鐘；地鐵 6 號線藍村路站 → 世紀大道轉 2 號線約 1 小時 15 分，11:30 前抵達','train'],['13:25','MU6037 浦東起飛 → 塔什干','plane'],['18:20','抵達塔什干（Tashkent）；<b>先到 Visa Desk 辦落地簽貼紙</b>（約 US$65–70/人現金），不要排免簽通道；貼好簽證再過海關蓋入境章'],['晚上','司機接機（已要求配合 18:20 抵達等候），協助買 SIM 卡，入住 Premiere Hotel','car']],
   meet:'10:00–10:30 出發赴浦東機場', sun:'塔什干日落 16:56', meals:'無', stayD:'Premiere Hotel Tashkent Pool&Spa', hotel:'h-premiere',
   pend:['Premiere 訂房人數更正']},
  {key:'1222', iso:'2026-12-22', dow:'二', city:'撒馬爾罕 Samarkand', wx:['Samarkand'],
   plan:'火車赴撒馬爾罕，Registan 導覽', temp:'9°C / −2°C', hum:'約58%', wear:'羽絨＋發熱衣，戶外久站',
   stay:'Registon Saroy', trans:'火車 08:45→11:55',
-  tl:[['07:30','離開飯店前往塔什干北站（約 20–25 分鐘）','car'],['08:45→11:55','Sharq 710Ф 塔什干 → 撒馬爾罕（Samarkand），6 號車廂 31／32／36 號','train'],['12:00','車站接駁回飯店放行李','car'],['13:00','導遊於飯店會合，徒步導覽：雷吉斯坦廣場（Registan）、古爾艾米爾陵（Gur-e Amir）、比比哈努姆清真寺（Bibi Khanum）、西亞布市集（Siab Bazaar，瀏覽拍照）'],['入住','Registon Saroy（距 Registan 約 150 公尺）'],['17:11','日落：拍 Registan 黃昏']],
+  tl:[['07:30','離開飯店前往塔什干北站（約 20–25 分鐘，提早 45–50 分鐘到站）','car'],['08:45→11:55','Sharq 710Ф 塔什干 → 撒馬爾罕（Samarkand），6 號車廂 31／32／36 號','train'],['12:00','車站接駁回飯店放行李','car'],['13:00','導遊於飯店會合，徒步導覽：雷吉斯坦廣場（Registan）、古爾艾米爾陵（Gur-e Amir）、比比哈努姆清真寺（Bibi Khanum）、西亞布市集（Siab Bazaar，瀏覽拍照）'],['入住','Registon Saroy（距 Registan 約 150 公尺）'],['17:11','日落：拍 Registan 黃昏']],
   meet:'07:30 離開飯店前往車站', sun:'日落 17:11', photo:'日落 17:11 拍 Registan 黃昏', meals:'早餐', stayD:'Registon Saroy Hotel', hotel:'h-registon',
   pend:['旅伴房兩張分開床、非玻璃門非吸菸房']},
  {key:'1223', iso:'2026-12-23', dow:'三', city:'撒馬爾罕 Samarkand', wx:['Samarkand'],
@@ -1643,7 +1728,7 @@ var DAYS = [
  {key:'1227', iso:'2026-12-27', dow:'日', city:'希瓦 Khiva', wx:['Bukhara','Khiva'],
   plan:'火車赴希瓦，Ichan Kala 日落', temp:'4°C / −5°C', hum:'約70%', wear:'全套保暖：羽絨＋發熱褲＋帽子手套',
   stay:'Art House', trans:'火車 11:14→14:58',
-  tl:[['10:00','離開飯店前往 Bukhara-1 車站（約 25–30 分鐘）','car'],['11:14→14:58','752Ж 布哈拉 → 希瓦（Khiva），6 號車廂 7／8／9 號，週日有開','train'],['15:05','車站接駁回飯店','car'],['15:45','導遊於飯店會合，伊欽卡拉內城（Ichan Kala）徒步導覽：Kalta Minor 宣禮塔、Kunya Ark 古堡、Juma 清真寺、Tash Khovli 宮殿'],['入住','Art House'],['17:35','日落：城牆黃昏']],
+  tl:[['10:00','離開飯店前往 Bukhara-1 車站（約 25–30 分鐘，提早 45–50 分鐘到站）','car'],['11:14→14:58','752Ж 布哈拉 → 希瓦（Khiva），6 號車廂 7／8／9 號，週日有開','train'],['15:05','車站接駁回飯店','car'],['15:45','導遊於飯店會合，伊欽卡拉內城（Ichan Kala）徒步導覽：Kalta Minor 宣禮塔、Kunya Ark 古堡、Juma 清真寺、Tash Khovli 宮殿'],['入住','Art House'],['17:35','日落：城牆黃昏']],
   meet:'10:00 離開飯店前往 Bukhara-1 車站', sun:'日落 17:35', photo:'日落 17:35 拍城牆黃昏', meals:'早餐', stayD:'Art House Boutique Hotel', hotel:'h-arthouse',
   pend:['旅伴房床型','入住姓名']},
  {key:'1228', iso:'2026-12-28', dow:'一', city:'努庫斯 Nukus', wx:['Khiva','Nukus'],
@@ -1669,12 +1754,12 @@ var DAYS = [
   sun:'塔什干 日出 07:49、日落 17:02；希瓦 日出 08:24、日落 17:38', photo:'Leo 希瓦攝影：日出 08:24、日落 17:38',
   meals:'早餐（午晚餐自理）', stayD:'Leo：Art House Boutique Hotel（希瓦）；旅伴：夜航離境', hotel:'h-arthouse',
   pend:[]},
- {key:'0101', iso:'2027-01-01', dow:'五', city:'返台／Darvaza', wx:['Shanghai','Darvaza'],
-  plan:'Faith、Megan 返台；Leo 入境土庫曼前往 Darvaza', temp:'5°C / −6°C（沙漠夜）', hum:'約40%', wear:'夜間極寒：雙層褲＋頭燈＋暖暖包',
-  stay:'蒙古包（Leo）', trans:'旅伴 MU5007 12:10→14:00 桃園；Leo 邊境專車',
-  tl:[['06:00','抵達上海浦東，轉機約 6 小時（行李是否直掛請於塔什干櫃檯確認；可考慮機場休息室或磁浮列車短程進城，務必預留回程時間）','plane','g'],['12:10→14:00','MU5007 浦東 → 桃園，平安返台','plane','g'],['07:30–08:00','自希瓦出發 → Shavat 邊境 → Kunya-Urgench → Darvaza（<a href="#tm-0101" data-goto="tm-0101">詳見 Leo 的土庫曼行程</a>）','car','l']],
-  meet:'Leo：07:30–08:00 自希瓦飯店出發；旅伴：依航班', sun:'Darvaza 日落 17:50',
-  meals:'旅伴：自理；Leo：早餐（希瓦）＋蒙古包晚餐', stayD:'旅伴：返家；Leo：Darvaza 蒙古包',
+ {key:'0101', iso:'2027-01-01', dow:'五', city:'返台', wx:['Shanghai'],
+  plan:'Faith、Megan 返台；Leo 自希瓦出發，後段行程見最後一頁', temp:'上海約 2–9°C，台北約 14–19°C', hum:'—', wear:'轉機與機上保暖層；回台後換季衣物',
+  stay:'—', trans:'MU5007 12:10→14:00 桃園',
+  tl:[['06:00','抵達上海浦東，轉機約 6 小時（行李是否直掛請於塔什干櫃檯確認；可考慮機場休息室或磁浮列車短程進城，務必預留回程時間）','plane','g'],['12:10→14:00','MU5007 浦東 → 桃園，平安返台','plane','g'],['07:30–08:00','Leo 自希瓦飯店出發（<a href="#tm-0101" data-goto="tm-0101">後段行程見最後一頁</a>）','car','l']],
+  meet:'Leo：07:30–08:00 自希瓦飯店出發；旅伴：依航班', sun:'—',
+  meals:'旅伴：自理；Leo：早餐（希瓦）', stayD:'旅伴：返家；Leo：見最後一頁',
   pend:['旅伴浦東轉機行李直掛（塔什干櫃檯確認）']}
 ];
 
@@ -1744,24 +1829,26 @@ var HOTELS = [
 
 /* ---------------- Map nodes ---------------- */
 var NODES = [
- {zh:'上海', en:'Shanghai', x:940, y:330, go:'day-1220', lx:-16, ly:36, anchor:'end'},
- {zh:'塔什干', en:'Tashkent', x:794, y:181, go:'day-1221', lx:10, ly:-30},
- {zh:'撒馬爾罕', en:'Samarkand', x:658, y:272, go:'day-1222', lx:14, ly:34},
- {zh:'Nuratau', en:'Nurata', x:582, y:222, go:'day-1224', lx:0, ly:-40, anchor:'middle'},
- {zh:'布哈拉', en:'Bukhara', x:504, y:265, go:'day-1225', lx:0, ly:36, anchor:'middle'},
- {zh:'希瓦', en:'Khiva', x:262, y:177, go:'day-1227', lx:16, ly:-22},
- {zh:'努庫斯', en:'Nukus', x:216, y:117, go:'day-1228', lx:-18, ly:-4, anchor:'end'},
- {zh:'Darvaza', en:'Gas Crater', x:144, y:239, go:'tm-0101', lx:-18, ly:-2, anchor:'end', tm:true},
- {zh:'阿什哈巴德', en:'Ashgabat', x:144, y:368, go:'tm-0102', lx:18, ly:4, tm:true}
+ {zh:'台北', en:'Taipei', day:'Day 1', x:930, y:405, go:'day-1220', lx:-16, ly:4, anchor:'end'},
+ {zh:'上海', en:'Shanghai', day:'Day 1–2', x:940, y:330, go:'day-1220', lx:-16, ly:36, anchor:'end', pup:true},
+ {zh:'塔什干', en:'Tashkent', day:'Day 2、11–12', x:794, y:181, go:'day-1221', lx:10, ly:-30},
+ {zh:'撒馬爾罕', en:'Samarkand', day:'Day 3–4', x:658, y:272, go:'day-1222', lx:14, ly:34},
+ {zh:'Nuratau', en:'Nurata', day:'Day 5', x:582, y:222, go:'day-1224', lx:0, ly:-40, anchor:'middle', pup:true},
+ {zh:'布哈拉', en:'Bukhara', day:'Day 6–7', x:504, y:265, go:'day-1225', lx:0, ly:36, anchor:'middle'},
+ {zh:'希瓦', en:'Khiva', day:'Day 8、11–13', x:262, y:177, go:'day-1227', lx:16, ly:-22},
+ {zh:'努庫斯', en:'Nukus', day:'Day 9–11', x:216, y:117, go:'day-1228', lx:-18, ly:-4, anchor:'end'},
+ {zh:'Darvaza', en:'Gas Crater', day:'土庫曼 Day 1', x:144, y:239, go:'tm-0101', lx:-18, ly:-2, anchor:'end', tm:true},
+ {zh:'阿什哈巴德', en:'Ashgabat', day:'土庫曼 Day 2–5', x:144, y:368, go:'tm-0102', lx:18, ly:4, tm:true}
 ];
 
 /* ---------------- Checklists ---------------- */
 var MUST = [
  '護照、台胞證（效期涵蓋 12/20 與 1/1）',
  '烏茲別克邀請函＋簽證申請表（各印一份帶在身上，不要自己改文件）',
+ '證件照 2 張（落地簽備用）',
  '美金現金（小額新鈔，見金額建議）',
  '保暖全套：羽絨外套、發熱衣褲、保暖褲、毛帽、手套、圍巾、防滑防水保暖鞋',
- '個人藥品、旅平險保單（涵蓋烏茲別克與土庫曼）',
+ '個人藥品、旅平險保單',
  '充電器/轉接頭（歐規圓頭 Type C/F）、行動電源'];
 var SUG = [
  '暖暖包（手腳各備）、頭燈、防風面罩或圍脖、防風沙眼鏡',
@@ -1776,39 +1863,38 @@ var PENDING = [
  {title:'出發前必須確認', sub:'旅行社', owner:['agency','旅行社'], items:[
   '最終帳單與尾款金額（含未用機票與住宿扣除）','MIMFRI 更正後訂房書面確認（只留 Twin 房，約 US$47）','Riad Nur 50% 預付款由誰支付','1/1 希瓦確切出發時間',
   '跨城車輛確認為 crossover／SUV','塔什干–撒馬爾罕火車為何不是 Afrosiyob','第 3 天導遊是否陪同 Konigil 與 plov 課程','車站／機場接應細節（舉牌接人、行李搬運、上車出示什麼）','緊急聯絡人與每段司機／導遊電話',
-  'Premiere 訂房人數更正','撒馬爾罕與希瓦的旅伴房床型書面確認','希瓦／努庫斯／MIMFRI 以旅客姓名入住的確認','駱駝體驗報價（還沒定）','洗衣服務'],
-  tmItems:['1/1 邊境接送時間','蒙古包的暖氣和衛浴','阿什哈巴德飯店名稱','Merv 國內航班報價']},
- {title:'出發前必須確認', sub:'Leo', owner:['leo','Leo'], items:['把 1/5 離境航班號碼給旅行社','決定 12/30–1/1 希瓦住宿要不要自己訂（Art House 免費取消到 12/26）']},
+  'Premiere 訂房人數更正','撒馬爾罕與希瓦的旅伴房床型書面確認','希瓦／努庫斯／MIMFRI 以旅客姓名入住的確認','12/21 接機配合 18:20 抵達（司機等候＋SIM 卡協助）','提早出發日早餐與提早入住／行李寄放安排','冬季路況備案（下雪時的替代安排）','駱駝體驗報價（還沒定）','洗衣服務']},
+ {title:'出發前必須確認', sub:'Leo', owner:['leo','Leo'], items:['決定 12/30–1/1 希瓦住宿要不要自己訂（Art House 免費取消到 12/26）']},
  {title:'出發前必須確認', sub:'全員', owner:['all','全員'], items:['投保旅平險','換美金現金（小額新鈔）','保暖衣物準備好']},
- {title:'可途中確認', sub:'', owner:null, items:[['all','全員','Faith、Megan 1/1 浦東轉機行李是否直掛'],['agency','旅行社','博物館假日開放時間'],['tm','Leo 段','Nokhur 路況不好時的備案']]}
+ {title:'可途中確認', sub:'', owner:null, items:[['all','全員','Faith、Megan 1/1 浦東轉機行李是否直掛'],['agency','旅行社','博物館假日開放時間']]}
 ];
 var TM_PEND = ['1/1 希瓦出發時間與邊境現金明細','蒙古包暖氣／寢具／衛浴','阿什哈巴德飯店名稱與位置','Merv 國內航班報價','Nokhur 雪冰備案',
- '博物館與清真寺假日開放','移民局登記證明取得方式','同團人數變動與單人房差規則','當地保險範圍','緊急醫療安排'];
+ '博物館與清真寺假日開放','移民局登記證明取得方式','同團人數變動與單人房差規則','當地保險範圍','緊急醫療安排','（Leo）提供 1/5 離境航班號碼給旅行社'];
 
 /* ---------------- Spot details (photos: Wikimedia Commons, lazy-loaded) ---------------- */
 var SPOTS = {
  'day-1222':[
   {n:'雷吉斯坦廣場 Registan', d:'三座經學院環繞的廣場，帖木兒帝國的心臟；日落藍調時刻最上鏡，17:10 前後拍攝。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Registan_01.jpg/960px-Registan_01.jpg'},
   {n:'古爾埃米爾陵 Gur-e Amir', d:'帖木兒陵寢，藍色肋紋圓頂；與雷吉斯坦步行可達，午後導覽重點。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Arches_in_Gur-e_Amir%2C_Samarkand_%28Amir_Temur_maqbarasi%2C_%D0%93%D1%83%D1%80-%D0%AD%D0%BC%D0%B8%D1%80%29.jpg/960px-Arches_in_Gur-e_Amir%2C_Samarkand_%28Amir_Temur_maqbarasi%2C_%D0%93%D1%83%D1%80-%D0%AD%D0%BC%D0%B8%D1%80%29.jpg'},
-  {n:'比比哈努姆清真寺 Bibi Khanum', d:'帖木兒為愛妻所建的大清真寺；錫亞布市集就在旁邊，順道瀏覽拍照。'}],
+  {n:'比比哈努姆清真寺 Bibi Khanum', d:'帖木兒為愛妻所建的大清真寺；錫亞布市集就在旁邊，順道瀏覽拍照。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Bibi-Khanym_Mosque%2C_Samarkand.jpg/960px-Bibi-Khanym_Mosque%2C_Samarkand.jpg'}],
  'day-1223':[
   {n:'沙赫靜達陵墓群 Shah-i-Zinda', d:'藍色瓷磚陵墓群沿山坡層疊，早上光線最好；導覽後赴 Konigil 看桑皮紙製作。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Shohi-Zinda_majmuasi_%28Shah-i-Zinda%2C_%D0%A8%D0%B0%D1%85%D0%B8-%D0%97%D0%B8%D0%BD%D0%B4%D0%B0%29.jpg/960px-Shohi-Zinda_majmuasi_%28Shah-i-Zinda%2C_%D0%A8%D0%B0%D1%85%D0%B8-%D0%97%D0%B8%D0%BD%D0%B4%D0%B0%29.jpg'},
-  {n:'Konigil 桑皮紙村', d:'傳統桑皮紙製作示範，古法造紙；下午逛市場、跟當地主人學做手抓飯，晚餐吃自己做的 plov。'}],
+  {n:'Konigil 桑皮紙村', d:'傳統桑皮紙製作示範，古法造紙；下午逛市場、跟當地主人學做手抓飯，晚餐吃自己做的 plov。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/084_Mol%C3%AD_paperer_Meros_%28Konigil%2C_Samarcanda%29%2C_pelant_les_escorces_de_morera.jpg/960px-084_Mol%C3%AD_paperer_Meros_%28Konigil%2C_Samarcanda%29%2C_pelant_les_escorces_de_morera.jpg'}],
  'day-1224':[
-  {n:'努拉塔 Riad Nur 民宿', d:'主人家常午餐、晚餐與熱情款待；下午依天氣在小鎮及周邊悠閒散步。'}],
+  {n:'努拉塔 Riad Nur 民宿', d:'主人家常午餐、晚餐與熱情款待；下午依天氣在小鎮及周邊悠閒散步。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Nurata_1.jpg/960px-Nurata_1.jpg'}],
  'day-1225':[
   {n:'吉茲杜萬陶藝 Gijduvan', d:'傳統陶藝工作坊示範 45–60 分鐘（觀摩為主，另可自費動手做）；不用買東西。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Gijduvan_pottery_in_Uzbekistan.jpg/960px-Gijduvan_pottery_in_Uzbekistan.jpg'},
-  {n:'努拉塔晨間散步', d:'早餐後與主人短暫晨間散步；13:00 出發，約 16:45–17:00 抵達布哈拉，趕日落光線。'}],
+  {n:'努拉塔晨間散步', d:'早餐後與主人短暫晨間散步；13:00 出發，約 16:45–17:00 抵達布哈拉，趕日落光線。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Nurata_nature_reserve.jpg/960px-Nurata_nature_reserve.jpg'}],
  'day-1226':[
   {n:'四塔清真寺 Chor Minor', d:'四座造型各異的尖塔，布哈拉最上鏡的地標之一；已確認納入行程。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Chor_Minor%2C_Bukhara.jpg/960px-Chor_Minor%2C_Bukhara.jpg'},
   {n:'方舟堡壘 Ark Fortress', d:'布哈拉汗國王宮，土坯城堡俯瞰老城；全日徒步導覽起點。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Ark_of_Bukhara_%28%D0%A6%D0%B8%D1%82%D0%B0%D0%B4%D0%B5%D0%BB%D1%8C_%D0%90%D1%80%D0%BA._Buxoro_arki%29.jpg/960px-Ark_of_Bukhara_%28%D0%A6%D0%B8%D1%82%D0%B0%D0%B4%D0%B5%D0%BB%D1%8C_%D0%90%D1%80%D0%BA._Buxoro_arki%29.jpg'},
-  {n:'卡梁建築群 Poi Kalyan', d:'宣禮塔＋清真寺＋經學院，老城中心；貿易圓頂、Lyabi-Hauz 都在步行範圍內。'}],
+  {n:'卡梁建築群 Poi Kalyan', d:'宣禮塔＋清真寺＋經學院，老城中心；貿易圓頂、Lyabi-Hauz 都在步行範圍內。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Po-i-Kalyan_in_Bukhara.jpg/960px-Po-i-Kalyan_in_Bukhara.jpg'}],
  'day-1227':[
   {n:'卡爾塔宣禮塔 Kalta Minor', d:'未完工的藍色短宣禮塔，Ichan Kala 的標誌；15:45 導遊會合後徒步導覽。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Kalta_Minor_01.jpg/960px-Kalta_Minor_01.jpg'},
-  {n:'伊欽卡拉內城 Ichan Kala', d:'城牆圍起的行人專用老城：Kunya Ark、Juma 清真寺、Tash Khovli；17:35 城牆日落。'}],
+  {n:'伊欽卡拉內城 Ichan Kala', d:'城牆圍起的行人專用老城：Kunya Ark、Juma 清真寺、Tash Khovli；17:35 城牆日落。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Konya_Ark_towers_%28%D0%A6%D0%B8%D1%82%D0%B0%D0%B4%D0%B5%D0%BB%D1%8C_%D0%9A%D1%83%D0%BD%D1%8F-%D0%90%D1%80%D0%BA%2C_Ko%CA%BBhna_ark%29%2C_Itchan_Kala%2C_Khiva.jpg/960px-Konya_Ark_towers_%28%D0%A6%D0%B8%D1%82%D0%B0%D0%B4%D0%B5%D0%BB%D1%8C_%D0%9A%D1%83%D0%BD%D1%8F-%D0%90%D1%80%D0%BA%2C_Ko%CA%BBhna_ark%29%2C_Itchan_Kala%2C_Khiva.jpg'}],
  'day-1228':[
   {n:'阿亞茲卡拉 Ayaz Kala', d:'沙漠邊緣的泥磚古堡遺跡，登高望克孜勒庫姆沙漠。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Ayaz_Kala_%28Khorezm%2C_Ouzb%C3%A9kistan%29_%285608879653%29.jpg/960px-Ayaz_Kala_%28Khorezm%2C_Ouzb%C3%A9kistan%29_%285608879653%29.jpg'},
-  {n:'托普拉克卡拉 Toprak Kala', d:'花剌子模古堡，壁畫遺跡；上午順路參觀，下午赴努庫斯。'}],
+  {n:'托普拉克卡拉 Toprak Kala', d:'花剌子模古堡，壁畫遺跡；上午順路參觀，下午赴努庫斯。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Toprak-Kala_01.jpg/960px-Toprak-Kala_01.jpg'}],
  'day-1229':[
   {n:'穆伊納克船隻墓園', d:'鹹海退卻後擱淺在沙漠裡的漁船，最震撼的末日景觀；中午光線拍船身，博物館視開放參觀。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Muynak_%288600889154%29.jpg/960px-Muynak_%288600889154%29.jpg'}],
  'day-1230':[
@@ -1842,12 +1928,12 @@ function dayCard(d, prefix){
     hotelBtns += '<button type="button" class="btn small" data-goto="' + h + '" aria-label="查看飯店卡片：' + esc(H.name) + '">' + ICON('bed') + esc(H.name) + '</button>';
   });
   var pend = d.pend.length ? d.pend.map(function(p){ return '<span class="tag-p">' + esc(p) + '</span>'; }).join('') : '<span class="muted">—</span>';
-  var spots = (SPOTS[id] || []).map(function(s){
+  var spots = (SPOTS[id] || []).map(function(s, i){
     return '<figure class="spot">' +
-      (s.img ? '<img loading="lazy" src="' + s.img + '" alt="' + esc(s.n) + '" onerror="this.style.display=\'none\'">' : '') +
+      (s.img ? '<a class="spot-link" data-lb="' + id + ':' + i + '" href="' + s.img.replace('/960px-', '/1920px-') + '" target="_blank" rel="noopener" aria-label="看大圖：' + esc(s.n) + '"><img loading="lazy" src="' + s.img + '" alt="' + esc(s.n) + '" onerror="this.parentNode.style.display=\'none\'"></a>' : '') +
       '<figcaption><b>' + esc(s.n) + '</b>' + (s.d ? '<span>' + esc(s.d) + '</span>' : '') + '</figcaption></figure>';
   }).join('');
-  var spotsBlock = spots ? '<div class="spots-wrap"><button type="button" class="btn small spots-toggle" aria-expanded="false">景點詳情 <span class="chev-t" aria-hidden="true">▾</span></button><div class="spots"><div class="spots-in">' + spots + '</div></div></div>' : '';
+  var spotsBlock = spots ? '<div class="spots-wrap"><button type="button" class="btn small spots-toggle" aria-expanded="false">景點詳情 <span class="chev-t" aria-hidden="true">▾</span></button><div class="spots"><div class="spots-in"><p class="spots-hint">點照片可以看大圖</p>' + spots + '</div></div></div>' : '';
   return '<article class="card day" id="' + id + '" data-iso="' + d.iso + '">' +
     '<h3 class="card-h"><button type="button" class="card-toggle" aria-expanded="false" aria-controls="' + id + '-body">' +
       '<span class="stamp" aria-hidden="true"><span class="mo">' + MONTHS[+d.key.slice(0,2)] + '</span><b>' + (+d.key.slice(2)) + '</b><small>週' + d.dow + '</small></span>' +
@@ -1920,20 +2006,32 @@ function renderAll(){
   $('#tmWxChips').innerHTML = wxLinks(['Darvaza','Ashgabat','Mary Turkmenistan','Nokhur']);
 
   // map nodes
+  function pillW(t){
+    var w = 18;
+    for (var i = 0; i < t.length; i++){
+      var c = t.charAt(i);
+      w += (t.charCodeAt(i) > 255) ? 15 : (c === ' ' ? 4.2 : ((c === '–' || c === '、') ? 9 : 8.6));
+    }
+    return Math.round(w);
+  }
   var g = '';
-  NODES.forEach(function(n, i){
+  NODES.forEach(function(n){
     var anchor = n.anchor || 'start';
-    g += '<g class="node" tabindex="0" role="link" data-goto="' + n.go + '" aria-label="第 ' + (i + 1) + ' 站 ' + n.zh + ' ' + n.en + '：跳到行程">' +
+    var pw = pillW(n.day), ph = 19;
+    var px = anchor === 'end' ? (n.x + n.lx - pw) : (anchor === 'middle' ? (n.x + n.lx - pw / 2) : (n.x + n.lx));
+    var py = n.pup ? (n.y + n.ly - 33) : (n.y + n.ly + 24);
+    g += '<g class="node" tabindex="0" role="link" data-goto="' + n.go + '" aria-label="' + n.zh + ' ' + n.en + '（' + n.day + '）：跳到行程">' +
       '<circle class="halo" cx="' + n.x + '" cy="' + n.y + '" r="15" fill="#fbf7ef" fill-opacity=".92" stroke="' + (n.tm ? '#94712f' : '#463b32') + '" stroke-opacity=".22" stroke-width="1"/>' +
       '<circle class="ring" cx="' + n.x + '" cy="' + n.y + '" r="10.5" fill="#fffdf9" stroke="' + (n.tm ? '#8a5f14' : '#1f1a16') + '" stroke-width="1.5"/>' +
-      '<text class="num' + (n.tm ? ' tm' : '') + '" x="' + n.x + '" y="' + (n.y + 4.5) + '">' + (i + 1) + '</text>' +
+      '<circle class="dot" cx="' + n.x + '" cy="' + n.y + '" r="3.4" fill="' + (n.tm ? '#b7791f' : '#0f6b69') + '"/>' +
       '<text class="lbl" x="' + (n.x + n.lx) + '" y="' + (n.y + n.ly) + '" text-anchor="' + anchor + '">' + n.zh + '</text>' +
       '<text class="lbl-en" x="' + (n.x + n.lx) + '" y="' + (n.y + n.ly + 17) + '" text-anchor="' + anchor + '">' + n.en + '</text>' +
-      (n.tm ? '<text class="lbl-tm" x="' + (n.x + n.lx) + '" y="' + (n.y + n.ly + 32) + '" text-anchor="' + anchor + '">土庫曼</text>' : '') + '</g>';
+      '<rect class="daypill' + (n.tm ? ' tm' : '') + '" x="' + px + '" y="' + py + '" width="' + pw + '" height="' + ph + '" rx="9.5"/>' +
+      '<text class="daypill-t" x="' + (px + pw / 2) + '" y="' + (py + 13.5) + '">' + n.day + '</text></g>';
   });
   $('#mapNodes').innerHTML = g;
-  $('#cityChips').innerHTML = NODES.map(function(n, i){
-    return '<button type="button" class="chip' + (n.tm ? ' tm' : '') + '" data-goto="' + n.go + '"><span class="pip" aria-hidden="true"></span><span class="chip-num">' + (i + 1) + '</span>' + n.zh + '</button>';
+  $('#cityChips').innerHTML = NODES.map(function(n){
+    return '<button type="button" class="chip' + (n.tm ? ' tm' : '') + '" data-goto="' + n.go + '"><span class="chip-day">' + n.day + '</span>' + n.zh + '</button>';
   }).join('');
 
   // pending
@@ -1993,9 +2091,72 @@ function goTo(id, opts){
   });
 }
 function scrollToTabs(){
-  var bar = $('.tabs-bar');
-  if (window.pageYOffset > bar.offsetTop) window.scrollTo({top: bar.offsetTop, behavior: reduceMotion ? 'auto' : 'smooth'});
+  var bar = $('.tabs-bar'), main = $('#main');
+  var target = main.offsetTop - bar.offsetHeight - 10;
+  if (window.pageYOffset > target) window.scrollTo({top: target, behavior: reduceMotion ? 'auto' : 'smooth'});
 }
+
+/* ---------- lightbox ---------- */
+var lbEl = null, lbList = [], lbIdx = 0, lbLastFocus = null;
+function lbBuild(){
+  if (lbEl) return lbEl;
+  lbEl = document.createElement('div');
+  lbEl.className = 'lb'; lbEl.id = 'lightbox'; lbEl.hidden = true;
+  lbEl.setAttribute('role', 'dialog'); lbEl.setAttribute('aria-modal', 'true'); lbEl.setAttribute('aria-label', '景點照片大圖');
+  lbEl.innerHTML = '<button type="button" class="lb-btn lb-close" aria-label="關閉">×</button>' +
+    '<button type="button" class="lb-btn lb-prev" aria-label="上一張">‹</button>' +
+    '<figure class="lb-fig"><img class="lb-img" alt=""><figcaption class="lb-cap"></figcaption></figure>' +
+    '<button type="button" class="lb-btn lb-next" aria-label="下一張">›</button>' +
+    '<p class="lb-count" aria-live="polite"></p>';
+  document.body.appendChild(lbEl);
+  lbEl.querySelector('.lb-close').addEventListener('click', lbClose);
+  lbEl.querySelector('.lb-prev').addEventListener('click', function(){ lbShow(lbIdx - 1); });
+  lbEl.querySelector('.lb-next').addEventListener('click', function(){ lbShow(lbIdx + 1); });
+  lbEl.addEventListener('click', function(e){ if (e.target === lbEl) lbClose(); });
+  var tx = null;
+  lbEl.addEventListener('touchstart', function(e){ tx = e.changedTouches[0].clientX; }, {passive:true});
+  lbEl.addEventListener('touchend', function(e){ if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 45) lbShow(lbIdx + (dx < 0 ? 1 : -1)); }, {passive:true});
+  return lbEl;
+}
+function lbShow(i){
+  if (!lbList.length) return;
+  lbIdx = (i + lbList.length) % lbList.length;
+  var s = lbList[lbIdx];
+  var img = lbEl.querySelector('.lb-img');
+  img.src = s.img.replace('/960px-', '/1920px-');
+  img.alt = s.n;
+  lbEl.querySelector('.lb-cap').innerHTML = '<b>' + esc(s.n) + '</b>' + (s.d ? '<span>' + esc(s.d) + '</span>' : '');
+  lbEl.querySelector('.lb-count').textContent = (lbIdx + 1) + ' / ' + lbList.length;
+  var single = lbList.length < 2;
+  lbEl.querySelector('.lb-prev').disabled = single;
+  lbEl.querySelector('.lb-next').disabled = single;
+}
+function lbOpen(cardId, rawIdx){
+  lbBuild();
+  var raw = SPOTS[cardId] || [];
+  lbList = raw.filter(function(s){ return s.img; });
+  if (!lbList.length) return;
+  var start = lbList.indexOf(raw[rawIdx]);
+  lbLastFocus = document.activeElement;
+  lbEl.hidden = false;
+  document.body.classList.add('lb-open');
+  requestAnimationFrame(function(){ lbEl.classList.add('show'); });
+  lbShow(start < 0 ? 0 : start);
+  lbEl.querySelector('.lb-close').focus();
+}
+function lbClose(){
+  if (!lbEl || lbEl.hidden) return;
+  lbEl.classList.remove('show');
+  lbEl.hidden = true;
+  document.body.classList.remove('lb-open');
+  if (lbLastFocus && lbLastFocus.focus) lbLastFocus.focus();
+}
+document.addEventListener('keydown', function(e){
+  if (!lbEl || lbEl.hidden) return;
+  if (e.key === 'Escape') lbClose();
+  else if (e.key === 'ArrowLeft') lbShow(lbIdx - 1);
+  else if (e.key === 'ArrowRight') lbShow(lbIdx + 1);
+});
 
 function bindNav(){
   var tablist = $('#tablist');
@@ -2015,6 +2176,8 @@ function bindNav(){
   });
 
   document.addEventListener('click', function(e){
+    var lb = e.target.closest('.spot-link[data-lb]');
+    if (lb) { e.preventDefault(); var p = lb.dataset.lb.split(':'); lbOpen(p[0], +p[1]); return; }
     var g = e.target.closest('[data-goto]');
     if (g) { e.preventDefault(); goTo(g.dataset.goto); return; }
     var tl = e.target.closest('[data-tablink]');
@@ -2177,7 +2340,7 @@ function tick(){
   var n = now().getTime(), ti = todayInfo();
   var loc = $('#cdLocal');
   if (loc) {
-    try { loc.innerHTML = '塔什干／阿什哈巴德現在時間 <b>' + new Date().toLocaleTimeString('zh-TW', {timeZone:'Asia/Tashkent', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false}) + '</b>（比台北慢 3 小時）'; } catch(e){ loc.textContent = ''; }
+    try { loc.innerHTML = '塔什干現在時間 <b>' + new Date().toLocaleTimeString('zh-TW', {timeZone:'Asia/Tashkent', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false}) + '</b>（比台北慢 3 小時）'; } catch(e){ loc.textContent = ''; }
   }
   var units = $('#cdUnits'), text = $('#cdText'), label = $('#cdLabel'), sub = $('#cdSub');
   if (n < TARGET) {
@@ -2207,6 +2370,8 @@ var t = applyToday();
 fromHash();
 var sp2 = new URLSearchParams(location.search).get('spots');
 if (sp2) { var el2 = document.getElementById(sp2); if (el2) { activateTab(sp2.indexOf('tm-') === 0 ? 'turkmen' : 'daily', {hash:false}); setExpanded(el2, true); var t2 = el2.querySelector('.spots-toggle'); if (t2) t2.click(); setTimeout(function(){ el2.scrollIntoView({block:'start', behavior:'instant'}); }, 50); } }
+var lbp = new URLSearchParams(location.search).get('lb');
+if (lbp) { var pp = lbp.split(':'); var el3 = document.getElementById(pp[0]); if (el3) { activateTab(pp[0].indexOf('tm-') === 0 ? 'turkmen' : 'daily', {hash:false}); setExpanded(el3, true); var t3 = el3.querySelector('.spots-toggle'); if (t3) t3.click(); setTimeout(function(){ lbOpen(pp[0], +pp[1] || 0); }, 60); } }
 if (!location.hash && t.phase === 'during' && t.primary) goTo(t.primary, {hash:false});
 tick(); setInterval(tick, 1000);
 window.addEventListener('beforeprint', function(){ $$('.card.day').forEach(function(c){ setExpanded(c, true); }); });
