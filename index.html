@@ -283,6 +283,7 @@ tr.today-row td.date-cell{box-shadow:inset 3px 0 0 var(--terra),inset -1px 0 0 v
 .who{display:inline-flex;align-items:center;font-size:.68rem;font-weight:600;letter-spacing:.08em;border-radius:var(--r-pill);padding:1px 9px;line-height:1.6;margin-right:4px}
 .who.g{background:var(--turq-pale);color:var(--turq);border:1px solid rgba(15,107,105,.28)}
 .who.l{background:var(--indigo-pale);color:var(--indigo-3);border:1px solid rgba(58,67,128,.28)}
+.list-card .li-reason{display:block;margin-top:2px;font-size:.85em;line-height:1.6;color:var(--ink-soft)}
 .tl-h .who{margin-right:0}
 /* info panel */
 .info{margin:0;display:grid;gap:0;font-size:.88rem;line-height:1.65;background:var(--paper);border:1px solid var(--hair-2);border-radius:var(--r);padding:6px 16px;align-self:start}
@@ -1098,7 +1099,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
       <h3 class="sec-title" id="tools-title">小工具</h3>
       <div class="tools-grid">
         <div class="card tool fx-tool">
-          <h4>即時匯率（美金基準・免費 API）</h4>
+          <h4>即時匯率（美金基準）</h4>
           <div class="fx-cards">
             <div class="fx-card"><span class="fx-cur">🇹🇼 台幣 TWD</span><span class="fx-rate">1 USD ＝<b id="liveTwd">—</b></span></div>
             <div class="fx-card"><span class="fx-cur">🇺🇿 蘇姆 UZS</span><span class="fx-rate">1 USD ＝<b id="liveUzs">—</b></span></div>
@@ -1114,7 +1115,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
           <div class="city-chips">
             <button type="button" class="chip" data-usd="65" aria-label="帶入落地簽 65 美金">落地簽 US$65</button>
           </div>
-          <p class="fx-note">即時匯率由 open.er-api.com 提供（免費，無需金鑰）；離線時顯示 2026-12-06 緩存匯率。</p>
+          <p class="fx-note">即時匯率由 open.er-api.com 提供；離線時顯示 2026-12-06 緩存匯率。</p>
         </div>
         <div class="card tool phrase">
           <h4>俄語／烏茲別克語小抄</h4>
@@ -1206,7 +1207,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
       <div class="two-col spaced">
         <div class="card list-card"><h3>烏茲別克（另計）</h3><ul>
           <li>落地簽：約 US$65／人，機場現金</li>
-          <li>Nukus→Khiva 接送：約 US$100（12/30，僅 Leo——旅伴當天搭機回塔什干，Leo 獨自返回希瓦續住）</li>
+          <li>Nukus→Khiva 接送：約 US$100（12/30）<span class="who l">僅 Leo</span><span class="li-reason">旅伴當天搭機回塔什干，Leo 獨自返回希瓦續住</span></li>
           <li>駱駝體驗（Nuratau，全組）：未報價</li></ul></div>
         <div class="card list-card"><h3>小費指南（自願、現金）</h3><ul>
           <li>導遊全日 US$10–20／組，半日 US$5–10／組</li>
@@ -1428,7 +1429,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
     <g class="art" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M20 51.6h190" stroke-width="1" stroke-opacity=".55"/><path d="M60 55.6h110" stroke-width=".8" stroke-opacity=".3"/></g>
     <path d="M12 51.6l3-3 3 3-3 3zM212 51.6l3-3 3 3-3 3z" fill="#94712f" fill-opacity=".85"/>
   </svg>
-  <span class="foot-title">冬季中亞絲路之旅 ・ 旅伴共用行程手帳</span>標示「待確認」的項目以旅行社最終確認為準。<br>2026-12-07 更新：即時匯率改為免費 API 三幣別卡片、每日行程新增景點詳情與照片、土庫曼台灣旅客注意事項、土庫曼費用移至土庫曼分頁、保險與 Leo 專屬費用標示補齊；提醒事項改為打包清單。
+  <span class="foot-title">冬季中亞絲路之旅 ・ 旅伴共用行程手帳</span>標示「待確認」的項目以旅行社最終確認為準。<br>2026-12-07 更新：即時匯率改為三幣別卡片、每日行程新增景點詳情與照片、土庫曼台灣旅客注意事項、土庫曼費用移至土庫曼分頁、保險與 Leo 專屬費用標示補齊；提醒事項改為打包清單。
 </footer>
 
 <!-- Driver overlay -->
