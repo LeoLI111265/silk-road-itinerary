@@ -154,6 +154,13 @@ svg.ico{width:1.1em;height:1.1em;vertical-align:-.18em;flex:none}
 .route-map .node .ring,.route-map .node .dot{transition:fill .2s,stroke .2s}
 .route-map .node:hover .dot,.route-map .node:focus .dot{fill:var(--terra)}
 .route-map .node:hover .ring{stroke:var(--terra)}
+.route-map .num{font-family:var(--sans);font-size:12.5px;font-weight:700;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.route-map .num.tm{fill:#8a5f14}
+.route-map .node:hover .num{fill:var(--terra)}
+.route-map .lbl-date{font-family:var(--sans);font-size:12px;font-weight:600;fill:#8a5f14;paint-order:stroke;stroke:#fbf7ef;stroke-width:4px;stroke-linejoin:round}
+.route-map .leg{font-family:var(--sans);font-size:12.5px;fill:var(--ink-soft);paint-order:stroke;stroke:#fbf7ef;stroke-width:4px;stroke-linejoin:round}
+.map-legend i.numdot{border:1.4px solid var(--ink);border-radius:50%;width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;font-size:.62rem;font-style:normal;font-weight:700;color:var(--ink);background:#fffdf9}
+.chip-num{font-weight:700;color:var(--ink-soft);margin-right:1px}
 .route-map .node:focus{outline:none}
 .route-map .node:focus-visible .halo{stroke:var(--turq-2);stroke-width:2.5;stroke-opacity:1}
 .route-map .lbl,.route-map .lbl-en{paint-order:stroke;stroke:#fbf7ef;stroke-linejoin:round}
@@ -832,7 +839,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
       <div class="kicker">Via Serica · Winter 2026</div>
       <h1>冬季中亞<span class="gold">絲路</span>之旅</h1>
       <div class="dates">2026.12.20（日） — 2027.01.01（五）
-        <small>上海轉機 → 烏茲別克 Uzbekistan → 旅伴返台<span class="sep" aria-hidden="true">◆</span><span class="sr-only">｜</span>Leo 延伸：土庫曼 Turkmenistan 至 01.05</small>
+        <small>上海轉機 → 烏茲別克 Uzbekistan → Faith、Megan 返台<span class="sep" aria-hidden="true">◆</span><span class="sr-only">｜</span>Leo 延伸：土庫曼 Turkmenistan 至 01.05</small>
       </div>
     </div>
     <!-- editorial frieze: a symmetric skyline around a caravan, all at one hairline weight -->
@@ -885,7 +892,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
       </div>
 
       <div class="map-box">
-        <h2>商隊路線圖 <small>點城市標記跳到當日行程</small></h2>
+        <h2>商隊路線圖 <small>數字為停留順序・點城市標記跳到當日行程</small></h2>
         <div class="map-scroll">
         <svg class="route-map" viewBox="0 0 1000 420" role="group" aria-label="絲路路線圖：上海、塔什干、撒馬爾罕、Nuratau、布哈拉、希瓦、努庫斯、Darvaza、阿什哈巴德">
           <defs>
@@ -975,6 +982,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
         </svg>
         </div>
         <div class="map-legend" aria-hidden="true">
+          <span><i class="numdot">1</i>停留順序</span>
           <span><i class="dot" style="color:#0f6b69"></i>航班</span>
           <span><i style="color:#a2462a"></i>烏茲別克陸路／火車</span>
           <span><i class="dash" style="color:#b7791f"></i>Leo 土庫曼段</span>
@@ -1044,7 +1052,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
   <section class="tab-panel" id="panel-reminders" role="tabpanel" aria-labelledby="tab-reminders" tabindex="0" hidden>
     <div class="panel-head">
       <span class="medallion" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-bag"/></svg></span>
-      <div><h2>打包清單</h2><p>打包清單會記在這支裝置上（localStorage），每人各自勾選</p></div>
+      <div><h2>打包清單</h2><p>勾選狀態會存在這支裝置上，每個人用自己的手機勾自己的</p></div>
     </div>
 
     <div class="card progress-box" aria-live="polite">
@@ -1069,10 +1077,10 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
         <h3><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-alert"/></svg>旅行中要注意</h3>
         <ul>
           <li><b>塔什干機場主動要求核發簽證＋入境章</b>：官員有時誤認台灣護照可免簽，務必堅持辦妥；被問職業據實回答</li>
-          <li>每站保留住宿登記單至離境，陸路出境尤其重要</li>
-          <li>冬季日落早（17:00–18:00），把握日光；Muynak 與沙漠夜間極寒防風</li>
-          <li>市集僅瀏覽拍照，不購物施壓；議價與小費以小額美金或當地貨幣</li>
-          <li>飲水喝瓶裝水；生冷食物適量；長途車程備暈車藥</li>
+          <li>每一站的住宿登記單都留到離境為止，陸路出境時特別重要</li>
+          <li>冬季日落早（17:00–18:00），白天把握日光；Muynak 和沙漠夜裡非常冷，防風保暖要做好</li>
+          <li>市集逛逛拍照就好，不用買東西；議價和小費準備小額美金或當地貨幣</li>
+          <li>喝瓶裝水；生冷食物適量；長途車程備暈車藥</li>
           <li>Leo 土庫曼段注意：禁止無人機；政府建築、軍警、機場禁止拍攝，先問導遊；外國 SIM 幾乎無訊號</li>
         </ul>
       </div>
@@ -1082,7 +1090,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
           <li>烏茲別克落地簽：<b>US$65</b>（現場以櫃檯金額為準）</li>
           <li>餐飲、額外門票、小費、紀念品、雜支：約 <b>US$300–500</b></li>
           <li>團費尾款：見<a href="#costs" data-tablink="costs">費用頁</a>（出發前依最終帳單繳付）</li>
-          <li>當地 ATM 與刷卡不普及，勿依賴；現金分開存放</li>
+          <li>當地 ATM 和刷卡都不普及，不要只靠卡；現金分開放，不要全放一起</li>
         </ul>
       </div>
     </div>
@@ -1093,10 +1101,9 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
   <section class="tab-panel" id="panel-tools" role="tabpanel" aria-labelledby="tab-tools" tabindex="0" hidden>
     <div class="panel-head">
       <span class="medallion" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-coins"/></svg></span>
-      <div><h2>小工具</h2><p>匯率換算與俄語／烏茲別克語小抄，出發前與旅途中都用得到</p></div>
+      <div><h2 id="tools-h">小工具</h2><p>匯率換算與俄語／烏茲別克語小抄，出發前與旅途中都用得到</p></div>
     </div>
-    <section class="block" aria-labelledby="tools-title">
-      <h3 class="sec-title" id="tools-title">小工具</h3>
+    <section class="block" aria-labelledby="tools-h">
       <div class="tools-grid">
         <div class="card tool fx-tool">
           <h4>即時匯率（美金基準）</h4>
@@ -1143,15 +1150,15 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
   <section class="tab-panel" id="panel-costs" role="tabpanel" aria-labelledby="tab-costs" tabindex="0" hidden>
     <div class="panel-head">
       <span class="medallion" aria-hidden="true"><svg class="wide" viewBox="0 0 200 80"><use href="#i-wall"/></svg></span>
-      <div><h2>費用與文件備忘</h2><p>三人分攤明細以 MIMFRI 修正後數字計算；尾款待旅行社最終帳單扣除未用機票。Leo 全程還要付多少見下方總覽，土庫曼明細見 Leo 的土庫曼行程頁</p></div>
+      <div><h2>費用與文件備忘</h2><p>三人分攤以 MIMFRI 修正後的數字計算；尾款還會再扣掉未用的機票，以旅行社最終帳單為準。Leo 全程還要付多少見下方總覽；土庫曼的明細在最後一頁</p></div>
     </div>
     <section class="block" aria-labelledby="fee-title">
       <h3 class="sec-title" id="fee-title"><svg class="ico" aria-hidden="true"><use href="#i-coins"/></svg>烏茲別克團費（每人）</h3>
       <div class="fee-grid">
-        <div class="card fee"><div class="who-l">Leo 尾款</div><div class="amt">US$1,302</div><div class="sub">團費 1,830 − 飯店 318 − 訂金分攤 210<br>未用機票扣除待套用</div></div>
+        <div class="card fee"><div class="who-l">Leo 尾款</div><div class="amt">US$1,302</div><div class="sub">團費 1,830 − 飯店 318 − 訂金分攤 210<br>未用機票扣除待帳單確認</div></div>
         <div class="card fee"><div class="who-l">旅伴每人尾款</div><div class="amt">US$1,206</div><div class="sub">團費 1,675 − 飯店 259 − 訂金分攤 210<br>Faith、Megan 每人</div></div>
         <div class="card fee"><div class="who-l">三人尾款合計</div><div class="amt">US$3,714</div><div class="sub">5,180 − 飯店扣抵 836 − 訂金 630<br>MIMFRI 修正後數字</div></div>
-        <div class="card fee"><div class="who-l">已付 US$933</div><div class="amt mid">Megan 先墊付</div><div class="sub">旅行社認列 US$900（訂金 630 ＋ 邀請函 270）<br>差額約 US$33 為轉帳手續費</div></div>
+        <div class="card fee"><div class="who-l">已付 US$933</div><div class="amt mid">Megan 先墊付</div><div class="sub">旅行社認列 US$900（訂金 630＋邀請函 270），差額約 US$33 是轉帳手續費</div></div>
       </div>
       <div class="table-wrap breakdown-wrap" style="margin-top:18px">
         <table>
@@ -1159,16 +1166,16 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
           <thead><tr><th scope="col">項目</th><th scope="col" class="num">Leo</th><th scope="col" class="num">旅伴每人</th><th scope="col" class="num">三人合計</th></tr></thead>
           <tbody>
             <tr><td>團費基準<span class="formula">旅行社最終行程報價</span></td><td class="num">US$1,830</td><td class="num">US$1,675</td><td class="num">US$5,180</td></tr>
-            <tr><td>飯店分攤（現場付）<span class="formula">Leo 40＋47＋30＋65＋42＋75＋0＋19＝318；旅伴 28＋44＋24＋33＋29＋58＋22＋21＝259<br>（依序：Premiere／Registon／Riad Nur／Eshoni／Art House／Jipek／MIMFRI／稅費）</span></td><td class="num">US$318</td><td class="num">US$259</td><td class="num">US$836</td></tr>
+            <tr><td>飯店分攤（現場付）<span class="formula">依飯店順序分攤（Premiere／Registon／Riad Nur／Eshoni／Art House／Jipek／MIMFRI／稅費）：Leo 40＋47＋30＋65＋42＋75＋0＋19＝318；Faith、Megan 每人 28＋44＋24＋33＋29＋58＋22＋21＝259</span></td><td class="num">US$318</td><td class="num">US$259</td><td class="num">US$836</td></tr>
             <tr><td>訂金分攤（已付）<span class="formula">630 ÷ 3 ＝ 210</span></td><td class="num">US$210</td><td class="num">US$210</td><td class="num">US$630</td></tr>
-            <tr class="total"><td>尾款（扣除前）<span class="formula">Leo：1,830 − 318 − 210；旅伴：1,675 − 259 − 210；合計：5,180 − 836 − 630</span></td><td class="num">US$1,302</td><td class="num">US$1,206</td><td class="num">US$3,714</td></tr>
-            <tr><td>邀請函（已付，含於 900）<span class="formula">270 ÷ 3 ＝ 90</span></td><td class="num">US$90</td><td class="num">US$90</td><td class="num">US$270</td></tr>
-            <tr><td>落地簽（機場現金，約）<span class="formula">約 65 × 1 人</span></td><td class="num">US$65</td><td class="num">US$65</td><td class="num">US$195</td></tr>
-            <tr class="grand"><td>烏茲別克合計<span class="formula">Leo：1,830 ＋ 90 ＋ 65；旅伴：1,675 ＋ 90 ＋ 65；合計：5,180 ＋ 270 ＋ 195</span></td><td class="num">US$1,985</td><td class="num">US$1,830</td><td class="num">US$5,645</td></tr>
+            <tr class="total"><td>尾款（扣除前）<span class="formula">Leo：1,830 − 318 − 210；Faith、Megan：1,675 − 259 − 210；合計：5,180 − 836 − 630</span></td><td class="num">US$1,302</td><td class="num">US$1,206</td><td class="num">US$3,714</td></tr>
+            <tr><td>邀請函（已付，含在 US$900 裡）<span class="formula">270 ÷ 3 ＝ 90</span></td><td class="num">US$90</td><td class="num">US$90</td><td class="num">US$270</td></tr>
+            <tr><td>落地簽（機場現金）<span class="formula">每人約 US$65，機場付現金</span></td><td class="num">US$65</td><td class="num">US$65</td><td class="num">US$195</td></tr>
+            <tr class="grand"><td>烏茲別克合計<span class="formula">Leo：1,830 ＋ 90 ＋ 65；Faith、Megan：1,675 ＋ 90 ＋ 65；合計：5,180 ＋ 270 ＋ 195</span></td><td class="num">US$1,985</td><td class="num">US$1,830</td><td class="num">US$5,645</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="ver-note">Megan 已先墊付 US$933（實付 US$932.96，旅行社認列 US$900）；Leo 與 Faith 各應付 Megan US$311。僅收現金飯店：Riad Nur、Art House、Jipek Joli Inn、Leo 希瓦續住。</p>
+      <p class="ver-note">Megan 已先墊付 US$933（實付 US$932.96，旅行社認列 US$900）；Leo 與 Faith 各應付 Megan US$311。只收現金的飯店：Riad Nur、Art House、Jipek Joli Inn 和 Leo 希瓦續住的兩晚。</p>
       <h3 class="sec-title" id="leo-pay"><svg class="ico" aria-hidden="true"><use href="#i-coins"/></svg>Leo 還要付多少（全程總覽）</h3>
       <div class="table-wrap breakdown-wrap">
         <table>
@@ -1177,7 +1184,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
           <tbody>
             <tr class="group"><td colspan="3">烏茲別克段</td></tr>
             <tr><td>尾款</td><td class="num">US$1,302</td><td>1,830 − 318 − 210</td></tr>
-            <tr><td>現場飯店（烏茲別克＋希瓦續住）</td><td class="num">US$402</td><td>318 ＋ 84</td></tr>
+            <tr><td>飯店（現場付，含希瓦續住）</td><td class="num">US$402</td><td>318 ＋ 84</td></tr>
             <tr><td>落地簽（機場現金）</td><td class="num">US$65</td><td>—</td></tr>
             <tr><td>Nukus→Khiva 接送（僅 Leo）</td><td class="num">約 US$100</td><td>—</td></tr>
             <tr class="subtotal"><td>烏茲別克小計</td><td class="num">US$1,869</td><td>1,302＋402＋65＋100</td></tr>
@@ -1192,12 +1199,12 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
           </tbody>
         </table>
       </div>
-      <p class="pay-sub">全程總費用約 US$3,819，另加轉帳手續費分攤 US$11（933−900＝33，÷3），Leo 總支出約 US$3,830。e-Visa US$40 旅行社稱含於 900，待帳單確認；若另計，總共再加 40。旅伴每人還要付：<b>US$1,841</b> ＝ 尾款 1,206 ＋ 現場飯店 259 ＋ 落地簽 65 ＋ 還 Megan 311。</p>
-      <p class="pay-sub">現金準備：僅收現金飯店約 US$230 ＋ 落地簽 65 ＋ 邊境現金約 50 ＋ 小費約 40 ＝ 約 US$385；接送 135 視旅行社收款方式，建議也備現金。其餘現場飯店約 172 可刷卡。以上皆為未用機票與住宿扣除前的數字。</p>
+      <p class="pay-sub">全程總費用約 US$3,819，再加轉帳手續費分攤 US$11（33÷3），Leo 總支出約 US$3,830。土庫曼 e-Visa US$40 旅行社說含在 US$900 裡，待帳單確認；如果帳單另外算，總額再加 40。Faith、Megan 每人還要付 <b>US$1,841</b>：尾款 1,206＋飯店現場付 259＋落地簽 65＋還 Megan 311。</p>
+      <p class="pay-sub">Leo 現金準備：只收現金的飯店約 US$230＋落地簽 65＋邊境現金約 50＋小費約 40，合計約 US$385；兩趟接送共 US$135，看旅行社怎麼收，建議也先備現金。其他現場付的飯店約 US$172 可以刷卡。以上是還沒扣未用機票和住宿前的數字。</p>
       <div class="two-col spaced">
         <div class="card list-card yes"><h3>團費包含</h3><ul>
-          <li>住宿含早餐</li><li>行程內專車與火車</li><li>12/30 旅伴國內航班</li><li>當地英文導遊</li><li>景點門票</li><li>手抓飯課程</li>
-          <li>Nuratau 餐食（12/24 午晚餐、12/25 午餐）</li><li>12/31 旅伴送機</li></ul></div>
+          <li>住宿含早餐</li><li>行程內專車與火車</li><li>12/30 Faith、Megan 國內航班</li><li>當地英文導遊</li><li>景點門票</li><li>手抓飯課程</li>
+          <li>Nuratau 餐食（12/24 午晚餐、12/25 午餐）</li><li>12/31 Faith、Megan 送機</li></ul></div>
         <div class="card list-card no"><h3>未含</h3><ul>
           <li>國際機票</li><li>落地簽費用</li><li>旅遊保險（須自備）</li><li>小費</li><li>未列餐飲</li><li>個人消費</li><li>上海住宿</li></ul></div>
       </div>
@@ -1326,7 +1333,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
 
     <div class="panel-head">
       <span class="medallion" aria-hidden="true"><svg viewBox="0 0 80 60"><use href="#i-yurt"/></svg></span>
-      <div><h2>Leo 的土庫曼行程</h2><p>獨行・2027/01/01 – 01/05・完整版（總表 → 逐日 → 費用 → 文件與注意 → 待確認）</p></div>
+      <div><h2>Leo 的土庫曼行程</h2><p>獨行・2027/01/01 – 01/05・完整版（路線圖 → 總表 → 逐日 → 費用 → 文件與注意 → 待確認）</p></div>
     </div>
 
     <div class="alert-tm" role="note">
@@ -1341,6 +1348,143 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
       </ul>
       <p class="alert-src">資料來源：美國國務院旅遊警示、英國 FCDO、台灣外交部領務局（2026-12-07 查核）；未確認事項以旅行社出發前確認為準。</p>
     </div>
+
+    <section class="block" aria-labelledby="tm-map-title">
+      <h3 class="sec-title" id="tm-map-title">土庫曼路線圖</h3>
+      <div class="map-box">
+        <div class="map-scroll">
+        <svg class="route-map" viewBox="0 0 1000 460" role="group" aria-label="土庫曼路線圖：Shavat 邊境、庫尼亞-烏爾根奇、Darvaza、阿什哈巴德、梅爾夫古城、Kow-Ata、Nokhur">
+          <defs>
+            <pattern id="tmSand" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+              <circle cx="2" cy="2" r=".75" fill="#94712f" fill-opacity=".38"/><circle cx="6.5" cy="6.5" r=".55" fill="#94712f" fill-opacity=".26"/>
+            </pattern>
+            <radialGradient id="tmFade" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+            <mask id="tmMask"><rect width="1000" height="460" fill="url(#tmFade)"/></mask>
+            <radialGradient id="tmVignette" cx="50%" cy="45%" r="70%"><stop offset=".65" stop-color="#e9dcc2" stop-opacity="0"/><stop offset="1" stop-color="#e9dcc2" stop-opacity=".55"/></radialGradient>
+          </defs>
+          <rect width="1000" height="460" fill="url(#tmVignette)"/>
+          <g fill="none" stroke="#94712f" stroke-opacity=".16" stroke-width=".8" stroke-dasharray="1 5">
+            <path d="M0 115H1000M0 230H1000M0 345H1000M200 0V460M400 0V460M600 0V460M800 0V460"/>
+          </g>
+          <!-- Caspian wash -->
+          <path d="M0 110 L66 150 L86 205 L58 265 L0 310 Z" fill="#2a8f8c" fill-opacity=".08"/>
+          <!-- country outline -->
+          <path d="M66 150 L125 65 L287 65 L450 80 L547 85 L645 105 L697 140 L775 205 L905 255 L937 315 L840 340 L710 355 L612 345 L515 320 L385 290 L287 265 L157 240 L86 205 Z" fill="#f6efdd" stroke="#94712f" stroke-opacity=".55" stroke-width="1.3" stroke-linejoin="round"/>
+          <g mask="url(#tmMask)">
+            <ellipse cx="560" cy="200" rx="230" ry="95" fill="url(#tmSand)"/>
+          </g>
+          <!-- Kopet Dag -->
+          <g fill="none" stroke="#6f6256" stroke-opacity=".5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M300 300l10-14 7 8 9-13 8 10 7-8 11 17M370 315l10-14 7 8 9-13 8 10 7-8 11 17M470 330l10-14 7 8 9-13 8 10 7-8 11 17"/>
+          </g>
+          <g class="deco-text" font-family="Cormorant Garamond, Noto Serif TC, serif" font-style="italic" fill="#8a7a66" letter-spacing="2">
+            <text x="560" y="185" text-anchor="middle" font-size="15">Karakum · 卡拉庫姆沙漠</text>
+            <text x="430" y="352" text-anchor="middle" font-size="12.5">Kopet Dag · 科佩特山脈</text>
+            <text x="730" y="78" text-anchor="middle" font-size="13">Uzbekistan · 烏茲別克</text>
+            <text x="805" y="392" text-anchor="middle" font-size="13">Afghanistan · 阿富汗</text>
+            <text x="470" y="398" text-anchor="middle" font-size="13">Iran · 伊朗</text>
+            <text x="30" y="225" text-anchor="middle" font-size="13" transform="rotate(-72 30 225)">Caspian Sea · 裏海</text>
+          </g>
+          <!-- compass rose -->
+          <g transform="translate(920 84)" fill="none" stroke="#6f6256" stroke-width=".9">
+            <circle r="30" stroke-opacity=".45"/>
+            <circle r="24" stroke-opacity=".25" stroke-dasharray="1 3"/>
+            <path d="M0-36L5 0 0 36-5 0z" fill="#fbf7ef"/>
+            <path d="M0-36L5 0H-5z" fill="#a2462a" fill-opacity=".85" stroke="none"/>
+            <path d="M-36 0L0 4 36 0 0-4z" fill="#fbf7ef" stroke-opacity=".7"/>
+            <path d="M-17-17l20 20M17-17l-20 20" stroke-opacity=".3"/>
+            <text y="-41" text-anchor="middle" font-family="Cormorant Garamond, serif" font-weight="600" font-size="14" fill="#463b32" stroke="none" letter-spacing="1">N</text>
+          </g>
+          <!-- routes -->
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <g stroke="#fbf7ef" stroke-width="7">
+              <path d="M575 105C545 88 520 72 492 64C470 95 458 130 446 167C443 205 442 245 442 282"/>
+              <path d="M442 282C520 300 600 300 677 296"/>
+              <path d="M442 282C415 268 388 258 360 250C348 260 338 269 330 278"/>
+            </g>
+            <path d="M575 105C545 88 520 72 492 64C470 95 458 130 446 167C443 205 442 245 442 282" stroke="#b7791f" stroke-width="3"/>
+            <path d="M442 282C520 300 600 300 677 296" stroke="#b7791f" stroke-width="2.2" stroke-dasharray="6 5"/>
+            <path d="M442 282C415 268 388 258 360 250C348 260 338 269 330 278" stroke="#b7791f" stroke-width="2.2" stroke-dasharray="6 5"/>
+          </g>
+          <!-- leg labels -->
+          <g class="leg">
+            <text x="533" y="70" text-anchor="middle">約 1 小時</text>
+            <text x="472" y="116">約 4 小時</text>
+            <text x="458" y="228">約 4 小時</text>
+            <text x="560" y="324" text-anchor="middle">約 360 公里・單程約 5 小時</text>
+            <text x="398" y="242" text-anchor="middle">約 110 公里</text>
+            <text x="370" y="264">山路</text>
+          </g>
+          <!-- Dashoguz (pass-through city, no stop number) -->
+          <circle cx="548" cy="90" r="3" fill="#8a7a66"/>
+          <text x="542" y="110" text-anchor="end" font-size="11.5" fill="#8a7a66" paint-order="stroke" stroke="#fbf7ef" stroke-width="4" stroke-linejoin="round">達紹古茲 Dashoguz</text>
+          <!-- nodes -->
+          <g class="node" tabindex="0" role="link" data-goto="tm-0101" aria-label="第 1 站 Shavat 邊境：跳到行程">
+            <circle class="halo" cx="575" cy="105" r="15" fill="#fbf7ef" fill-opacity=".92" stroke="#94712f" stroke-opacity=".22" stroke-width="1"/>
+            <circle class="ring" cx="575" cy="105" r="10.5" fill="#fffdf9" stroke="#8a5f14" stroke-width="1.5"/>
+            <text class="num tm" x="575" y="109.5">1</text>
+            <text class="lbl" x="591" y="99">Shavat 邊境</text>
+            <text class="lbl-en" x="591" y="116">Shavat Border</text>
+            <text class="lbl-date" x="591" y="131">1/1 入境</text>
+          </g>
+          <g class="node" tabindex="0" role="link" data-goto="tm-0101" aria-label="第 2 站 庫尼亞-烏爾根奇：跳到行程">
+            <circle class="halo" cx="492" cy="64" r="15" fill="#fbf7ef" fill-opacity=".92" stroke="#94712f" stroke-opacity=".22" stroke-width="1"/>
+            <circle class="ring" cx="492" cy="64" r="10.5" fill="#fffdf9" stroke="#8a5f14" stroke-width="1.5"/>
+            <text class="num tm" x="492" y="68.5">2</text>
+            <text class="lbl" x="492" y="34" text-anchor="middle">庫尼亞-烏爾根奇</text>
+            <text class="lbl-en" x="492" y="51" text-anchor="middle">Kunya-Urgench</text>
+            <text class="lbl-date" x="492" y="90" text-anchor="middle">1/1</text>
+          </g>
+          <g class="node" tabindex="0" role="link" data-goto="tm-0101" aria-label="第 3 站 Darvaza 火山口：跳到行程">
+            <circle class="halo" cx="446" cy="167" r="15" fill="#fbf7ef" fill-opacity=".92" stroke="#94712f" stroke-opacity=".22" stroke-width="1"/>
+            <circle class="ring" cx="446" cy="167" r="10.5" fill="#fffdf9" stroke="#8a5f14" stroke-width="1.5"/>
+            <text class="num tm" x="446" y="171.5">3</text>
+            <text class="lbl" x="430" y="165" text-anchor="end">Darvaza 火山口</text>
+            <text class="lbl-en" x="430" y="182" text-anchor="end">Gas Crater</text>
+            <text class="lbl-date" x="430" y="197" text-anchor="end">1/1 住蒙古包</text>
+          </g>
+          <g class="node" tabindex="0" role="link" data-goto="tm-0102" aria-label="第 4 站 阿什哈巴德：跳到行程">
+            <circle class="halo" cx="442" cy="282" r="15" fill="#fbf7ef" fill-opacity=".92" stroke="#94712f" stroke-opacity=".22" stroke-width="1"/>
+            <circle class="ring" cx="442" cy="282" r="10.5" fill="#fffdf9" stroke="#8a5f14" stroke-width="1.5"/>
+            <text class="num tm" x="442" y="286.5">4</text>
+            <text class="lbl" x="458" y="280">阿什哈巴德</text>
+            <text class="lbl-en" x="458" y="297">Ashgabat</text>
+            <text class="lbl-date" x="458" y="312">1/2–1/5 住宿基地</text>
+          </g>
+          <g class="node" tabindex="0" role="link" data-goto="tm-0103" aria-label="第 5 站 梅爾夫古城：跳到行程">
+            <circle class="halo" cx="677" cy="296" r="15" fill="#fbf7ef" fill-opacity=".92" stroke="#94712f" stroke-opacity=".22" stroke-width="1"/>
+            <circle class="ring" cx="677" cy="296" r="10.5" fill="#fffdf9" stroke="#8a5f14" stroke-width="1.5"/>
+            <text class="num tm" x="677" y="300.5">5</text>
+            <text class="lbl" x="693" y="294">梅爾夫古城</text>
+            <text class="lbl-en" x="693" y="311">Merv</text>
+            <text class="lbl-date" x="693" y="326">1/3 一日往返</text>
+          </g>
+          <g class="node" tabindex="0" role="link" data-goto="tm-0104" aria-label="第 6 站 Kow-Ata 地下湖：跳到行程">
+            <circle class="halo" cx="360" cy="250" r="15" fill="#fbf7ef" fill-opacity=".92" stroke="#94712f" stroke-opacity=".22" stroke-width="1"/>
+            <circle class="ring" cx="360" cy="250" r="10.5" fill="#fffdf9" stroke="#8a5f14" stroke-width="1.5"/>
+            <text class="num tm" x="360" y="254.5">6</text>
+            <text class="lbl" x="346" y="232" text-anchor="end">Kow-Ata 地下湖</text>
+            <text class="lbl-en" x="346" y="249" text-anchor="end">Kow-Ata</text>
+            <text class="lbl-date" x="346" y="264" text-anchor="end">1/4 一日往返</text>
+          </g>
+          <g class="node" tabindex="0" role="link" data-goto="tm-0104" aria-label="第 7 站 Nokhur 山村：跳到行程">
+            <circle class="halo" cx="330" cy="278" r="15" fill="#fbf7ef" fill-opacity=".92" stroke="#94712f" stroke-opacity=".22" stroke-width="1"/>
+            <circle class="ring" cx="330" cy="278" r="10.5" fill="#fffdf9" stroke="#8a5f14" stroke-width="1.5"/>
+            <text class="num tm" x="330" y="282.5">7</text>
+            <text class="lbl" x="314" y="276" text-anchor="end">Nokhur 山村</text>
+            <text class="lbl-en" x="314" y="293" text-anchor="end">Nokhur</text>
+            <text class="lbl-date" x="314" y="308" text-anchor="end">1/4 一日往返</text>
+          </g>
+        </svg>
+        </div>
+        <div class="map-legend" aria-hidden="true">
+          <span><i class="numdot">1</i>停留順序</span>
+          <span><i style="color:#b7791f"></i>主路線</span>
+          <span><i class="dash" style="color:#b7791f"></i>一日往返</span>
+        </div>
+      </div>
+      <p class="note">阿什哈巴德是 1/2–1/5 的住宿基地；梅爾夫（1/3）與 Kow-Ata、Nokhur（1/4）都是當天來回。點地圖上的站點可以跳到當日行程。</p>
+    </section>
 
     <section class="block" aria-labelledby="tm-sum">
       <h3 class="sec-title" id="tm-sum">土庫曼總表</h3>
@@ -1375,7 +1519,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
         <div class="card fee"><div class="who-l">團費（1 人私人團）</div><div class="amt">US$1,565</div><div class="sub">2 人同行每人 US$1,215、3 人每人 US$1,050<br><span class="tag-p">同團人數變動與單人房差規則</span></div></div>
         <div class="card fee"><div class="who-l">付款方式</div><div class="amt pend">抵達時美金現金</div><div class="sub">尾款於抵達時以美金現金支付</div></div>
         <div class="card fee"><div class="who-l">另計</div><div class="amt mid">US$35 ＋ 約 US$25–60</div><div class="sub">Khiva→Shavat 接送 US$35；邊境現金約 US$25–60（視 PCR 是否收費）</div></div>
-        <div class="card fee"><div class="who-l">e-Visa 官方費用</div><div class="amt">US$40</div><div class="sub">旅行社稱含於已付 900，待帳單確認</div></div>
+        <div class="card fee"><div class="who-l">e-Visa 官方費用</div><div class="amt">US$40</div><div class="sub">旅行社說含在已付的 US$900 裡，待帳單確認</div></div>
       </div>
       <p class="note" style="margin:0 0 18px">土庫曼段 Leo 小計：<b>約 US$1,650</b> ＝ 團費 1,565 ＋ Shavat 接送 35 ＋ 邊境現金約 50（e-Visa 40 若另計則為 1,690）。加上烏茲別克段，Leo 還要付 <b>US$3,830</b>，算法見「費用與文件」頁的 Leo 全程總覽。</p>
       <div class="two-col spaced">
@@ -1429,7 +1573,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
     <g class="art" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M20 51.6h190" stroke-width="1" stroke-opacity=".55"/><path d="M60 55.6h110" stroke-width=".8" stroke-opacity=".3"/></g>
     <path d="M12 51.6l3-3 3 3-3 3zM212 51.6l3-3 3 3-3 3z" fill="#94712f" fill-opacity=".85"/>
   </svg>
-  <span class="foot-title">冬季中亞絲路之旅 ・ 旅伴共用行程手帳</span>標示「待確認」的項目以旅行社最終確認為準。<br>2026-12-07 更新：即時匯率改為三幣別卡片、每日行程新增景點詳情與照片、土庫曼台灣旅客注意事項、土庫曼費用移至土庫曼分頁、保險與 Leo 專屬費用標示補齊；提醒事項改為打包清單。
+  <span class="foot-title">冬季中亞絲路之旅 ・ 旅伴共用行程手帳</span>標示「待確認」的項目以旅行社最終確認為準。<br>2026-12-07 更新：即時匯率改為三幣別卡片、每日行程新增景點詳情與照片、土庫曼台灣旅客注意事項、土庫曼費用移至土庫曼分頁、保險與 Leo 專屬費用標示補齊、地圖加停留順序與土庫曼路線圖；提醒事項改為打包清單。
 </footer>
 
 <!-- Driver overlay -->
@@ -1467,7 +1611,7 @@ var DAYS = [
   stay:'Premiere Hotel', trans:'MU6037 13:25→18:20',
   tl:[['上午','豫園（Yu Garden）／南京路（Nanjing Road）'],['10:00–10:30','出發赴浦東機場：計程車約 50 分鐘；地鐵 6 號線藍村路站 → 世紀大道轉 2 號線約 1 小時 15 分，11:30 前抵達','train'],['13:25','MU6037 浦東起飛 → 塔什干','plane'],['18:20','抵達塔什干（Tashkent）；機場簽證櫃檯辦落地簽，約 US$65/人現金，<b>務必主動要求核發簽證與入境章</b>'],['晚上','司機接機（已要求配合 18:20 抵達等候），協助買 SIM 卡，入住 Premiere Hotel','car']],
   meet:'10:00–10:30 出發赴浦東機場', sun:'塔什干日落 16:56', meals:'無', stayD:'Premiere Hotel Tashkent Pool&Spa', hotel:'h-premiere',
-  pend:['Premiere 配房更正']},
+  pend:['Premiere 訂房人數更正']},
  {key:'1222', iso:'2026-12-22', dow:'二', city:'撒馬爾罕 Samarkand', wx:['Samarkand'],
   plan:'火車赴撒馬爾罕，Registan 導覽', temp:'9°C / −2°C', hum:'約58%', wear:'羽絨＋發熱衣，戶外久站',
   stay:'Registon Saroy', trans:'火車 08:45→11:55',
@@ -1488,7 +1632,7 @@ var DAYS = [
  {key:'1225', iso:'2026-12-25', dow:'五', city:'布哈拉 Bukhara', wx:['Nurata','Bukhara'],
   plan:'Nuratau→Gijduvan 陶藝→布哈拉', temp:'9°C / −1°C', hum:'約57%', wear:'羽絨＋中層，長途車程',
   stay:'Eshoni PIR', trans:'專車',
-  tl:[['上午','村莊散步、午餐'],['13:00','出發赴 Gijduvan（約 1 小時 45 分–2 小時）','car'],['約 14:45–15:00','Gijduvan 陶藝示範（45–60 分鐘，觀摩不購物施壓）'],['約 16:45–17:00','抵達布哈拉（Bukhara），入住 Eshoni PIR','car']],
+  tl:[['上午','村莊散步、午餐'],['13:00','出發赴 Gijduvan（約 1 小時 45 分–2 小時）','car'],['約 14:45–15:00','Gijduvan 陶藝示範（45–60 分鐘，純觀摩，不用買東西）'],['約 16:45–17:00','抵達布哈拉（Bukhara），入住 Eshoni PIR','car']],
   meet:'13:00 出發赴 Gijduvan', meals:'早餐＋午餐', stayD:'Eshoni PIR Boutique Hotel', hotel:'h-eshoni', pend:[]},
  {key:'1226', iso:'2026-12-26', dow:'六', city:'布哈拉 Bukhara', wx:['Bukhara'],
   plan:'布哈拉老城導覽', temp:'9°C / −1°C', hum:'約57%', wear:'全天戶外步行，防滑保暖鞋',
@@ -1513,20 +1657,20 @@ var DAYS = [
   tl:[['07:30','專車出發赴 Muynak（經 Kungrad，單程約 3–3.5 小時，約 210 公里）','car'],['約 10:30–11:00','抵達 Muynak 船隻墓園（Ship Cemetery）'],['下午','船隻墓園攝影、荒漠景觀'],['17:36','日落（途中）'],['約 18:00–18:30','返回努庫斯','car']],
   meet:'07:30 專車出發', sun:'日出 08:30、日落 17:36', meals:'早餐（午餐不含）', stayD:'Jipek Joli Inn', hotel:'h-jipek', pend:[]},
  {key:'1230', iso:'2026-12-30', dow:'三', city:'努庫斯 → 分頭', wx:['Nukus','Tashkent','Khiva'],
-  plan:'Savitsky 博物館；三人分開', temp:'4°C / −4°C', hum:'約65%', wear:'保暖全套，室內可脫外層',
+  plan:'Savitsky 博物館，下午三人分開行動', temp:'4°C / −4°C', hum:'約65%', wear:'保暖全套，室內可脫外層',
   stay:'旅伴 MIMFRI；Leo 希瓦 Art House', trans:'旅伴 HY16 16:45→18:05；Leo 專車回希瓦（約 US$100 另計）',
   tl:[['09:00','飯店出發赴 Savitsky 博物館（約 10 分鐘）','car'],['上午','薩維茨基博物館（Savitsky Museum）'],['約 13:00','Leo 專車回希瓦，約 16:00–16:30 抵達，入住 Art House','car','l'],['15:00','旅伴飯店出發赴努庫斯機場','car','g'],['16:45→18:05','HY16 努庫斯 → 塔什干 T3（PNR ZGQBM7）','plane','g'],['約 18:55','抵達 MIMFRI 入住','car','g']],
   meet:'09:00 飯店出發赴博物館', meals:'早餐', stayD:'旅伴：MIMFRI（塔什干）；Leo：Art House Boutique Hotel（希瓦）', hotel:'h-mimfri', hotel2:'h-arthouse',
   pend:['MIMFRI 取消多訂的 Double 房','12/31 行李寄放']},
  {key:'1231', iso:'2026-12-31', dow:'四', city:'塔什干／希瓦', wx:['Tashkent','Khiva'],
-  plan:'旅伴塔什干離境；Leo 希瓦', temp:'8°C / −1°C（塔什干）；4°C / −5°C（希瓦）', hum:'約70%', wear:'依所在地保暖',
+  plan:'Faith、Megan 從塔什干離境；Leo 留在希瓦', temp:'8°C / −1°C（塔什干）；4°C / −5°C（希瓦）', hum:'約70%', wear:'依所在地保暖',
   stay:'Leo Art House', trans:'旅伴 MU6038 20:10',
   tl:[['12:00 前','旅伴退房，行李寄放櫃檯',null,'g'],['全日','塔什干自由活動（日出 07:49、日落 17:02）',null,'g'],['17:00','旅伴送機（MU6038 20:10，登機於起飛前 1 小時截止）','car','g'],['20:10','MU6038 塔什干離境','plane','g'],['全日','Leo 希瓦自由活動、跨年攝影（日出 08:24、日落 17:38）',null,'l']],
   sun:'塔什干 日出 07:49、日落 17:02；希瓦 日出 08:24、日落 17:38', photo:'Leo 希瓦攝影：日出 08:24、日落 17:38',
   meals:'早餐（午晚餐自理）', stayD:'Leo：Art House Boutique Hotel（希瓦）；旅伴：夜航離境', hotel:'h-arthouse',
   pend:[]},
  {key:'0101', iso:'2027-01-01', dow:'五', city:'返台／Darvaza', wx:['Shanghai','Darvaza'],
-  plan:'旅伴返台；Leo 入境土庫曼→Darvaza', temp:'5°C / −6°C（沙漠夜）', hum:'約40%', wear:'夜間極寒：雙層褲＋頭燈＋暖暖包',
+  plan:'Faith、Megan 返台；Leo 入境土庫曼前往 Darvaza', temp:'5°C / −6°C（沙漠夜）', hum:'約40%', wear:'夜間極寒：雙層褲＋頭燈＋暖暖包',
   stay:'蒙古包（Leo）', trans:'旅伴 MU5007 12:10→14:00 桃園；Leo 邊境專車',
   tl:[['06:00','抵達上海浦東，轉機約 6 小時（行李是否直掛請於塔什干櫃檯確認；可考慮機場休息室或磁浮列車短程進城，務必預留回程時間）','plane','g'],['12:10→14:00','MU5007 浦東 → 桃園，平安返台','plane','g'],['07:30–08:00','自希瓦出發 → Shavat 邊境 → Kunya-Urgench → Darvaza（<a href="#tm-0101" data-goto="tm-0101">詳見 Leo 的土庫曼行程</a>）','car','l']],
   meet:'Leo：07:30–08:00 自希瓦飯店出發；旅伴：依航班', sun:'Darvaza 日落 17:50',
@@ -1568,7 +1712,7 @@ var TM = [
  {key:'0104', iso:'2027-01-04', dow:'一', city:'Kow-Ata・Nokhur', wx:['Ashgabat','Nokhur'],
   plan:'俄羅斯市集→Kow-Ata 地下湖→Nokhur 山村', temp:'8°C / −1°C（山村更冷）', hum:'約60%', wear:'山村防風外層，防滑鞋',
   stay:'阿什哈巴德飯店', trans:'專車',
-  tl:[['上午','俄羅斯市集（Russian Bazaar）：短暫瀏覽拍照，不購物施壓'],['續行','Kow-Ata 地下湖（Kow-Ata Underground Lake，約 110 公里）','car'],
+  tl:[['上午','俄羅斯市集（Russian Bazaar）：逛逛拍照就好，不用買東西'],['續行','Kow-Ata 地下湖（Kow-Ata Underground Lake，約 110 公里）','car'],
       ['下午','山村 Nokhur（約 170 公里），村莊散步','car'],['晚上','返回阿什哈巴德；全日車程約 5–6 小時','car']],
   meals:'早餐', stayD:'阿什哈巴德飯店（名稱待確認）',
   pend:['Nokhur 一月雪冰路況備案','Kow-Ata 游泳更衣安排']},
@@ -1595,7 +1739,7 @@ var HOTELS = [
  {id:'h-jipek', name:'Jipek Joli Inn', cityZh:'努庫斯', cityEn:'Nukus', addr:'Jipek Joli 4, Nukus 230103, Uzbekistan',
   dates:'12/28–30 兩晚', rooms:['Superior King（Leo）','Twin Room（旅伴）'], phone:'+998 61 222 11 00', price:'US$190', pay:'僅收現金', day:'day-1228'},
  {id:'h-mimfri', name:'MIMFRI guest house', cityZh:'塔什干', cityEn:'Tashkent', addr:"Bog'tepa 4, 15, Tashkent 100100, Uzbekistan",
-  dates:'12/30 一晚（旅伴）', rooms:['Deluxe Twin（旅伴，兩張分開床）','含早餐'], phone:'+998 99 099 04 44', price:'約 US$47（修正後，待旅行社取消多訂房確認）', pay:'現場付', day:'day-1230', pend:'取消多訂的 Deluxe Double 房'}
+  dates:'12/30 一晚（旅伴）', rooms:['Deluxe Twin（旅伴，兩張分開床）','含早餐'], phone:'+998 99 099 04 44', price:'約 US$47（修正後，待旅行社確認取消多訂的房）', pay:'現場付', day:'day-1230', pend:'取消多訂的 Deluxe Double 房'}
 ];
 
 /* ---------------- Map nodes ---------------- */
@@ -1614,7 +1758,7 @@ var NODES = [
 /* ---------------- Checklists ---------------- */
 var MUST = [
  '護照、台胞證（效期涵蓋 12/20 與 1/1）',
- '烏茲別克邀請函＋簽證申請表（各印一份隨身，勿自行更動文件）',
+ '烏茲別克邀請函＋簽證申請表（各印一份帶在身上，不要自己改文件）',
  '美金現金（小額新鈔，見金額建議）',
  '保暖全套：羽絨外套、發熱衣褲、保暖褲、毛帽、手套、圍巾、防滑防水保暖鞋',
  '個人藥品、旅平險保單（涵蓋烏茲別克與土庫曼）',
@@ -1630,13 +1774,13 @@ var SUG = [
 /* ---------------- Pending groups ---------------- */
 var PENDING = [
  {title:'出發前必須確認', sub:'旅行社', owner:['agency','旅行社'], items:[
-  '最終帳單與尾款金額（含未用機票與住宿扣除）','MIMFRI 更正後訂房書面確認（僅 Twin，約 US$47；扣抵約 US$836）','Riad Nur 50% 預付款由誰支付','1/1 希瓦確切出發時間',
-  '跨城車輛確認為 crossover／SUV','塔什干–撒馬爾罕火車為何不是 Afrosiyob','第 3 天導遊是否陪同 Konigil 與 plov 課程','車站／機場接應細節（舉牌、搬行李、上車憑證）','緊急聯絡人與每段司機／導遊電話',
-  'Premiere 配房更正','撒馬爾罕與希瓦旅伴房床型書面確認','希瓦／努庫斯／MIMFRI 入住姓名','駱駝報價（未定）','洗衣服務'],
-  tmItems:['1/1 邊境接送時間','蒙古包暖氣衛浴','阿什哈巴德飯店名稱','Merv 國內航班報價']},
- {title:'出發前必須確認', sub:'Leo', owner:['leo','Leo'], items:['1/5 離境航班號碼提供旅行社','Khiva 12/30–1/1 自訂住宿決定（Art House 免費取消至 12/26）']},
- {title:'出發前必須確認', sub:'全員', owner:['all','全員'], items:['旅平險投保','美金現金兌換（小額新鈔）','保暖衣物備齊']},
- {title:'可途中確認', sub:'', owner:null, items:[['all','全員','旅伴 1/1 浦東轉機行李直掛'],['agency','旅行社','博物館假日開放時間'],['tm','Leo 段','Nokhur 路況備案']]}
+  '最終帳單與尾款金額（含未用機票與住宿扣除）','MIMFRI 更正後訂房書面確認（只留 Twin 房，約 US$47）','Riad Nur 50% 預付款由誰支付','1/1 希瓦確切出發時間',
+  '跨城車輛確認為 crossover／SUV','塔什干–撒馬爾罕火車為何不是 Afrosiyob','第 3 天導遊是否陪同 Konigil 與 plov 課程','車站／機場接應細節（舉牌接人、行李搬運、上車出示什麼）','緊急聯絡人與每段司機／導遊電話',
+  'Premiere 訂房人數更正','撒馬爾罕與希瓦的旅伴房床型書面確認','希瓦／努庫斯／MIMFRI 以旅客姓名入住的確認','駱駝體驗報價（還沒定）','洗衣服務'],
+  tmItems:['1/1 邊境接送時間','蒙古包的暖氣和衛浴','阿什哈巴德飯店名稱','Merv 國內航班報價']},
+ {title:'出發前必須確認', sub:'Leo', owner:['leo','Leo'], items:['把 1/5 離境航班號碼給旅行社','決定 12/30–1/1 希瓦住宿要不要自己訂（Art House 免費取消到 12/26）']},
+ {title:'出發前必須確認', sub:'全員', owner:['all','全員'], items:['投保旅平險','換美金現金（小額新鈔）','保暖衣物準備好']},
+ {title:'可途中確認', sub:'', owner:null, items:[['all','全員','Faith、Megan 1/1 浦東轉機行李是否直掛'],['agency','旅行社','博物館假日開放時間'],['tm','Leo 段','Nokhur 路況不好時的備案']]}
 ];
 var TM_PEND = ['1/1 希瓦出發時間與邊境現金明細','蒙古包暖氣／寢具／衛浴','阿什哈巴德飯店名稱與位置','Merv 國內航班報價','Nokhur 雪冰備案',
  '博物館與清真寺假日開放','移民局登記證明取得方式','同團人數變動與單人房差規則','當地保險範圍','緊急醫療安排'];
@@ -1653,7 +1797,7 @@ var SPOTS = {
  'day-1224':[
   {n:'努拉塔 Riad Nur 民宿', d:'主人家常午餐、晚餐與熱情款待；下午依天氣在小鎮及周邊悠閒散步。'}],
  'day-1225':[
-  {n:'吉茲杜萬陶藝 Gijduvan', d:'傳統陶藝工作坊示範 45–60 分鐘（觀摩為主，另可自費動手做）；不購物施壓。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Gijduvan_pottery_in_Uzbekistan.jpg/960px-Gijduvan_pottery_in_Uzbekistan.jpg'},
+  {n:'吉茲杜萬陶藝 Gijduvan', d:'傳統陶藝工作坊示範 45–60 分鐘（觀摩為主，另可自費動手做）；不用買東西。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Gijduvan_pottery_in_Uzbekistan.jpg/960px-Gijduvan_pottery_in_Uzbekistan.jpg'},
   {n:'努拉塔晨間散步', d:'早餐後與主人短暫晨間散步；13:00 出發，約 16:45–17:00 抵達布哈拉，趕日落光線。'}],
  'day-1226':[
   {n:'四塔清真寺 Chor Minor', d:'四座造型各異的尖塔，布哈拉最上鏡的地標之一；已確認納入行程。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Chor_Minor%2C_Bukhara.jpg/960px-Chor_Minor%2C_Bukhara.jpg'},
@@ -1777,19 +1921,19 @@ function renderAll(){
 
   // map nodes
   var g = '';
-  NODES.forEach(function(n){
+  NODES.forEach(function(n, i){
     var anchor = n.anchor || 'start';
-    g += '<g class="node" tabindex="0" role="link" data-goto="' + n.go + '" aria-label="' + n.zh + ' ' + n.en + '：跳到行程">' +
+    g += '<g class="node" tabindex="0" role="link" data-goto="' + n.go + '" aria-label="第 ' + (i + 1) + ' 站 ' + n.zh + ' ' + n.en + '：跳到行程">' +
       '<circle class="halo" cx="' + n.x + '" cy="' + n.y + '" r="15" fill="#fbf7ef" fill-opacity=".92" stroke="' + (n.tm ? '#94712f' : '#463b32') + '" stroke-opacity=".22" stroke-width="1"/>' +
-      '<circle class="ring" cx="' + n.x + '" cy="' + n.y + '" r="8" fill="#fffdf9" stroke="#1f1a16" stroke-width="1.4"/>' +
-      '<circle class="dot" cx="' + n.x + '" cy="' + n.y + '" r="' + (n.tm ? 6 : 4) + '" fill="' + (n.tm ? '#b7791f' : '#0f6b69') + '"/>' +
+      '<circle class="ring" cx="' + n.x + '" cy="' + n.y + '" r="10.5" fill="#fffdf9" stroke="' + (n.tm ? '#8a5f14' : '#1f1a16') + '" stroke-width="1.5"/>' +
+      '<text class="num' + (n.tm ? ' tm' : '') + '" x="' + n.x + '" y="' + (n.y + 4.5) + '">' + (i + 1) + '</text>' +
       '<text class="lbl" x="' + (n.x + n.lx) + '" y="' + (n.y + n.ly) + '" text-anchor="' + anchor + '">' + n.zh + '</text>' +
       '<text class="lbl-en" x="' + (n.x + n.lx) + '" y="' + (n.y + n.ly + 17) + '" text-anchor="' + anchor + '">' + n.en + '</text>' +
       (n.tm ? '<text class="lbl-tm" x="' + (n.x + n.lx) + '" y="' + (n.y + n.ly + 32) + '" text-anchor="' + anchor + '">土庫曼</text>' : '') + '</g>';
   });
   $('#mapNodes').innerHTML = g;
-  $('#cityChips').innerHTML = NODES.map(function(n){
-    return '<button type="button" class="chip' + (n.tm ? ' tm' : '') + '" data-goto="' + n.go + '"><span class="pip" aria-hidden="true"></span>' + n.zh + '</button>';
+  $('#cityChips').innerHTML = NODES.map(function(n, i){
+    return '<button type="button" class="chip' + (n.tm ? ' tm' : '') + '" data-goto="' + n.go + '"><span class="pip" aria-hidden="true"></span><span class="chip-num">' + (i + 1) + '</span>' + n.zh + '</button>';
   }).join('');
 
   // pending
