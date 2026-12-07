@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>冬季中亞絲路之旅｜旅伴行程手帳 2026.12.20 – 2027.01.01</title>
-<meta name="description" content="冬季中亞絲路之旅互動行程手帳：烏茲別克與土庫曼逐日行程、天氣穿搭、費用文件與待確認事項。">
+<meta name="description" content="冬季中亞絲路之旅互動行程手帳：烏茲別克與土庫曼逐日行程、天氣穿搭、費用文件與出發前該確認事項。">
 <meta name="theme-color" content="#f8f4ec">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -372,6 +372,40 @@ tr.today-row td.date-cell{box-shadow:inset 3px 0 0 var(--terra),inset -1px 0 0 v
 .fx input:focus{outline:none;border-color:var(--turq);background:#fff;box-shadow:0 0 0 4px rgba(15,107,105,.12)}
 .fx .swap{text-align:center;color:var(--gold);font-size:1.1rem;line-height:1;margin:-2px 0}
 .fx .city-chips{margin:4px 0 0}
+.fx-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:2px 0 10px}
+.fx-card{border:1px solid var(--hair);border-radius:var(--r-md);background:var(--paper);padding:12px 8px 10px;text-align:center}
+.fx-card .fx-cur{display:block;font-size:.78rem;letter-spacing:.04em;color:var(--ink-soft);margin-bottom:6px}
+.fx-card .fx-rate{font-size:.8rem;color:var(--ink-soft)}
+.fx-card .fx-rate b{display:block;font-family:var(--num);font-size:1.35rem;font-weight:600;color:var(--ink);margin-top:2px;font-variant-numeric:lining-nums tabular-nums}
+.fx-live-time{font-size:.76rem;color:var(--ink-soft);margin:0 0 12px}
+.fx-tool label{font-size:.76rem;font-weight:500;letter-spacing:.06em;color:var(--ink-soft);display:block;margin-bottom:5px}
+.fx-tool input{font:inherit;font-family:var(--num);font-size:1.4rem;font-weight:500;width:100%;padding:8px 14px;min-height:48px;border:1px solid var(--hair-strong);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.fx-tool input:focus{outline:none;border-color:var(--turq);background:#fff;box-shadow:0 0 0 4px rgba(15,107,105,.12)}
+.fx-out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.fx-out>div{border-top:2px solid var(--turq);padding-top:8px;text-align:center}
+.fx-out span{display:block;font-size:.76rem;color:var(--ink-soft);margin-bottom:2px}
+.fx-out b{font-family:var(--num);font-size:1.15rem;font-variant-numeric:lining-nums tabular-nums}
+.fx-note{font-size:.76rem;color:var(--ink-soft);margin:12px 0 0;line-height:1.6}
+.cd-local{margin-top:10px;font-size:.85rem;color:var(--ink-soft)}
+.cd-local b{font-family:var(--num);font-size:1.05rem;color:var(--ink)}
+.alert-tm{margin:0 0 22px;border:1px solid #c98a1b;border-left:6px solid #c25e1e;border-radius:var(--r-md);background:#fff7e8;padding:16px 18px;box-shadow:var(--shadow)}
+.alert-tm h3{margin:0 0 8px;font-size:1.05rem;color:#7a3c10}
+.alert-tm ul{margin:0;padding-left:20px;line-height:1.75;font-size:.92rem}
+.alert-tm li+li{margin-top:4px}
+.alert-src{margin:10px 0 0;font-size:.76rem;color:var(--ink-soft)}
+.lbl-tm{font-size:11px;font-weight:700;fill:#b7791f}
+.spots-wrap{margin-top:14px}
+.spots-toggle .chev-t{display:inline-block;transition:transform .3s ease;margin-left:4px}
+.spots-toggle.open .chev-t{transform:rotate(180deg)}
+.spots{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s ease,opacity .35s ease}
+.spots.open{grid-template-rows:1fr;opacity:1}
+.spots-in{overflow:hidden;min-height:0;display:grid;grid-template-columns:1fr;gap:14px;padding-top:12px}
+@media(min-width:780px){.spots-in{grid-template-columns:1fr 1fr}}
+.spot{margin:0;border:1px solid var(--hair);border-radius:var(--r-md);overflow:hidden;background:var(--card)}
+.spot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#e9e2d2}
+.spot figcaption{padding:10px 12px}
+.spot figcaption b{display:block;font-size:.95rem}
+.spot figcaption span{display:block;font-size:.85rem;color:var(--ink-soft);line-height:1.65;margin-top:4px}
 .phrase .table-wrap{box-shadow:none;border-radius:var(--r-sm)}
 .phrase td:nth-child(1){font-weight:600;white-space:nowrap;font-family:var(--serif)}
 .phrase .cy{font-size:1.08rem;font-family:var(--display);font-weight:600}
@@ -845,6 +879,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
           <div class="cd-value" id="cdText" hidden></div>
         </div>
         <div class="cd-sub" id="cdSub">目標：2026/12/20 15:00（台北時間）・MU5008 桃園 T2</div>
+        <div class="cd-local" id="cdLocal"></div>
         <div class="today-box" id="todayBox"></div>
       </div>
 
@@ -918,7 +953,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
             <!-- overland Uzbekistan -->
             <path d="M794 181C760 230 700 262 658 272C625 262 600 236 582 222C560 240 530 260 504 265C420 250 320 214 262 177C240 160 226 140 216 117" stroke="#a2462a" stroke-width="2.2"/>
             <!-- Leo Turkmenistan -->
-            <path d="M262 177C210 190 160 210 144 239C130 280 140 330 144 368" stroke="#94712f" stroke-width="2.2" stroke-dasharray="7 5"/>
+            <path d="M262 177C210 190 160 210 144 239C130 280 140 330 144 368" stroke="#b7791f" stroke-width="3" stroke-dasharray="7 5"/>
           </g>
           <!-- Shanghai distance break -->
           <g transform="translate(915 255) rotate(-14)" stroke="#6f6256" stroke-width="1.1" stroke-linecap="round">
@@ -931,7 +966,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
             <g transform="translate(516 75)"><circle r="10" fill="#fbf7ef" stroke="#0f6b69" stroke-opacity=".35"/><use href="#i-plane" x="-6.5" y="-6.5" width="13" height="13" color="#0f6b69" opacity=".75" transform="rotate(96)"/></g>
             <g transform="translate(729 241)"><circle r="12" fill="#fbf7ef" stroke="#a2462a" stroke-opacity=".5"/><use href="#i-train" x="-7.5" y="-7.5" width="15" height="15" color="#a2462a"/></g>
             <g transform="translate(373 229)"><circle r="12" fill="#fbf7ef" stroke="#a2462a" stroke-opacity=".5"/><use href="#i-train" x="-7.5" y="-7.5" width="15" height="15" color="#a2462a"/></g>
-            <g transform="translate(138 305)"><circle r="12" fill="#fbf7ef" stroke="#94712f" stroke-opacity=".6"/><use href="#i-car" x="-7.5" y="-7.5" width="15" height="15" color="#94712f"/></g>
+            <g transform="translate(138 305)"><circle r="12" fill="#fbf7ef" stroke="#b7791f" stroke-opacity=".6"/><use href="#i-car" x="-7.5" y="-7.5" width="15" height="15" color="#b7791f"/></g>
           </g>
 
           <!-- nodes -->
@@ -941,7 +976,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
         <div class="map-legend" aria-hidden="true">
           <span><i class="dot" style="color:#0f6b69"></i>航班</span>
           <span><i style="color:#a2462a"></i>烏茲別克陸路／火車</span>
-          <span><i class="dash" style="color:#94712f"></i>Leo 土庫曼段</span>
+          <span><i class="dash" style="color:#b7791f"></i>Leo 土庫曼段</span>
         </div>
         <div class="city-chips" id="cityChips" aria-label="城市快速跳轉"></div>
       </div>
@@ -953,9 +988,10 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
   <div class="tabs" role="tablist" id="tablist">
     <button class="tab" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="true">行程總表</button>
     <button class="tab" role="tab" id="tab-daily" data-tab="daily" aria-controls="panel-daily" aria-selected="false" tabindex="-1">每日行程</button>
-    <button class="tab" role="tab" id="tab-reminders" data-tab="reminders" aria-controls="panel-reminders" aria-selected="false" tabindex="-1">提醒事項</button>
+    <button class="tab" role="tab" id="tab-reminders" data-tab="reminders" aria-controls="panel-reminders" aria-selected="false" tabindex="-1">打包清單</button>
+    <button class="tab" role="tab" id="tab-tools" data-tab="tools" aria-controls="panel-tools" aria-selected="false" tabindex="-1">小工具</button>
     <button class="tab" role="tab" id="tab-costs" data-tab="costs" aria-controls="panel-costs" aria-selected="false" tabindex="-1">費用與文件</button>
-    <button class="tab" role="tab" id="tab-pending" data-tab="pending" aria-controls="panel-pending" aria-selected="false" tabindex="-1">待確認事項</button>
+    <button class="tab" role="tab" id="tab-pending" data-tab="pending" aria-controls="panel-pending" aria-selected="false" tabindex="-1">出發前該確認事項</button>
     <button class="tab tm-tab" role="tab" id="tab-turkmen" data-tab="turkmen" aria-controls="panel-turkmen" aria-selected="false" tabindex="-1">Leo 的土庫曼行程</button>
   </div>
 </nav>
@@ -1007,7 +1043,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
   <section class="tab-panel" id="panel-reminders" role="tabpanel" aria-labelledby="tab-reminders" tabindex="0" hidden>
     <div class="panel-head">
       <span class="medallion" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-bag"/></svg></span>
-      <div><h2>提醒事項</h2><p>打包清單會記在這支裝置上（localStorage），每人各自勾選</p></div>
+      <div><h2>打包清單</h2><p>打包清單會記在這支裝置上（localStorage），每人各自勾選</p></div>
     </div>
 
     <div class="card progress-box" aria-live="polite">
@@ -1050,23 +1086,35 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
       </div>
     </div>
 
-    <div class="divider" aria-hidden="true"></div>
+  </section>
+
+  <!-- ================= 4. Tools ================= -->
+  <section class="tab-panel" id="panel-tools" role="tabpanel" aria-labelledby="tab-tools" tabindex="0" hidden>
+    <div class="panel-head">
+      <span class="medallion" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-coins"/></svg></span>
+      <div><h2>小工具</h2><p>匯率換算與俄語／烏茲別克語小抄，出發前與旅途中都用得到</p></div>
+    </div>
     <section class="block" aria-labelledby="tools-title">
       <h3 class="sec-title" id="tools-title">小工具</h3>
       <div class="tools-grid">
         <div class="card tool fx-tool">
-          <h4>匯率換算（美金 ↔ 台幣）</h4>
-          <div class="fx">
-            <div><label for="fxRate">匯率：1 USD = ? TWD（可自行修改）</label><input id="fxRate" type="number" inputmode="decimal" min="0" step="0.01" value="32"></div>
-            <div><label for="fxUsd">美金 USD</label><input id="fxUsd" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 65"></div>
-            <div class="swap" aria-hidden="true">⇅</div>
-            <div><label for="fxTwd">台幣 TWD</label><input id="fxTwd" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 2080"></div>
-            <div class="city-chips">
-              <button type="button" class="chip" data-usd="65" aria-label="帶入落地簽 65 美金">落地簽 US$65</button>
-              <button type="button" class="chip" data-usd="300" aria-label="帶入 300 美金">US$300</button>
-              <button type="button" class="chip" data-usd="500" aria-label="帶入 500 美金">US$500</button>
-            </div>
+          <h4>即時匯率（美金基準・免費 API）</h4>
+          <div class="fx-cards">
+            <div class="fx-card"><span class="fx-cur">🇹🇼 台幣 TWD</span><span class="fx-rate">1 USD ＝<b id="liveTwd">—</b></span></div>
+            <div class="fx-card"><span class="fx-cur">🇺🇿 蘇姆 UZS</span><span class="fx-rate">1 USD ＝<b id="liveUzs">—</b></span></div>
+            <div class="fx-card"><span class="fx-cur">🇹🇲 馬納特 TMT</span><span class="fx-rate">1 USD ＝<b id="liveTmt">—</b></span></div>
           </div>
+          <p class="fx-live-time" id="liveFxTime">匯率載入中…</p>
+          <div><label for="fxLiveUsd">輸入金額（美金 USD）</label><input id="fxLiveUsd" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 100"></div>
+          <div class="fx-out">
+            <div><span>台幣 TWD</span><b id="liveTwdOut">—</b></div>
+            <div><span>蘇姆 UZS</span><b id="liveUzsOut">—</b></div>
+            <div><span>馬納特 TMT</span><b id="liveTmtOut">—</b></div>
+          </div>
+          <div class="city-chips">
+            <button type="button" class="chip" data-usd="65" aria-label="帶入落地簽 65 美金">落地簽 US$65</button>
+          </div>
+          <p class="fx-note">即時匯率由 open.er-api.com 提供（免費，無需金鑰）；離線時顯示 2026-12-06 緩存匯率。</p>
         </div>
         <div class="card tool phrase">
           <h4>俄語／烏茲別克語小抄</h4>
@@ -1089,7 +1137,8 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
     </section>
   </section>
 
-  <!-- ================= 4. Costs & documents ================= -->
+
+  <!-- ================= 5. Costs & documents ================= -->
   <section class="tab-panel" id="panel-costs" role="tabpanel" aria-labelledby="tab-costs" tabindex="0" hidden>
     <div class="panel-head">
       <span class="medallion" aria-hidden="true"><svg class="wide" viewBox="0 0 200 80"><use href="#i-wall"/></svg></span>
@@ -1099,7 +1148,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
       <h3 class="sec-title" id="fee-title"><svg class="ico" aria-hidden="true"><use href="#i-coins"/></svg>烏茲別克團費（每人）</h3>
       <div class="fee-grid">
         <div class="card fee"><div class="who-l">Leo 尾款</div><div class="amt">US$1,302</div><div class="sub">團費 1,830 − 飯店 318 − 訂金分攤 210<br>未用機票扣除待套用</div></div>
-        <div class="card fee"><div class="who-l">旅伴每人尾款</div><div class="amt">US$1,206</div><div class="sub">團費 1,675 − 飯店 259 − 訂金分攤 210<br>Chang Chun Chen ・ Lee Hsin Yeh 各</div></div>
+        <div class="card fee"><div class="who-l">旅伴每人尾款</div><div class="amt">US$1,206</div><div class="sub">團費 1,675 − 飯店 259 − 訂金分攤 210<br>Faith ・ Megan 各</div></div>
         <div class="card fee"><div class="who-l">三人尾款合計</div><div class="amt">US$3,714</div><div class="sub">5,180 − 飯店扣抵 836 − 訂金 630<br>MIMFRI 修正後數字</div></div>
         <div class="card fee"><div class="who-l">已付 US$933</div><div class="amt mid">Megan 先墊付</div><div class="sub">旅行社認列 US$900（訂金 630 ＋ 邀請函 270）<br>差額約 US$33 為轉帳手續費</div></div>
       </div>
@@ -1118,7 +1167,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
           </tbody>
         </table>
       </div>
-      <p class="ver-note">Megan 已先墊付 US$933（實付 US$932.96，旅行社認列 US$900）；Leo 與 Chun Chen 各應付 Megan US$311。僅收現金飯店：Riad Nur、Art House、Jipek Joli Inn、Leo 希瓦續住。</p>
+      <p class="ver-note">Megan 已先墊付 US$933（實付 US$932.96，旅行社認列 US$900）；Leo 與 Faith 各應付 Megan US$311。僅收現金飯店：Riad Nur、Art House、Jipek Joli Inn、Leo 希瓦續住。</p>
       <h3 class="sec-title" id="leo-pay"><svg class="ico" aria-hidden="true"><use href="#i-coins"/></svg>Leo 還要付多少（全程總覽）</h3>
       <div class="table-wrap breakdown-wrap">
         <table>
@@ -1134,7 +1183,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
             <tr class="group"><td colspan="3">土庫曼段<span class="tag-l">Leo 獨行</span></td></tr>
             <tr><td>土庫曼團費</td><td class="num">US$1,565</td><td>—</td></tr>
             <tr><td>Khiva→Shavat 接送</td><td class="num">US$35</td><td>—</td></tr>
-            <tr><td>土庫曼邊境現金</td><td class="num">約 US$50</td><td>約 49–53</td></tr>
+            <tr><td>土庫曼邊境現金</td><td class="num">約 US$50</td><td>約 25–60</td></tr>
             <tr class="subtotal"><td>土庫曼小計</td><td class="num">約 US$1,650</td><td>1,565＋35＋50</td></tr>
             <tr class="total"><td>兩段合計</td><td class="num">US$3,519</td><td>1,869 ＋ 1,650</td></tr>
             <tr><td>還 Megan（代墊分攤）</td><td class="num">US$311</td><td>933 ÷ 3</td></tr>
@@ -1161,7 +1210,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
           <li>土庫曼 e-Visa：US$40（旅行社稱含於 900，待帳單確認）</li>
           <li>Khiva→Shavat 接送：US$35（1/1，另計）</li>
           <li>Nukus→Khiva 接送：約 US$100（12/30 Leo，另計）</li>
-          <li>土庫曼邊境現金：約 US$49–53</li>
+          <li>土庫曼邊境現金：約 US$25–60（視 PCR 是否收費）</li>
           <li>土庫曼團費：US$1,565（Leo）</li>
           <li>駱駝體驗：未報價</li></ul></div>
         <div class="card list-card"><h3>小費指南（自願、現金）</h3><ul>
@@ -1186,17 +1235,17 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
     </section>
   </section>
 
-  <!-- ================= 5. Pending ================= -->
+  <!-- ================= 6. Pending ================= -->
   <section class="tab-panel" id="panel-pending" role="tabpanel" aria-labelledby="tab-pending" tabindex="0" hidden>
     <div class="panel-head">
       <span class="medallion" aria-hidden="true"><svg viewBox="0 0 80 60"><use href="#i-scroll"/></svg></span>
-      <div><h2>待確認事項</h2><p>依「出發前必須確認」與「可途中確認」分組</p></div>
+      <div><h2>出發前該確認事項</h2><p>依「出發前必須確認」與「可途中確認」分組</p></div>
     </div>
     <div class="legend-row"><span class="legend-lbl">負責方</span><span class="owner agency">旅行社</span><span class="owner leo">Leo</span><span class="owner all">全員</span><span class="owner tm">Leo 段</span></div>
     <div id="pendingGroups"></div>
   </section>
 
-  <!-- ================= 6. Turkmenistan ================= -->
+  <!-- ================= 7. Turkmenistan ================= -->
   <section class="tab-panel" id="panel-turkmen" role="tabpanel" aria-labelledby="tab-turkmen" tabindex="0" hidden>
    <div class="night">
     <svg class="tm-hero" viewBox="0 0 800 330" role="img" aria-label="Darvaza 火山口夜景插畫：星空與銀河下燃燒的地獄之門、沙丘上的蒙古包與駱駝">
@@ -1284,6 +1333,19 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
       <div><h2>Leo 的土庫曼行程</h2><p>獨行・2027/01/01 – 01/05・完整版（總表 → 逐日 → 費用 → 文件與注意 → 待確認）</p></div>
     </div>
 
+    <div class="alert-tm" role="note">
+      <h3>⚠ 台灣旅客注意（土庫曼）</h3>
+      <ul>
+        <li><b>登記：</b>行程在境內只有 2 個工作天，依法可能免辦住宿地登記，但不要賭——請旅行社照常登記，登記單務必保管到出境；01/04 辦出境登記。</li>
+        <li><b>入境章＋e-Visa：</b>Shavat 會蓋入境章；e-Visa 帶列印本備份（手機 QR 碼也可）；確認 e-Visa 載明 Shavat 入境、Ashgabat 機場出境；護照效期須在離境日後 6 個月以上。</li>
+        <li><b>外交部登錄：</b>土庫曼為黃色警示；出發前完成「旅外國人動態登錄」；土庫曼無我國駐處，急難聯繫駐俄羅斯代表處 +7-916-394-0995。</li>
+        <li><b>邊境現金：</b>帶 US$60 小額乾淨美鈔（實際約 25–60，視 PCR 是否收費）；黑市換匯違法，不要換。</li>
+        <li><b>攝影：</b>空拍機絕對不要帶；政府機關／軍警／機場／檢查站禁拍，不確定先問導遊。</li>
+        <li><b>證件照 2 張備用</b>（登記可能需要）。</li>
+      </ul>
+      <p class="alert-src">資料來源：美國國務院旅遊警示、英國 FCDO、台灣外交部領務局（2026-12-07 查核）；未確認事項以旅行社出發前確認為準。</p>
+    </div>
+
     <section class="block" aria-labelledby="tm-sum">
       <h3 class="sec-title" id="tm-sum">土庫曼總表</h3>
       <div class="table-wrap">
@@ -1316,7 +1378,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
       <div class="fee-grid">
         <div class="card fee"><div class="who-l">團費（1 人私人團）</div><div class="amt">US$1,565</div><div class="sub">2 人同行每人 US$1,215、3 人每人 US$1,050<br><span class="tag-p">同團人數變動與單人房差規則</span></div></div>
         <div class="card fee"><div class="who-l">付款方式</div><div class="amt pend">抵達時美金現金</div><div class="sub">尾款於抵達時以美金現金支付</div></div>
-        <div class="card fee"><div class="who-l">另計</div><div class="amt mid">US$35 ＋ 約 US$49–53</div><div class="sub">Khiva→Shavat 接送 US$35；邊境現金約 US$49–53</div></div>
+        <div class="card fee"><div class="who-l">另計</div><div class="amt mid">US$35 ＋ 約 US$25–60</div><div class="sub">Khiva→Shavat 接送 US$35；邊境現金約 US$25–60（視 PCR 是否收費）</div></div>
         <div class="card fee"><div class="who-l">e-Visa 官方費用</div><div class="amt">US$40</div><div class="sub">旅行社稱含於已付 900，待帳單確認</div></div>
       </div>
       <p class="note" style="margin:0 0 18px">土庫曼段 Leo 小計：<b>約 US$1,650</b> ＝ 團費 1,565 ＋ Shavat 接送 35 ＋ 邊境現金約 50（e-Visa 40 若另計則為 1,690）。加上烏茲別克段，Leo 還要付 <b>US$3,830</b>，算法見「費用與文件」頁的 Leo 全程總覽。</p>
@@ -1333,7 +1395,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
       <h3 class="sec-title" id="tm-docs">文件與注意事項</h3>
       <div class="card list-card"><ul>
         <li><b>e-Visa 已核發</b>：效期 2026-12-25 至 2027-03-25，單次入境，停留 8 天（列印隨身）</li>
-        <li><b>移民局登記</b>：停留逾 3 個工作天需向移民局登記（入境日不計，3 個工作天內辦理；離境前 1 天辦離境登記），由旅行社作為邀請方辦理，登記證明保留至離境；未登記者可能罰款、遣返與禁止再入境</li>
+        <li><b>移民局登記</b>：行程在境內只有 2 個工作天，依法可能免辦住宿地登記，但不要賭——請旅行社照常登記並把登記單交給你，務必保管到出境；01/04 辦出境登記。未登記者可能罰款、遣返與禁止再入境</li>
         <li>禁止無人機；政府建築、軍警、機場、邊境禁止拍攝，出發前請導遊說明可拍範圍</li>
         <li>外國 SIM 幾乎無訊號，事先約定導遊聯絡方式與集合點</li>
         <li>Darvaza 夜間約 −5 至 −10°C，蒙古包保暖裝備齊備；火山口邊緣土質鬆動，依導遊指示保持距離</li>
@@ -1370,7 +1432,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
     <g class="art" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M20 51.6h190" stroke-width="1" stroke-opacity=".55"/><path d="M60 55.6h110" stroke-width=".8" stroke-opacity=".3"/></g>
     <path d="M12 51.6l3-3 3 3-3 3zM212 51.6l3-3 3 3-3 3z" fill="#94712f" fill-opacity=".85"/>
   </svg>
-  <span class="foot-title">冬季中亞絲路之旅 ・ 旅伴共用行程手帳</span>標示「待確認」的項目以旅行社最終確認為準。<br>2026-12-06 更新：依旅行社最終行程（12/5）更新逐日時程、飯店與三人費用分攤；小費指南與其他費用同步整理。
+  <span class="foot-title">冬季中亞絲路之旅 ・ 旅伴共用行程手帳</span>標示「待確認」的項目以旅行社最終確認為準。<br>2026-12-07 更新：即時匯率改為免費 API 三幣別卡片、每日行程新增景點詳情與照片、土庫曼台灣旅客注意事項；提醒事項改為打包清單。
 </footer>
 
 <!-- Driver overlay -->
@@ -1402,7 +1464,7 @@ var DAYS = [
   tl:[['15:00','MU5008 桃園 T2 起飛 → 上海浦東 T1','plane'],['17:05','抵達上海浦東 T1（Shanghai Pudong）'],['傍晚','赴飯店：計程車約 50 分鐘；或地鐵 2 號線 → 世紀大道轉 6 號線至藍村路站，約 1 小時 15 分','train'],['晚上','地鐵 6 號線藍村路站 → 世紀大道轉 2 號線 → 南京東路，外灘夜景（The Bund）、南京路（Nanjing Road）','train']],
   meet:'自行前往桃園機場 T2（MU5008 15:00 起飛）', sun:'上海日落 16:54',
   meals:'自理', stayD:'如家精選酒店（上海兒童醫學中心浦建路店），浦建路 727 號；兩間房：Leo 單人、旅伴雙床房',
-  pend:['上海 12/20 如家精選訂房確認（Leo）']},
+  pend:[]},
  {key:'1221', iso:'2026-12-21', dow:'一', city:'塔什干 Tashkent', wx:['Shanghai','Tashkent'],
   plan:'上海→塔什干，入境辦落地簽', temp:'9°C / 0°C', hum:'約73%', wear:'羽絨外套＋保暖中層',
   stay:'Premiere Hotel', trans:'MU6037 13:25→18:20',
@@ -1482,7 +1544,7 @@ var TM = [
   stay:'蒙古包', trans:'接送至邊境＋土庫曼專車（沙漠段 4WD）',
   tl:[['07:30–08:00','自希瓦飯店出發，旅行社接送至 Shavat 邊境（US$35 另計）','car'],
       ['09:00','邊境開放（元旦假日照常營運，旅行社已確認）；預留 1.5–2 小時手續，避開午休時段'],
-      ['邊境','現金約 US$49–53：PCR 約 US$35、規費約 US$16、接駁約 US$1；可能加旅遊稅 US$2/日'],
+      ['邊境','現金約 US$25–60：移民費 US$14＋旅遊稅 US$2/天＋接駁約 US$1；PCR 若仍收約 US$35'],
       ['入境後','土庫曼側與英文導遊會合 → 庫尼亞烏爾根奇（Kunya-Urgench）：Turabek Khanum 陵墓、Kutlug Timur 宣禮塔','car'],
       ['下午','穿越卡拉庫姆沙漠（Karakum Desert）至 Darvaza（沙漠段 4WD）','car'],
       ['17:50','日落；抵達時多半已入夜：火山口夜拍與星空為主'],
@@ -1571,16 +1633,48 @@ var SUG = [
 /* ---------------- Pending groups ---------------- */
 var PENDING = [
  {title:'出發前必須確認', sub:'旅行社', owner:['agency','旅行社'], items:[
-  '最終帳單與尾款金額（含未用機票與住宿扣除）','MIMFRI 取消多訂的 Double 房（扣抵修正為約 US$836）','Riad Nur 50% 預付款由誰支付','1/1 希瓦確切出發時間',
-  '跨城車輛確認為 crossover／SUV','第 3 天導遊是否陪同 Konigil 與 plov 課程','車站／機場接應細節（舉牌、搬行李、上車憑證）','緊急聯絡人與每段司機／導遊電話',
+  '最終帳單與尾款金額（含未用機票與住宿扣除）','MIMFRI 更正後訂房書面確認（僅 Twin，約 US$47；扣抵約 US$836）','Riad Nur 50% 預付款由誰支付','1/1 希瓦確切出發時間',
+  '跨城車輛確認為 crossover／SUV','塔什干–撒馬爾罕火車為何不是 Afrosiyob','第 3 天導遊是否陪同 Konigil 與 plov 課程','車站／機場接應細節（舉牌、搬行李、上車憑證）','緊急聯絡人與每段司機／導遊電話',
   'Premiere 配房更正','撒馬爾罕與希瓦旅伴房床型書面確認','希瓦／努庫斯／MIMFRI 入住姓名','駱駝報價（未定）','洗衣服務'],
   tmItems:['1/1 邊境接送時間','蒙古包暖氣衛浴','阿什哈巴德飯店名稱','Merv 國內航班報價']},
- {title:'出發前必須確認', sub:'Leo', owner:['leo','Leo'], items:['上海 12/20 如家精選（浦建路店）訂房確認','1/5 離境航班號碼提供旅行社','Khiva 12/30–1/1 自訂住宿決定（Art House 免費取消至 12/26）']},
+ {title:'出發前必須確認', sub:'Leo', owner:['leo','Leo'], items:['1/5 離境航班號碼提供旅行社','Khiva 12/30–1/1 自訂住宿決定（Art House 免費取消至 12/26）']},
  {title:'出發前必須確認', sub:'全員', owner:['all','全員'], items:['旅平險投保','美金現金兌換（小額新鈔）','保暖衣物備齊']},
  {title:'可途中確認', sub:'', owner:null, items:[['all','全員','旅伴 1/1 浦東轉機行李直掛'],['agency','旅行社','博物館假日開放時間'],['tm','Leo 段','Nokhur 路況備案']]}
 ];
 var TM_PEND = ['1/1 希瓦出發時間與邊境現金明細','蒙古包暖氣／寢具／衛浴','阿什哈巴德飯店名稱與位置','Merv 國內航班報價','Nokhur 雪冰備案',
  '博物館與清真寺假日開放','移民局登記證明取得方式','同團人數變動與單人房差規則','當地保險範圍','緊急醫療安排'];
+
+/* ---------------- Spot details (photos: Wikimedia Commons, lazy-loaded) ---------------- */
+var SPOTS = {
+ 'day-1222':[
+  {n:'雷吉斯坦廣場 Registan', d:'三座經學院環繞的廣場，帖木兒帝國的心臟；日落藍調時刻最上鏡，17:10 前後拍攝。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Registan_01.jpg/960px-Registan_01.jpg'},
+  {n:'古爾埃米爾陵 Gur-e Amir', d:'帖木兒陵寢，藍色肋紋圓頂；與雷吉斯坦步行可達，午後導覽重點。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Arches_in_Gur-e_Amir%2C_Samarkand_%28Amir_Temur_maqbarasi%2C_%D0%93%D1%83%D1%80-%D0%AD%D0%BC%D0%B8%D1%80%29.jpg/960px-Arches_in_Gur-e_Amir%2C_Samarkand_%28Amir_Temur_maqbarasi%2C_%D0%93%D1%83%D1%80-%D0%AD%D0%BC%D0%B8%D1%80%29.jpg'},
+  {n:'比比哈努姆清真寺 Bibi Khanum', d:'帖木兒為愛妻所建的大清真寺；錫亞布市集就在旁邊，順道瀏覽拍照。'}],
+ 'day-1223':[
+  {n:'沙赫靜達陵墓群 Shah-i-Zinda', d:'藍色瓷磚陵墓群沿山坡層疊，早上光線最好；導覽後赴 Konigil 看桑皮紙製作。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Shohi-Zinda_majmuasi_%28Shah-i-Zinda%2C_%D0%A8%D0%B0%D1%85%D0%B8-%D0%97%D0%B8%D0%BD%D0%B4%D0%B0%29.jpg/960px-Shohi-Zinda_majmuasi_%28Shah-i-Zinda%2C_%D0%A8%D0%B0%D1%85%D0%B8-%D0%97%D0%B8%D0%BD%D0%B4%D0%B0%29.jpg'},
+  {n:'Konigil 桑皮紙村', d:'傳統桑皮紙製作示範，古法造紙；下午逛市場、跟當地主人學做手抓飯，晚餐吃自己做的 plov。'}],
+ 'day-1224':[
+  {n:'努拉塔 Riad Nur 民宿', d:'主人家常午餐、晚餐與熱情款待；下午依天氣在小鎮及周邊悠閒散步。'}],
+ 'day-1225':[
+  {n:'吉茲杜萬陶藝 Gijduvan', d:'傳統陶藝工作坊示範 45–60 分鐘（觀摩為主，另可自費動手做）；不購物施壓。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Gijduvan_pottery_in_Uzbekistan.jpg/960px-Gijduvan_pottery_in_Uzbekistan.jpg'},
+  {n:'努拉塔晨間散步', d:'早餐後與主人短暫晨間散步；13:00 出發，約 16:45–17:00 抵達布哈拉，趕日落光線。'}],
+ 'day-1226':[
+  {n:'四塔清真寺 Chor Minor', d:'四座造型各異的尖塔，布哈拉最上鏡的地標之一；已確認納入行程。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Chor_Minor%2C_Bukhara.jpg/960px-Chor_Minor%2C_Bukhara.jpg'},
+  {n:'方舟堡壘 Ark Fortress', d:'布哈拉汗國王宮，土坯城堡俯瞰老城；全日徒步導覽起點。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Ark_of_Bukhara_%28%D0%A6%D0%B8%D1%82%D0%B0%D0%B4%D0%B5%D0%BB%D1%8C_%D0%90%D1%80%D0%BA._Buxoro_arki%29.jpg/960px-Ark_of_Bukhara_%28%D0%A6%D0%B8%D1%82%D0%B0%D0%B4%D0%B5%D0%BB%D1%8C_%D0%90%D1%80%D0%BA._Buxoro_arki%29.jpg'},
+  {n:'卡梁建築群 Poi Kalyan', d:'宣禮塔＋清真寺＋經學院，老城中心；貿易圓頂、Lyabi-Hauz 都在步行範圍內。'}],
+ 'day-1227':[
+  {n:'卡爾塔宣禮塔 Kalta Minor', d:'未完工的藍色短宣禮塔，Ichan Kala 的標誌；15:45 導遊會合後徒步導覽。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Kalta_Minor_01.jpg/960px-Kalta_Minor_01.jpg'},
+  {n:'伊欽卡拉內城 Ichan Kala', d:'城牆圍起的行人專用老城：Kunya Ark、Juma 清真寺、Tash Khovli；17:35 城牆日落。'}],
+ 'day-1228':[
+  {n:'阿亞茲卡拉 Ayaz Kala', d:'沙漠邊緣的泥磚古堡遺跡，登高望克孜勒庫姆沙漠。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Ayaz_Kala_%28Khorezm%2C_Ouzb%C3%A9kistan%29_%285608879653%29.jpg/960px-Ayaz_Kala_%28Khorezm%2C_Ouzb%C3%A9kistan%29_%285608879653%29.jpg'},
+  {n:'托普拉克卡拉 Toprak Kala', d:'花剌子模古堡，壁畫遺跡；上午順路參觀，下午赴努庫斯。'}],
+ 'day-1229':[
+  {n:'穆伊納克船隻墓園', d:'鹹海退卻後擱淺在沙漠裡的漁船，最震撼的末日景觀；中午光線拍船身，博物館視開放參觀。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Muynak_%288600889154%29.jpg/960px-Muynak_%288600889154%29.jpg'}],
+ 'day-1230':[
+  {n:'薩維茨基博物館 Savitsky Museum', d:'卡拉卡爾帕克斯坦國立藝術博物館，收藏被禁的蘇聯前衛派畫作，「沙漠中的羅浮宮」。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/The_Karakalpakstan_State_Museum_of_Art_named_after_I.V._Savitsky.jpg/960px-The_Karakalpakstan_State_Museum_of_Art_named_after_I.V._Savitsky.jpg'}],
+ 'tm-0101':[
+  {n:'Darvaza 火山口', d:'燃燒五十多年的「地獄之門」，夜裡火焰最壯觀；蒙古包過夜，夜間約 −5 至 −10°C。', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Darvasa_gas_crater_panorama.jpg/960px-Darvasa_gas_crater_panorama.jpg'}]
+};
 
 /* ================= Rendering ================= */
 var START = new Date(2026, 11, 20);
@@ -1607,6 +1701,12 @@ function dayCard(d, prefix){
     hotelBtns += '<button type="button" class="btn small" data-goto="' + h + '" aria-label="查看飯店卡片：' + esc(H.name) + '">' + ICON('bed') + esc(H.name) + '</button>';
   });
   var pend = d.pend.length ? d.pend.map(function(p){ return '<span class="tag-p">' + esc(p) + '</span>'; }).join('') : '<span class="muted">—</span>';
+  var spots = (SPOTS[id] || []).map(function(s){
+    return '<figure class="spot">' +
+      (s.img ? '<img loading="lazy" src="' + s.img + '" alt="' + esc(s.n) + '" onerror="this.style.display=\'none\'">' : '') +
+      '<figcaption><b>' + esc(s.n) + '</b>' + (s.d ? '<span>' + esc(s.d) + '</span>' : '') + '</figcaption></figure>';
+  }).join('');
+  var spotsBlock = spots ? '<div class="spots-wrap"><button type="button" class="btn small spots-toggle" aria-expanded="false">景點詳情 <span class="chev-t" aria-hidden="true">▾</span></button><div class="spots"><div class="spots-in">' + spots + '</div></div></div>' : '';
   return '<article class="card day" id="' + id + '" data-iso="' + d.iso + '">' +
     '<h3 class="card-h"><button type="button" class="card-toggle" aria-expanded="false" aria-controls="' + id + '-body">' +
       '<span class="stamp" aria-hidden="true"><span class="mo">' + MONTHS[+d.key.slice(0,2)] + '</span><b>' + (+d.key.slice(2)) + '</b><small>週' + d.dow + '</small></span>' +
@@ -1624,7 +1724,7 @@ function dayCard(d, prefix){
         '<div><dt>' + ICON('car') + '交通</dt><dd>' + esc(d.trans) + '</dd></div>' +
         '<div><dt>' + ICON('cloud') + '天氣</dt><dd>' + esc(d.temp) + '・濕度' + esc(d.hum) + '<br><small>' + esc(d.wear) + '</small><div class="city-chips">' + wxLinks(d.wx) + '</div></dd></div>' +
         '<div><dt>' + ICON('flag') + '待確認</dt><dd>' + pend + '</dd></div>' +
-      '</dl></div>' +
+      '</dl></div>' + spotsBlock +
       (hotelBtns ? '<div class="card-actions">' + hotelBtns + '</div>' : '') +
     '</div></article>';
 }
@@ -1685,9 +1785,10 @@ function renderAll(){
     g += '<g class="node" tabindex="0" role="link" data-goto="' + n.go + '" aria-label="' + n.zh + ' ' + n.en + '：跳到行程">' +
       '<circle class="halo" cx="' + n.x + '" cy="' + n.y + '" r="15" fill="#fbf7ef" fill-opacity=".92" stroke="' + (n.tm ? '#94712f' : '#463b32') + '" stroke-opacity=".22" stroke-width="1"/>' +
       '<circle class="ring" cx="' + n.x + '" cy="' + n.y + '" r="8" fill="#fffdf9" stroke="#1f1a16" stroke-width="1.4"/>' +
-      '<circle class="dot" cx="' + n.x + '" cy="' + n.y + '" r="4" fill="' + (n.tm ? '#94712f' : '#0f6b69') + '"/>' +
+      '<circle class="dot" cx="' + n.x + '" cy="' + n.y + '" r="' + (n.tm ? 6 : 4) + '" fill="' + (n.tm ? '#b7791f' : '#0f6b69') + '"/>' +
       '<text class="lbl" x="' + (n.x + n.lx) + '" y="' + (n.y + n.ly) + '" text-anchor="' + anchor + '">' + n.zh + '</text>' +
-      '<text class="lbl-en" x="' + (n.x + n.lx) + '" y="' + (n.y + n.ly + 17) + '" text-anchor="' + anchor + '">' + n.en + '</text></g>';
+      '<text class="lbl-en" x="' + (n.x + n.lx) + '" y="' + (n.y + n.ly + 17) + '" text-anchor="' + anchor + '">' + n.en + '</text>' +
+      (n.tm ? '<text class="lbl-tm" x="' + (n.x + n.lx) + '" y="' + (n.y + n.ly + 32) + '" text-anchor="' + anchor + '">土庫曼</text>' : '') + '</g>';
   });
   $('#mapNodes').innerHTML = g;
   $('#cityChips').innerHTML = NODES.map(function(n){
@@ -1710,7 +1811,7 @@ function renderAll(){
 }
 
 /* ================= Tabs & navigation ================= */
-var TABS = ['overview','daily','reminders','costs','pending','turkmen'];
+var TABS = ['overview','daily','reminders','tools','costs','pending','turkmen'];
 function currentTab(){ var t = $('[role=tab][aria-selected=true]'); return t ? t.dataset.tab : 'overview'; }
 function activateTab(id, opts){
   opts = opts || {};
@@ -1779,6 +1880,8 @@ function bindNav(){
     if (tl) { e.preventDefault(); activateTab(tl.dataset.tablink); scrollToTabs(); return; }
     var tg = e.target.closest('.card-toggle');
     if (tg) { var card = tg.closest('.card'); setExpanded(card, tg.getAttribute('aria-expanded') !== 'true'); return; }
+    var sp = e.target.closest('.spots-toggle');
+    if (sp) { var panel = sp.parentElement.querySelector('.spots'); var open = panel.classList.toggle('open'); sp.setAttribute('aria-expanded', open ? 'true' : 'false'); sp.classList.toggle('open', open); return; }
     var ex = e.target.closest('[data-expand]');
     if (ex) { $$('.card.day', document.getElementById(ex.dataset.expand)).forEach(function(c){ setExpanded(c, true); }); return; }
     var co = e.target.closest('[data-collapse]');
@@ -1856,17 +1959,35 @@ $('#resetChecks').addEventListener('click', function(){
   saveState({}); $$('[data-ck]').forEach(function(c){ c.checked = false; }); updateProgress();
 });
 
-/* ================= Currency ================= */
+/* ================= Live FX rates (USD base, free API) ================= */
 (function(){
-  var rate = $('#fxRate'), usd = $('#fxUsd'), twd = $('#fxTwd'), last = 'usd';
-  function r(){ var v = parseFloat(rate.value); return v > 0 ? v : 32; }
-  function fmt(v, d){ return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toString(); }
-  function fromUsd(){ var v = parseFloat(usd.value); twd.value = isNaN(v) ? '' : fmt(v * r(), 0); }
-  function fromTwd(){ var v = parseFloat(twd.value); usd.value = isNaN(v) ? '' : fmt(v / r(), 2); }
-  usd.addEventListener('input', function(){ last = 'usd'; fromUsd(); });
-  twd.addEventListener('input', function(){ last = 'twd'; fromTwd(); });
-  rate.addEventListener('input', function(){ last === 'usd' ? fromUsd() : fromTwd(); });
-  $$('[data-usd]').forEach(function(b){ b.addEventListener('click', function(){ usd.value = b.dataset.usd; last = 'usd'; fromUsd(); }); });
+  var FALLBACK = {TWD: 32, UZS: 12050, TMT: 3.50};
+  var rates = {TWD: FALLBACK.TWD, UZS: FALLBACK.UZS, TMT: FALLBACK.TMT};
+  var twdEl = $('#liveTwd'), uzsEl = $('#liveUzs'), tmtEl = $('#liveTmt'), timeEl = $('#liveFxTime');
+  var usdIn = $('#fxLiveUsd'), twdOut = $('#liveTwdOut'), uzsOut = $('#liveUzsOut'), tmtOut = $('#liveTmtOut');
+  function fmtNum(v, d){ return v.toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d}); }
+  function convert(){
+    var v = parseFloat(usdIn.value);
+    if (isNaN(v)) { twdOut.textContent = '—'; uzsOut.textContent = '—'; tmtOut.textContent = '—'; return; }
+    twdOut.textContent = fmtNum(v * rates.TWD, 0);
+    uzsOut.textContent = Math.round(v * rates.UZS).toLocaleString('en-US');
+    tmtOut.textContent = fmtNum(v * rates.TMT, 2);
+  }
+  function show(){
+    twdEl.textContent = fmtNum(rates.TWD, 2);
+    uzsEl.textContent = fmtNum(rates.UZS, 2);
+    tmtEl.textContent = fmtNum(rates.TMT, 2);
+    convert();
+  }
+  usdIn.addEventListener('input', convert);
+  $$('[data-usd]').forEach(function(b){ b.addEventListener('click', function(){ usdIn.value = b.dataset.usd; convert(); }); });
+  show();
+  fetch('https://open.er-api.com/v6/latest/USD').then(function(res){ return res.json(); }).then(function(d){
+    if (!d || d.result !== 'success' || !d.rates || !d.rates.UZS || !d.rates.TMT || !d.rates.TWD) throw new Error('bad rates');
+    rates.TWD = d.rates.TWD; rates.UZS = d.rates.UZS; rates.TMT = d.rates.TMT;
+    timeEl.textContent = '更新時間：' + (d.time_last_update_utc || '') + '（即時匯率）';
+    show();
+  }).catch(function(){ timeEl.textContent = '離線顯示 2026-12-06 緩存匯率'; });
 })();
 
 /* ================= Today & countdown ================= */
@@ -1913,6 +2034,10 @@ function applyToday(){
 function pad(n){ return String(n).padStart(2,'0'); }
 function tick(){
   var n = now().getTime(), ti = todayInfo();
+  var loc = $('#cdLocal');
+  if (loc) {
+    try { loc.innerHTML = '塔什干／阿什哈巴德現在時間 <b>' + new Date().toLocaleTimeString('zh-TW', {timeZone:'Asia/Tashkent', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false}) + '</b>（比台北慢 3 小時）'; } catch(e){ loc.textContent = ''; }
+  }
   var units = $('#cdUnits'), text = $('#cdText'), label = $('#cdLabel'), sub = $('#cdSub');
   if (n < TARGET) {
     var s = Math.floor((TARGET - n) / 1000);
@@ -1939,6 +2064,8 @@ renderChecklist();
 var fromHash = bindNav();
 var t = applyToday();
 fromHash();
+var sp2 = new URLSearchParams(location.search).get('spots');
+if (sp2) { var el2 = document.getElementById(sp2); if (el2) { activateTab(sp2.indexOf('tm-') === 0 ? 'turkmen' : 'daily', {hash:false}); setExpanded(el2, true); var t2 = el2.querySelector('.spots-toggle'); if (t2) t2.click(); setTimeout(function(){ el2.scrollIntoView({block:'start', behavior:'instant'}); }, 50); } }
 if (!location.hash && t.phase === 'during' && t.primary) goTo(t.primary, {hash:false});
 tick(); setInterval(tick, 1000);
 window.addEventListener('beforeprint', function(){ $$('.card.day').forEach(function(c){ setExpanded(c, true); }); });
