@@ -218,6 +218,8 @@ section.block{margin:0 0 52px}
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='18' viewBox='0 0 76 18'%3E%3Cg fill='none' stroke='%2394712f' stroke-width='.9'%3E%3Cpath d='M38 2l7 7-7 7-7-7z'/%3E%3Cpath d='M38 5.5l3.5 3.5-3.5 3.5-3.5-3.5z' fill='%2394712f' fill-opacity='.5' stroke='none'/%3E%3Cpath d='M20 9l3-3 3 3-3 3z M50 9l3-3 3 3-3 3z'/%3E%3Cpath d='M0 9h16M60 9h16'/%3E%3C/g%3E%3C/svg%3E") center/auto 18px no-repeat,
     linear-gradient(90deg,transparent 0,var(--hair-strong) 30%,var(--hair-strong) calc(50% - 46px),transparent calc(50% - 46px),transparent calc(50% + 46px),var(--hair-strong) calc(50% + 46px),var(--hair-strong) 70%,transparent 100%) center/100% 1px no-repeat}
 .note{font-size:.86rem;line-height:1.7;color:var(--ink-2);background:var(--terra-pale);border:1px solid rgba(162,70,42,.14);border-left:2px solid var(--terra);padding:11px 16px;border-radius:var(--r-xs) var(--r-sm) var(--r-sm) var(--r-xs);margin:16px 0}
+.list-card h4.mini-h{font-size:.92rem;font-weight:700;color:var(--ink);margin:12px 0 2px}
+.list-card h4.mini-h:first-of-type{margin-top:2px}
 .note b{color:var(--terra)}
 .note.turq{background:var(--turq-pale);border-color:rgba(15,107,105,.14);border-left-color:var(--turq)}
 
@@ -1205,19 +1207,21 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
     <section class="block" aria-labelledby="misc-title">
       <h3 class="sec-title" id="misc-title"><svg class="ico" aria-hidden="true"><use href="#i-coins"/></svg>其他費用（另計）</h3>
       <div class="two-col spaced">
-        <div class="card list-card"><h3>簽證／邊境／接送</h3><ul>
-          <li>烏茲別克落地簽：約 US$65／人，機場現金</li>
-          <li>土庫曼 e-Visa：US$40（旅行社稱含於 900，待帳單確認）</li>
-          <li>Khiva→Shavat 接送：US$35（1/1，另計）</li>
-          <li>Nukus→Khiva 接送：約 US$100（12/30 Leo，另計）</li>
-          <li>土庫曼邊境現金：約 US$25–60（視 PCR 是否收費）</li>
-          <li>土庫曼團費：US$1,565（Leo）</li>
-          <li>駱駝體驗：未報價</li></ul></div>
+        <div class="card list-card"><h3>簽證／邊境／接送（另計）</h3>
+          <h4 class="mini-h">烏茲別克</h4><ul>
+          <li>落地簽：約 US$65／人，機場現金</li>
+          <li>Nukus→Khiva 接送：約 US$100（12/30，Leo）</li>
+          <li>駱駝體驗（Nuratau）：未報價</li></ul>
+          <h4 class="mini-h">土庫曼（Leo 獨行）</h4><ul>
+          <li>Khiva→Shavat 接送：US$35（1/1）</li>
+          <li>邊境現金：約 US$25–60（視 PCR 是否收費）</li>
+          <li>團費：US$1,565</li></ul>
+          <p class="note" style="margin:12px 0 0">土庫曼 e-Visa US$40：旅行社稱已含於已付 US$900，待帳單確認，不列入另計；若帳單另計，Leo 總額加 40。</p></div>
         <div class="card list-card"><h3>小費指南（自願、現金）</h3><ul>
           <li>導遊全日 US$10–20／組，半日 US$5–10／組</li>
           <li>司機 US$5–10／天，長途日可給 US$10</li>
           <li>餐廳先看帳單：常已含 10–20% 服務費，沒含再給 5–10%</li>
-          <li>行李員每件 10,000–20,000 索姆</li>
+          <li>行李員非必須：每件 10,000–20,000 索姆（約 US$1–2）</li>
           <li>Yandex 市內計程車不用給，湊整即可</li>
           <li>導遊與司機分開給；全程預算整組約 US$110–130（每人約 US$40），備小面額美金或索姆</li></ul></div>
       </div>
@@ -1432,7 +1436,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
     <g class="art" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M20 51.6h190" stroke-width="1" stroke-opacity=".55"/><path d="M60 55.6h110" stroke-width=".8" stroke-opacity=".3"/></g>
     <path d="M12 51.6l3-3 3 3-3 3zM212 51.6l3-3 3 3-3 3z" fill="#94712f" fill-opacity=".85"/>
   </svg>
-  <span class="foot-title">冬季中亞絲路之旅 ・ 旅伴共用行程手帳</span>標示「待確認」的項目以旅行社最終確認為準。<br>2026-12-07 更新：即時匯率改為免費 API 三幣別卡片、每日行程新增景點詳情與照片、土庫曼台灣旅客注意事項；提醒事項改為打包清單。
+  <span class="foot-title">冬季中亞絲路之旅 ・ 旅伴共用行程手帳</span>標示「待確認」的項目以旅行社最終確認為準。<br>2026-12-07 更新：即時匯率改為免費 API 三幣別卡片、每日行程新增景點詳情與照片、土庫曼台灣旅客注意事項、其他費用依國家分開列示；提醒事項改為打包清單。
 </footer>
 
 <!-- Driver overlay -->
