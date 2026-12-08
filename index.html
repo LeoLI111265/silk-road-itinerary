@@ -81,17 +81,46 @@ svg.ico{width:1.1em;height:1.1em;vertical-align:-.18em;flex:none}
 .breakdown-wrap td.num,.breakdown-wrap th.num{text-align:right;font-variant-numeric:tabular-nums}
 .breakdown-wrap tr.total td{font-weight:700;background:var(--paper-2);border-top:2px solid var(--hair-strong)}
 .breakdown-wrap tr.grand td{font-weight:700;background:var(--turq-pale);border-top:2px solid var(--turq)}
+
+/* mobile: stacked breakdown tables (no sideways scroll) */
+@media (max-width:640px){
+  .table-wrap.breakdown-wrap{overflow-x:visible}
+  .table-wrap.breakdown-wrap table{min-width:0;width:100%}
+  .breakdown-wrap thead{display:none}
+  .breakdown-wrap tbody tr{display:block;padding:10px 14px;border-bottom:1px solid var(--hair-2)}
+  .breakdown-wrap tbody tr:last-child{border-bottom:0}
+  .breakdown-wrap td{display:block;padding:0;border:0}
+  .breakdown-wrap th:first-child,.breakdown-wrap td:first-child{position:static;box-shadow:none;min-width:0;max-width:none}
+  .breakdown-wrap td:first-child{font-weight:600}
+  .breakdown-wrap td.num{display:flex;justify-content:space-between;align-items:baseline;padding:3px 0 0;font-size:.95rem}
+  .breakdown-wrap td.num::before{content:attr(data-l);font-size:.74rem;font-weight:400;color:var(--ink-soft);letter-spacing:.04em}
+  .breakdown-wrap td.num:not([data-l])::before{content:"金額"}
+  .breakdown-wrap tr.group{background:var(--paper-2)}
+  .breakdown-wrap tr.group td{padding:2px 0}
+  .breakdown-wrap tr.total td,.breakdown-wrap tr.grand td,.breakdown-wrap tr.subtotal td{background:transparent}
+  .breakdown-wrap tr.total{background:var(--paper-2)}
+  .breakdown-wrap tr.grand{background:var(--turq-pale)}
+  .breakdown-wrap tr.subtotal{background:var(--paper-2)}
+  .breakdown-wrap td .formula{display:block;margin-top:2px}
+  .split col.c-num{width:6.6rem}
+  .split thead th small{white-space:nowrap;font-size:.58rem;letter-spacing:0}
+  .split th,.split td{padding:10px 10px}
+}
+@media (max-width:380px){
+  .split col.c-num{width:5rem}
+  .split th,.split td{padding:9px 8px}
+}
 /* ---------- Hotel split ledger (costs tab) ---------- */
-.split-wrap{display:grid;gap:22px;margin-top:22px;align-items:start}
-.split-wrap .split-ledger{margin-top:0}
-.settle-card{padding:16px 18px}
-.settle-card .split-title{margin-bottom:10px}
-.settle-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0 2px;font-size:.92rem}
-.settle-row b{font-size:1.05rem;font-variant-numeric:tabular-nums}
-.settle-sub{font-size:.76rem;color:var(--ink-soft);line-height:1.6;padding-bottom:6px;border-bottom:1px solid var(--hair-2)}
-.settle-card .settle-sub:last-child{border-bottom:0}
-@media(min-width:900px){.split-wrap{grid-template-columns:minmax(0,560px) minmax(0,1fr)}}
-@media(max-width:899px){.split-wrap{margin-top:18px}}
+.split-wrap{margin-top:22px}
+.split-wrap .split-ledger{max-width:none;margin-top:0}
+.settle-card{padding:16px 18px;margin-top:18px}
+.settle-card .split-title{margin-bottom:12px}
+.settle-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.settle-item{border-top:1px solid var(--hair-2);padding-top:8px}
+.settle-item .s-l{font-size:.8rem;color:var(--ink-soft)}
+.settle-item .s-v{font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums;margin:2px 0}
+.settle-item .s-s{font-size:.74rem;color:var(--ink-soft);line-height:1.55}
+@media(max-width:640px){.settle-grid{grid-template-columns:1fr 1fr}.split .c-sum{display:none}}
 
 .split-ledger{max-width:520px;margin:22px 0 0;scroll-margin-top:calc(var(--tabs-h) + 16px)}
 .split-title{font-family:var(--serif);font-size:1rem;font-weight:600;letter-spacing:.06em;color:var(--ink);margin:0 0 4px;display:flex;align-items:center;gap:8px}
@@ -99,11 +128,11 @@ svg.ico{width:1.1em;height:1.1em;vertical-align:-.18em;flex:none}
 .split{min-width:0;width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--hair);border-radius:var(--r);box-shadow:var(--shadow);font-size:.9rem;line-height:1.45;overflow:hidden}
 .split caption{caption-side:top;text-align:left;font-size:.76rem;color:var(--ink-soft);padding:0 2px 10px;letter-spacing:.02em}
 .split col:first-child{width:48%}
-.split col.c-num{width:5.6rem}
+.split col.c-num{width:9rem}
 .split th,.split td{padding:11px 14px;border-bottom:1px solid var(--hair-2);vertical-align:baseline;text-align:left;font-weight:400;color:var(--ink)}
 .split tbody tr:not(.sub):not(.own-row):hover td,.split tbody tr:not(.sub):not(.own-row):hover th{background:transparent}
 .split thead th{position:static;background:var(--paper-2);font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.12em;color:var(--ink-soft);white-space:nowrap;padding-top:10px;padding-bottom:10px;border-bottom:1px solid var(--hair-strong);vertical-align:bottom}
-.split thead th small{display:block;font-size:.68rem;font-weight:400;letter-spacing:.02em;color:var(--ink-soft);margin-top:1px;white-space:normal}
+.split thead th small{display:block;font-size:.56rem;font-weight:400;letter-spacing:0;color:var(--ink-soft);margin-top:1px;white-space:nowrap}
 .split .n{text-align:right;font-family:var(--sans);font-weight:600;font-size:.98rem;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1;white-space:nowrap}
 .split .n.na{font-size:.76rem;font-weight:400;color:var(--ink-soft);letter-spacing:.06em}
 .split tbody th[scope="row"]{font-weight:600;color:var(--ink)}
@@ -121,9 +150,9 @@ svg.ico{width:1.1em;height:1.1em;vertical-align:-.18em;flex:none}
 @media (max-width:640px){
   .split-ledger{margin-top:18px}
   .split{font-size:.88rem}
-  .split col:first-child{width:auto}
-  .split col.c-num{width:4.6rem}
-  .split thead th small{font-size:.64rem}
+  .split col:first-child{width:46%}
+  .split col.c-num{width:5.4rem}
+  .split thead th small{font-size:.56rem}
   .split th,.split td{padding:10px 12px}
   .split tr.sg th{padding:11px 12px 3px}
   .split tr.recon td{padding:9px 12px 11px}
@@ -133,7 +162,7 @@ svg.ico{width:1.1em;height:1.1em;vertical-align:-.18em;flex:none}
   .breakdown-wrap tr.grand td:first-child{background:var(--turq-pale)}
 }
 @media (max-width:380px){
-  .split col.c-num{width:4.2rem}
+  .split col.c-num{width:6.2rem}
   .split th,.split td{padding:9px 10px}
 }
 @media print{
@@ -1381,14 +1410,14 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
           <caption class="sr-only">三人費用分攤明細</caption>
           <thead><tr><th scope="col">項目</th><th scope="col" class="num">Leo</th><th scope="col" class="num">旅伴每人</th><th scope="col" class="num">三人合計</th></tr></thead>
           <tbody>
-            <tr><td>團費基準<span class="formula">旅行社最終行程報價</span></td><td class="num">US$1,830</td><td class="num">US$1,675</td><td class="num">US$5,180</td></tr>
-            <tr><td>飯店分攤（現場付）<span class="formula">團體飯店，Leo 希瓦自訂 29 另計・<a href="#hotel-split">各飯店明細 ↓</a></span></td><td class="num">US$318</td><td class="num">US$259</td><td class="num">US$836</td></tr>
-            <tr><td>Leo 自訂住宿（Sarzamin）<span class="formula">12/30–1/1 兩晚，Leo 自行預訂，不在團費內</span></td><td class="num">US$29</td><td class="num">—</td><td class="num">US$29</td></tr>
-            <tr><td>訂金分攤（已付）<span class="formula">630 ÷ 3 ＝ 210</span></td><td class="num">US$210</td><td class="num">US$210</td><td class="num">US$630</td></tr>
-            <tr class="total"><td>尾款<span class="formula">Leo：1,830 − 318 − 210 − 115（未用機票與住宿扣除）；Faith、Megan：1,675 − 259 − 210；合計：5,180 − 836 − 630 − 115</span></td><td class="num">US$1,187</td><td class="num">US$1,206</td><td class="num">US$3,599</td></tr>
-            <tr><td>邀請函（已付，含在 US$900 裡）<span class="formula">270 ÷ 3 ＝ 90</span></td><td class="num">US$90</td><td class="num">US$90</td><td class="num">US$270</td></tr>
-            <tr><td>落地簽（機場現金）<span class="formula">每人約 US$65，機場付現金</span></td><td class="num">US$65</td><td class="num">US$65</td><td class="num">US$195</td></tr>
-            <tr class="grand"><td>烏茲別克合計<span class="formula">Leo：1,830 ＋ 90 ＋ 65；Faith、Megan：1,675 ＋ 90 ＋ 65；合計：5,180 ＋ 270 ＋ 195</span></td><td class="num">US$1,985</td><td class="num">US$1,830</td><td class="num">US$5,645</td></tr>
+            <tr><td>團費基準<span class="formula">旅行社最終行程報價</span></td><td class="num" data-l="Leo">US$1,830</td><td class="num" data-l="旅伴每人">US$1,675</td><td class="num" data-l="三人合計">US$5,180</td></tr>
+            <tr><td>飯店分攤（現場付）<span class="formula">團體飯店，Leo 希瓦自訂 29 另計・<a href="#hotel-split">各飯店明細 ↓</a></span></td><td class="num" data-l="Leo">US$318</td><td class="num" data-l="旅伴每人">US$259</td><td class="num" data-l="三人合計">US$836</td></tr>
+            <tr><td>Leo 自訂住宿（Sarzamin）<span class="formula">12/30–1/1 兩晚，Leo 自行預訂，不在團費內</span></td><td class="num" data-l="Leo">US$29</td><td class="num" data-l="旅伴每人">—</td><td class="num" data-l="三人合計">US$29</td></tr>
+            <tr><td>訂金分攤（已付）<span class="formula">630 ÷ 3 ＝ 210</span></td><td class="num" data-l="Leo">US$210</td><td class="num" data-l="旅伴每人">US$210</td><td class="num" data-l="三人合計">US$630</td></tr>
+            <tr class="total"><td>尾款<span class="formula">Leo：1,830 − 318 − 210 − 115（未用機票與住宿扣除）；Faith、Megan：1,675 − 259 − 210；合計：5,180 − 836 − 630 − 115</span></td><td class="num" data-l="Leo">US$1,187</td><td class="num" data-l="旅伴每人">US$1,206</td><td class="num" data-l="三人合計">US$3,599</td></tr>
+            <tr><td>邀請函（已付，含在 US$900 裡）<span class="formula">270 ÷ 3 ＝ 90</span></td><td class="num" data-l="Leo">US$90</td><td class="num" data-l="旅伴每人">US$90</td><td class="num" data-l="三人合計">US$270</td></tr>
+            <tr><td>落地簽（機場現金）<span class="formula">每人約 US$65，機場付現金</span></td><td class="num" data-l="Leo">US$65</td><td class="num" data-l="旅伴每人">US$65</td><td class="num" data-l="三人合計">US$195</td></tr>
+            <tr class="grand"><td>烏茲別克合計<span class="formula">Leo：1,830 ＋ 90 ＋ 65；Faith、Megan：1,675 ＋ 90 ＋ 65；合計：5,180 ＋ 270 ＋ 195</span></td><td class="num" data-l="Leo">US$1,985</td><td class="num" data-l="旅伴每人">US$1,830</td><td class="num" data-l="三人合計">US$5,645</td></tr>
           </tbody>
         </table>
       </div>
@@ -1396,40 +1425,40 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
         <h4 class="split-title">飯店現場付明細</h4>
         <table class="split">
           <caption>單位 US$・現場付款，標示「只收現金」者備現金・旅遊稅／城市稅已含在金額內</caption>
-          <colgroup><col><col class="c-num"><col class="c-num"></colgroup>
+          <colgroup><col><col class="c-num"><col class="c-num"><col class="c-num c-sum"></colgroup>
           <thead>
-            <tr><th scope="col">飯店</th><th scope="col" class="n">Leo<small>單人房</small></th><th scope="col" class="n">每人<small>Faith・Megan</small></th></tr>
+            <tr><th scope="col">飯店</th><th scope="col" class="n">Leo<small>單人房</small></th><th scope="col" class="n">每人<small>Faith・Megan</small></th><th scope="col" class="n c-sum">三人合計</th></tr>
           </thead>
           <tbody>
-            <tr class="sg"><th scope="rowgroup" colspan="3">團體飯店（旅行社代訂）</th></tr>
-            <tr><th scope="row">Premiere<span class="meta">Tashkent・12/21・1 晚・無另計稅費</span></th><td class="n">40</td><td class="n">28</td></tr>
-            <tr><th scope="row">Registon Saroy<span class="meta">Samarkand・12/22–24・2 晚・每人含稅 7</span></th><td class="n">54</td><td class="n">51</td></tr>
-            <tr><th scope="row">Riad Nur<b class="cash">只收現金</b><span class="meta">Nurata・12/24–25・1 晚・每人含稅 2</span></th><td class="n">30</td><td class="n">24</td></tr>
-            <tr><th scope="row">Eshoni PIR<span class="meta">Bukhara・12/25–27・2 晚・每人含稅 12</span></th><td class="n">77</td><td class="n">45</td></tr>
-            <tr><th scope="row">Art House<b class="cash">只收現金</b><span class="meta">Khiva・12/27–28・1 晚・每人含稅 2</span></th><td class="n">42</td><td class="n">29</td></tr>
-            <tr><th scope="row">Jipek Joli Inn<b class="cash">只收現金</b><span class="meta">Nukus・12/28–30・2 晚・每人含稅 7</span></th><td class="n">75</td><td class="n">58</td></tr>
-            <tr><th scope="row">MIMFRI<span class="meta">Tashkent・12/30–31・1 晚・每人含稅 2</span></th><td class="n na">未住</td><td class="n">24</td></tr>
-            <tr class="sub"><th scope="row">團體小計</th><td class="n">318</td><td class="n">259</td></tr>
+            <tr class="sg"><th scope="rowgroup" colspan="4">團體飯店（旅行社代訂）</th></tr>
+            <tr><th scope="row">Premiere<span class="meta">Tashkent・12/21・1 晚・無另計稅費</span></th><td class="n">$40</td><td class="n">$28</td><td class="n c-sum">$96</td></tr>
+            <tr><th scope="row">Registon Saroy<span class="meta">Samarkand・12/22–24・2 晚・每人含稅 7</span></th><td class="n">$54</td><td class="n">$51</td><td class="n c-sum">$156</td></tr>
+            <tr><th scope="row">Riad Nur<b class="cash">只收現金</b><span class="meta">Nurata・12/24–25・1 晚・每人含稅 2</span></th><td class="n">$30</td><td class="n">$24</td><td class="n c-sum">$78</td></tr>
+            <tr><th scope="row">Eshoni PIR<span class="meta">Bukhara・12/25–27・2 晚・每人含稅 12</span></th><td class="n">$77</td><td class="n">$45</td><td class="n c-sum">$167</td></tr>
+            <tr><th scope="row">Art House<b class="cash">只收現金</b><span class="meta">Khiva・12/27–28・1 晚・每人含稅 2</span></th><td class="n">$42</td><td class="n">$29</td><td class="n c-sum">$100</td></tr>
+            <tr><th scope="row">Jipek Joli Inn<b class="cash">只收現金</b><span class="meta">Nukus・12/28–30・2 晚・每人含稅 7</span></th><td class="n">$75</td><td class="n">$58</td><td class="n c-sum">$191</td></tr>
+            <tr><th scope="row">MIMFRI<span class="meta">Tashkent・12/30–31・1 晚・每人含稅 2</span></th><td class="n na">未住</td><td class="n">$24</td><td class="n c-sum">$48</td></tr>
+            <tr class="sub"><th scope="row">團體小計</th><td class="n">$318</td><td class="n">$259</td><td class="n c-sum">$836</td></tr>
           </tbody>
           <tbody>
-            <tr class="sg own"><th scope="rowgroup" colspan="3">Leo 自訂</th></tr>
-            <tr class="own-row"><th scope="row">Sarzamin Guest House<span class="meta">Khiva・12/30–1/1・2 晚</span></th><td class="n">29</td><td class="n na">未住</td></tr>
+            <tr class="sg own"><th scope="rowgroup" colspan="4">Leo 自訂</th></tr>
+            <tr class="own-row"><th scope="row">Sarzamin Guest House<span class="meta">Khiva・12/30–1/1・2 晚</span></th><td class="n">$29</td><td class="n na">未住</td><td class="n c-sum">$29</td></tr>
           </tbody>
           <tfoot>
-            <tr class="tot"><th scope="row">現場付合計</th><td class="n">347</td><td class="n">259</td></tr>
-            <tr class="recon"><td colspan="3">三人合計 <b>US$865</b>＝團體飯店 836（318＋259×2）＋Leo 自訂 29・<a href="#fee-title">↑ 回費用分攤表</a></td></tr>
+            <tr class="tot"><th scope="row">現場付合計</th><td class="n">$347</td><td class="n">$259</td><td class="n c-sum">$865</td></tr>
+            <tr class="recon"><td colspan="4">三人合計 <b>US$865</b>＝團體飯店 836（318＋259×2）＋Leo 自訂 29・<a href="#fee-title">↑ 回費用分攤表</a></td></tr>
           </tfoot>
         </table>
       </div>
       <div class="card settle-card">
         <h4 class="split-title">三人結算</h4>
-        <div class="settle-row"><span>Faith 還要付</span><b>US$1,841</b></div>
-        <div class="settle-sub">尾款 1,206＋飯店 259＋落地簽 65＋還 Megan 311</div>
-        <div class="settle-row"><span>Megan 還要付</span><b>US$1,530</b></div>
-        <div class="settle-sub">尾款 1,206＋飯店 259＋落地簽 65（已先墊 933）</div>
-        <div class="settle-row"><span>Leo 還 Megan</span><b>US$311</b></div>
-        <div class="settle-row"><span>Faith 還 Megan</span><b>US$311</b></div>
-        <div class="settle-sub">Megan 已先墊付 US$933（旅行社認列 US$900，差額為轉帳手續費）</div>
+        <div class="settle-grid">
+          <div class="settle-item"><div class="s-l">Faith 還要付</div><div class="s-v">US$1,841</div><div class="s-s">尾款 1,206＋飯店 259＋落地簽 65＋還 Megan 311</div></div>
+          <div class="settle-item"><div class="s-l">Megan 還要付</div><div class="s-v">US$1,530</div><div class="s-s">尾款 1,206＋飯店 259＋落地簽 65（已先墊 933）</div></div>
+          <div class="settle-item"><div class="s-l">Leo 還 Megan</div><div class="s-v">US$311</div><div class="s-s">Megan 先墊 933 的分攤</div></div>
+          <div class="settle-item"><div class="s-l">Faith 還 Megan</div><div class="s-v">US$311</div><div class="s-s">Megan 先墊 933 的分攤</div></div>
+        </div>
+      </div>
       </div>
       </div>
       <h3 class="sec-title" id="leo-pay"><svg class="ico" aria-hidden="true"><use href="#i-coins"/></svg>Leo 還要付多少（全程總覽）</h3>
