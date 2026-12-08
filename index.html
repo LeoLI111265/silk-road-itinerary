@@ -952,6 +952,19 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
   .emergency{break-before:page}
   .emergency::before{background:#000}
 }
+
+/* real-phone fixes (390px): stacked rows + ledger fit */
+@media (max-width:640px){
+  .table-wrap.breakdown-wrap td:first-child{position:static;min-width:0;max-width:none;box-shadow:none}
+  .table-wrap.breakdown-wrap tr.grand td,.table-wrap.breakdown-wrap tr.total td,.table-wrap.breakdown-wrap tr.subtotal td{border:0}
+  .table-wrap.breakdown-wrap tr.grand{border-top:2px solid var(--teal)}
+  .table-wrap.breakdown-wrap tr.total{border-top:1px solid var(--hair)}
+  .split-ledger{overflow:hidden}
+  .split col:first-child{width:44%}
+  .split col.c-num{width:28%}
+  .split col.c-sum{display:none}
+  .split th,.split td{padding:10px 8px}
+}
 </style>
 </head>
 <body>
