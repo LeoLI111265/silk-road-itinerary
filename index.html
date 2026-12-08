@@ -8,7 +8,11 @@
 <meta name="theme-color" content="#f8f4ec">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap"></noscript>
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 /* =====================================================================
    Silk Road Journal — editorial design system
@@ -33,7 +37,7 @@
   --sans:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif;
   --num:"Cormorant Garamond","Noto Serif TC",serif;
   /* shape & depth */
-  --r-xs:6px; --r-sm:10px; --r:14px; --r-lg:20px; --r-pill:999px;
+  --r-xs:6px; --r-sm:10px; --r-md:12px; --r:14px; --r-lg:20px; --r-pill:999px;
   --shadow:0 1px 1px rgba(40,28,18,.03),0 2px 6px -2px rgba(40,28,18,.06),0 14px 32px -20px rgba(40,28,18,.20);
   --shadow-hover:0 1px 1px rgba(40,28,18,.03),0 6px 14px -6px rgba(40,28,18,.10),0 26px 48px -26px rgba(40,28,18,.30);
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -156,7 +160,7 @@ svg.ico{width:1.1em;height:1.1em;vertical-align:-.18em;flex:none}
 .route-map .node:hover .dot,.route-map .node:focus .dot{fill:var(--terra)}
 .route-map .node:hover .ring{stroke:var(--terra)}
 .route-map .daypill{fill:var(--turq)}
-.route-map .daypill.tm{fill:#b7791f}
+.route-map .daypill.tm{fill:#8a5f14}
 .route-map .daypill-t{font-family:var(--sans);font-size:12.5px;font-weight:700;fill:#fff;text-anchor:middle;pointer-events:none;letter-spacing:.02em}
 .route-map .lbl-date{font-family:var(--sans);font-size:12px;font-weight:600;fill:#8a5f14;paint-order:stroke;stroke:#fbf7ef;stroke-width:4px;stroke-linejoin:round}
 .route-map .leg{font-family:var(--sans);font-size:12.5px;fill:var(--ink-soft);paint-order:stroke;stroke:#fbf7ef;stroke-width:4px;stroke-linejoin:round}
@@ -250,7 +254,7 @@ td.date-cell button:hover{color:var(--terra);border-color:currentColor}
 tr.today-row td{background:#fcf3e3!important}
 tr.today-row td.date-cell{box-shadow:inset 3px 0 0 var(--terra),inset -1px 0 0 var(--hair)}
 .temp{white-space:nowrap;font-variant-numeric:tabular-nums}
-.scroll-hint{font-size:.74rem;letter-spacing:.06em;color:var(--ink-faint);margin:10px 4px 0;text-align:right}
+.scroll-hint{font-size:.74rem;letter-spacing:.06em;color:var(--ink-soft);margin:10px 4px 0;text-align:right}
 @media(min-width:1000px){.scroll-hint{display:none}}
 .map-hint{display:none}
 /* maps fit the screen width on phones; no sideways-scroll hint needed */
@@ -320,7 +324,7 @@ tr.today-row td.date-cell{box-shadow:inset 3px 0 0 var(--terra),inset -1px 0 0 v
 .hotel:hover,.rem:hover,.fee:hover,.list-card:hover,.pend-group:hover,.tool:hover{transform:translateY(-2px)}
 
 /* ---------- Hotels ---------- */
-.hotels{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.hotels{align-items:start;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
 .hotel{padding:0;overflow:hidden}
 .hotel-head{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;padding:20px 22px;cursor:pointer;font:inherit;color:inherit}
 .hotel-head-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
@@ -355,9 +359,9 @@ tr.today-row td.date-cell{box-shadow:inset 3px 0 0 var(--terra),inset -1px 0 0 v
 .overlay .ov-frame{position:relative;border:1px solid #1a1612;outline:1px solid #1a1612;outline-offset:6px;padding:6vmin 6vmin 5vmin;border-radius:4px;max-width:100%;background:#fff}
 .overlay .ov-frame::before{content:"";position:absolute;left:50%;top:-14px;width:20px;height:20px;margin-left:-10px;transform:rotate(45deg);background:#fffdf7;border:1px solid #1a1612;box-shadow:inset 0 0 0 4px #fffdf7,inset 0 0 0 20px #94712f}
 .overlay .ov-name{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,9vw,5.6rem);line-height:1.08;letter-spacing:.005em;word-break:break-word}
-.overlay .ov-addr{font-family:var(--sans);font-size:clamp(1.4rem,5.4vw,3rem);line-height:1.3;margin-top:3.5vmin;font-weight:700;word-break:break-word}
+.overlay .ov-addr-ru{font-size:clamp(1.1rem,4.5vmin,1.9rem);color:#5a4a38;margin-top:2vmin}.ov-addr{font-family:var(--sans);font-size:clamp(1.4rem,5.4vw,3rem);line-height:1.3;margin-top:3.5vmin;font-weight:700;word-break:break-word}
 .overlay .ov-phone{font-family:var(--sans);font-size:clamp(1.2rem,4.4vw,2.4rem);margin-top:2.5vmin;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.03em}
-.overlay .ov-hint{position:absolute;bottom:4vmin;left:0;right:0;font-size:.9rem;letter-spacing:.06em;color:#5f564d}
+.overlay #phraseOverlay .ov-hint{position:static;margin-top:4vmin}.ov-hint{position:absolute;bottom:4vmin;left:0;right:0;font-size:.9rem;letter-spacing:.06em;color:#5f564d}
 
 /* ---------- Reminders & checklists ---------- */
 .rem-grid{display:grid;gap:20px}
@@ -415,7 +419,7 @@ body.show-hidden .checklist li.is-hidden{display:block;opacity:.55}
 .fx-tool label{font-size:.76rem;font-weight:500;letter-spacing:.06em;color:var(--ink-soft);display:block;margin-bottom:5px}
 .fx-tool input{font:inherit;font-family:var(--num);font-size:1.4rem;font-weight:500;width:100%;padding:8px 14px;min-height:48px;border:1px solid var(--hair-strong);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
 .fx-tool input:focus{outline:none;border-color:var(--turq);background:#fff;box-shadow:0 0 0 4px rgba(15,107,105,.12)}
-.fx-out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.fx-conv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.fx-conv label{font-size:.82rem;color:var(--ink-soft);display:flex;flex-direction:column;gap:5px}.fx-conv input{font-size:1.05rem;padding:10px 12px;border:1px solid var(--hair-2);border-radius:var(--r-sm);background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}.fx-hint{font-size:.82rem;color:var(--ink-soft);margin:10px 0 0}.fx-out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 .fx-out>div{border-top:2px solid var(--turq);padding-top:8px;text-align:center}
 .fx-out span{display:block;font-size:.76rem;color:var(--ink-soft);margin-bottom:2px}
 .fx-out b{font-family:var(--num);font-size:1.15rem;font-variant-numeric:lining-nums tabular-nums}
@@ -427,12 +431,12 @@ body.show-hidden .checklist li.is-hidden{display:block;opacity:.55}
 .alert-tm ul{margin:0;padding-left:20px;line-height:1.75;font-size:.92rem}
 .alert-tm li+li{margin-top:4px}
 .alert-src{margin:10px 0 0;font-size:.76rem;color:var(--ink-soft)}
-.lbl-tm{font-size:11px;font-weight:700;fill:#b7791f}
+.lbl-tm{font-size:11px;font-weight:700;fill:#8a5f14}
 .spots-wrap{margin-top:14px}
 .spots-toggle .chev-t{display:inline-block;transition:transform .3s ease;margin-left:4px}
 .spots-toggle.open .chev-t{transform:rotate(180deg)}
-.spots{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s ease,opacity .35s ease}
-.spots.open{grid-template-rows:1fr;opacity:1}
+.spots{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .45s ease,opacity .35s ease,visibility 0s .45s}
+.spots.open{grid-template-rows:1fr;opacity:1;visibility:visible;transition-delay:0s}
 .spots-in{overflow:hidden;min-height:0;display:grid;grid-template-columns:1fr;gap:14px;padding-top:12px}
 @media(min-width:780px){.spots-in{grid-template-columns:1fr 1fr}}
 .spot{margin:0;border:1px solid var(--hair);border-radius:var(--r-md);overflow:hidden;background:var(--card)}
@@ -467,6 +471,7 @@ body.lb-open{overflow:hidden}
 .phrase .rom{display:block;color:var(--turq);font-size:.82rem;font-family:var(--display);font-style:italic;font-weight:500}
 .phrase .zh{display:block;color:var(--terra);font-size:.82rem}
 .phrase table{min-width:640px}
+@media (max-width:640px){.phrase table{min-width:0}.phrase thead{display:none}.phrase tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding:12px 14px;border-bottom:1px solid var(--hair-2)}.phrase td{display:block;padding:0;border:0}.phrase td:first-child{grid-column:1/-1;font-size:1rem}.ph-zoom{margin-left:8px;min-height:36px;padding:2px 10px;border:1px solid var(--hair-2);border-radius:var(--r-pill);background:var(--card);color:var(--teal-d);font-size:.78rem;cursor:pointer}.btn.small,.chip{min-height:44px}.fx-card .fx-rate b{font-size:clamp(1rem,4.2vw,1.35rem)}#overviewTable th:nth-child(4),#overviewTable td:nth-child(4){display:none}}
 .phrase-note{font-size:.78rem;line-height:1.65;color:var(--ink-soft);margin:12px 0 0}
 
 /* ---------- Costs ---------- */
@@ -546,7 +551,7 @@ body.lb-open{overflow:hidden}
 .wx-live{margin:10px 0 0;font-size:.86rem;color:var(--ink-soft);text-align:center}
 .wx-live b{color:var(--turq)}
 .wx-temp{font-weight:800;color:var(--turq)}
-.dayjump{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dayjump{mask-image:linear-gradient(90deg,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);display:flex;gap:7px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .dayjump::-webkit-scrollbar{display:none}
 .dj-chip{flex:none;padding:7px 13px;border-radius:999px;border:1px solid var(--hair-2);background:var(--card);font-size:.8rem;font-weight:600;color:var(--ink-soft);cursor:pointer;min-height:38px;font-family:var(--sans)}
 .dj-chip:hover{border-color:rgba(15,107,105,.5);color:var(--turq)}
@@ -557,6 +562,8 @@ body.lb-open{overflow:hidden}
 @keyframes lbZoom{from{transform:scale(.96);opacity:.4}to{transform:scale(1);opacity:1}}
 .route-map .node{transform-box:fill-box;transform-origin:center;animation:nodePop .5s ease both}
 @keyframes nodePop{from{transform:scale(.55);opacity:0}to{transform:scale(1);opacity:1}}
+.route-map .country-labels{font-family:var(--sans);font-weight:600}
+.paused *{animation-play-state:paused!important}
 .flow-a{animation:dashFlowA 1.1s linear infinite}
 .flow-b{animation:dashFlowB 1.1s linear infinite}
 @keyframes dashFlowA{to{stroke-dashoffset:-15.2}}
@@ -568,12 +575,12 @@ body.lb-open{overflow:hidden}
 .ph-sub{font-size:1.05rem;color:#0f6b69;font-style:italic;margin-bottom:20px}
 .phrase tbody tr{cursor:pointer}
 .phrase tbody tr:hover{background:var(--turq-pale)}
-.table-hint{font-size:.74rem;color:var(--ink-faint);text-align:right;margin:6px 2px 0}
+.table-hint{font-size:.74rem;color:var(--ink-soft);text-align:right;margin:6px 2px 0}
 .btn:focus-visible,.chip:focus-visible,.hotel-head:focus-visible,.tab:focus-visible,.hide-item:focus-visible,.dj-chip:focus-visible{outline:2px solid var(--turq-2);outline-offset:2px}
 .btn{letter-spacing:.04em}
 .card{transition:box-shadow .25s ease}
 .day-head .dow,.cd-label{letter-spacing:.18em}
-.hide-item{width:32px;height:32px;top:4px;right:0}
+.hide-item{width:40px;height:40px;top:0;right:-4px}
 .checklist label{padding-right:42px}
 @media (prefers-reduced-motion:reduce){
   .route-map .node,.flow-a,.flow-b,.card-body,.lb.show .lb-img{animation:none!important}
@@ -718,7 +725,8 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
 
   /* route map: fit the screen width (no sideways panning); labels and Day pills are scaled up so they stay readable at phone width */
   .route-map{min-width:0}
-  .route-map .lbl{font-size:31px;font-weight:700;stroke-width:10px}
+  .route-map .lbl{font-size:36px;font-weight:700;stroke-width:10px}
+  .route-map .daypill,.route-map .daypill-t{display:none}
   .route-map .lbl-en{display:none}
   .route-map path[stroke="#a2462a"]{stroke-width:3.6}
   .route-map path[stroke="#0f6b69"]{stroke-width:3.4}
@@ -742,12 +750,12 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
   .map-box{padding:12px 10px 10px}
   .map-box h2{margin:0 2px 10px}
   .map-legend{font-size:.76rem;gap:6px 16px;margin:10px 2px 0}
-  .city-chips{display:none}
+  #cityChips{display:none}
   .stop-list{display:block;margin-top:10px}
   .stop-row{display:flex;align-items:center;gap:10px;width:100%;padding:10px 4px;background:none;border:0;border-bottom:1px solid var(--hair);cursor:pointer;font-family:var(--sans);text-align:left}
   .stop-row:last-child{border-bottom:0}
   .stop-pill{flex:none;background:var(--turq);color:#fff;border-radius:9px;padding:3px 9px;font-size:.7rem;font-weight:700;letter-spacing:.02em}
-  .stop-pill.tm{background:#b7791f}
+  .stop-pill.tm{background:#8a5f14}
   .stop-main{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}
   .stop-main b{font-size:.95rem;color:var(--ink)}
   .stop-main small{font-size:.74rem;color:var(--ink-soft)}
@@ -770,7 +778,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
   main{padding-top:16px}
   .panel-head{gap:14px;margin-bottom:18px;padding-bottom:14px}
   .medallion{width:58px;height:58px;box-shadow:0 0 0 3px var(--card),0 0 0 4px var(--hair)}
-  .night .medallion{box-shadow:0 0 0 3px #121735,0 0 0 4px rgba(216,181,107,.2)}
+  .night .medallion{box-shadow:0 0 0 3px #fbf3df,0 0 0 4px rgba(148,113,47,.2)}
   .panel-head p{font-size:.82rem}
   section.block{margin-top:32px;margin-bottom:26px}
   .divider{margin:26px 0}
@@ -815,8 +823,8 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
 }
 @media (max-width:380px){
   .top-actions .btn{font-size:.76rem;padding:5px 10px}
-  .cd-units b{font-size:1.95rem}
-  .tab{padding:10px 13px}
+  .cd-units b{font-size:1.6rem}
+  .tab{padding:8px 0 6px;letter-spacing:.02em}
 }
 
 /* ---------- Print ---------- */
@@ -1106,7 +1114,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
           <!-- routes: ivory casing under each stroke for a clean halo -->
           <!-- Uzbekistan / Turkmenistan border (schematic, projected) -->
           <path d="M106 93C150 108 175 118 198 132C232 152 262 196 292 232C330 278 372 300 412 326C455 354 500 388 540 420C552 430 560 436 566 440" fill="none" stroke="#94712f" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="5 4"/>
-          <g font-family="var(--sans)" fill="#8a7a66" letter-spacing="3">
+          <g class="country-labels" fill="#8a7a66" letter-spacing="3">
             <text x="600" y="105" text-anchor="middle" font-size="15" font-weight="600">烏茲別克</text>
             <text x="300" y="408" text-anchor="middle" font-size="15" font-weight="600">土庫曼</text>
             <text x="932" y="232" text-anchor="middle" font-size="15" font-weight="600">中國</text>
@@ -1127,8 +1135,8 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
             <g class="tbadge"><g transform="translate(442 244)"><circle r="13" fill="#fbf7ef" stroke="#a2462a" stroke-opacity=".5"/><use href="#i-car" x="-8.5" y="-8.5" width="17" height="17" color="#a2462a"/></g></g>
             <g class="tbadge"><g transform="translate(304 216)"><circle r="13" fill="#fbf7ef" stroke="#a2462a" stroke-opacity=".5"/><use href="#i-train" x="-8.5" y="-8.5" width="17" height="17" color="#a2462a"/></g></g>
             <g class="tbadge"><g transform="translate(180 124)"><circle r="13" fill="#fbf7ef" stroke="#a2462a" stroke-opacity=".5"/><use href="#i-car" x="-8.5" y="-8.5" width="17" height="17" color="#a2462a"/></g></g>
-            <g class="tbadge"><g transform="translate(146 200)"><circle r="13" fill="#fbf7ef" stroke="#b7791f" stroke-opacity=".6"/><use href="#i-car" x="-8.5" y="-8.5" width="17" height="17" color="#b7791f"/></g></g>
-            <g class="tbadge"><g transform="translate(96 316)"><circle r="13" fill="#fbf7ef" stroke="#b7791f" stroke-opacity=".6"/><use href="#i-car" x="-8.5" y="-8.5" width="17" height="17" color="#b7791f"/></g></g>
+            <g class="tbadge"><g transform="translate(146 200)"><circle r="13" fill="#fbf7ef" stroke="#8a5f14" stroke-opacity=".6"/><use href="#i-car" x="-8.5" y="-8.5" width="17" height="17" color="#8a5f14"/></g></g>
+            <g class="tbadge"><g transform="translate(96 316)"><circle r="13" fill="#fbf7ef" stroke="#8a5f14" stroke-opacity=".6"/><use href="#i-car" x="-8.5" y="-8.5" width="17" height="17" color="#8a5f14"/></g></g>
           </g>
           <!-- leg transport labels -->
           <g class="leg">
@@ -1156,7 +1164,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
           <span><i class="daydot">Day 1</i>每天在哪裡</span>
           <span><i class="dot" style="color:#0f6b69"></i>航班</span>
           <span><i style="color:#a2462a"></i>烏茲別克段（火車・專車）</span>
-          <span><i class="dash" style="color:#b7791f"></i>Leo 土庫曼段</span>
+          <span><i class="dash" style="color:#8a5f14"></i>Leo 土庫曼段</span>
         </div>
         <div class="city-chips" id="cityChips" aria-label="城市快速跳轉"></div>
       </div>
@@ -1227,11 +1235,11 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
       <div><h2>打包清單</h2><p>勾選狀態會存在這支裝置上，每個人用自己的手機勾自己的</p></div>
     </div>
 
-    <div class="card progress-box" aria-live="polite">
+    <div class="card progress-box">
       <div class="progress-row">
         <b>打包進度</b>
         <div class="progress" role="progressbar" id="progBar" aria-label="打包清單完成進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progFill"></span></div>
-        <span class="progress-text" id="progText">0 / 0</span>
+        <span class="progress-text" id="progText" aria-live="polite">0 / 0</span>
         <button class="btn small terra no-print" type="button" id="resetChecks" aria-label="重設所有打包清單勾選">重設</button>
         <button class="btn small no-print" type="button" id="toggleHidden" hidden>顯示已隱藏</button>
       </div>
@@ -1258,14 +1266,18 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
             <div class="fx-card"><span class="fx-cur">🇹🇲 馬納特 TMT</span><span class="fx-rate">1 USD ＝<b id="liveTmt">—</b></span></div>
           </div>
           <p class="fx-live-time" id="liveFxTime">匯率載入中…</p>
-          <div><label for="fxLiveUsd">輸入金額（美金 USD）</label><input id="fxLiveUsd" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 100"></div>
-          <div class="fx-out">
-            <div><span>台幣 TWD</span><b id="liveTwdOut">—</b></div>
-            <div><span>蘇姆 UZS</span><b id="liveUzsOut">—</b></div>
-            <div><span>馬納特 TMT</span><b id="liveTmtOut">—</b></div>
+          <p class="fx-hint">任一欄位輸入金額，其他自動換算（在當地看到蘇姆價格時，直接填蘇姆欄）</p>
+          <div class="fx-conv">
+            <label>美金 USD<input id="fxUsd" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 100"></label>
+            <label>台幣 TWD<input id="fxTwd" type="number" inputmode="decimal" min="0" step="any"></label>
+            <label>蘇姆 UZS<input id="fxUzs" type="number" inputmode="numeric" min="0" step="any" placeholder="例如 85000"></label>
+            <label>馬納特 TMT<input id="fxTmt" type="number" inputmode="decimal" min="0" step="any"></label>
           </div>
           <div class="city-chips">
-            <button type="button" class="chip" data-usd="65" aria-label="帶入落地簽 65 美金">落地簽 US$65</button>
+            <button type="button" class="chip" data-fx="usd:65" aria-label="帶入落地簽 65 美金">落地簽 US$65</button>
+            <button type="button" class="chip" data-fx="uzs:10000">蘇姆 10,000</button>
+            <button type="button" class="chip" data-fx="uzs:50000">蘇姆 50,000</button>
+            <button type="button" class="chip" data-fx="uzs:100000">蘇姆 100,000</button>
           </div>
           <p class="fx-note">即時匯率由 open.er-api.com 提供；離線時顯示 2026-12-06 緩存匯率。</p>
         </div>
@@ -1295,14 +1307,14 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
   <section class="tab-panel" id="panel-costs" role="tabpanel" aria-labelledby="tab-costs" tabindex="0" hidden>
     <div class="panel-head">
       <span class="medallion" aria-hidden="true"><svg class="wide" viewBox="0 0 200 80"><use href="#i-wall"/></svg></span>
-      <div><h2>費用與文件備忘</h2><p>三人分攤以 MIMFRI 修正後的數字計算；尾款還會再扣掉未用的機票，以旅行社最終帳單為準。Leo 全程還要付多少見下方總覽；Leo 後段行程的明細在最後一頁</p></div>
+      <div><h2>費用與文件備忘</h2><p>三人分攤以 MIMFRI 修正後的數字計算；Leo 未用機票與住宿扣除 US$115 已確認，逐項明細以旅行社最終帳單為準。Leo 全程還要付多少見下方總覽；Leo 後段行程的明細在最後一頁</p></div>
     </div>
     <section class="block" aria-labelledby="fee-title">
       <h3 class="sec-title" id="fee-title"><svg class="ico" aria-hidden="true"><use href="#i-coins"/></svg>烏茲別克團費（每人）</h3>
       <div class="fee-grid">
-        <div class="card fee"><div class="who-l">Leo 尾款</div><div class="amt">US$1,302</div><div class="sub">團費 1,830 − 飯店 318 − 訂金分攤 210<br>未用機票扣除待帳單確認</div></div>
+        <div class="card fee"><div class="who-l">Leo 尾款</div><div class="amt">US$1,187</div><div class="sub">團費 1,830 − 飯店 318 − 訂金分攤 210 − 未用機票住宿扣除 115<br>扣除已確認（12/7），逐項明細待最終帳單</div></div>
         <div class="card fee"><div class="who-l">旅伴每人尾款</div><div class="amt">US$1,206</div><div class="sub">團費 1,675 − 飯店 259 − 訂金分攤 210<br>Faith、Megan 每人</div></div>
-        <div class="card fee"><div class="who-l">三人尾款合計</div><div class="amt">US$3,714</div><div class="sub">5,180 − 飯店扣抵 836 − 訂金 630<br>MIMFRI 修正後數字</div></div>
+        <div class="card fee"><div class="who-l">三人尾款合計</div><div class="amt">US$3,599</div><div class="sub">5,180 − 飯店扣抵 836 − 訂金 630 − Leo 扣除 115<br>抵達塔什干時付美金現金</div></div>
         <div class="card fee"><div class="who-l">已付 US$933</div><div class="amt mid">Megan 先墊付</div><div class="sub">旅行社認列 US$900（訂金 630＋邀請函 270），差額約 US$33 是轉帳手續費</div></div>
       </div>
       <div class="table-wrap breakdown-wrap" style="margin-top:18px">
@@ -1313,14 +1325,14 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
             <tr><td>團費基準<span class="formula">旅行社最終行程報價</span></td><td class="num">US$1,830</td><td class="num">US$1,675</td><td class="num">US$5,180</td></tr>
             <tr><td>飯店分攤（現場付）<span class="formula">依飯店順序分攤（Premiere／Registon／Riad Nur／Eshoni／Art House／Jipek／MIMFRI／稅費）：Leo 40＋47＋30＋65＋42＋75＋0＋19＝318；Faith、Megan 每人 28＋44＋24＋33＋29＋58＋22＋21＝259</span></td><td class="num">US$318</td><td class="num">US$259</td><td class="num">US$836</td></tr>
             <tr><td>訂金分攤（已付）<span class="formula">630 ÷ 3 ＝ 210</span></td><td class="num">US$210</td><td class="num">US$210</td><td class="num">US$630</td></tr>
-            <tr class="total"><td>尾款（扣除前）<span class="formula">Leo：1,830 − 318 − 210；Faith、Megan：1,675 − 259 − 210；合計：5,180 − 836 − 630</span></td><td class="num">US$1,302</td><td class="num">US$1,206</td><td class="num">US$3,714</td></tr>
+            <tr class="total"><td>尾款<span class="formula">Leo：1,830 − 318 − 210 − 115（未用機票與住宿扣除）；Faith、Megan：1,675 − 259 − 210；合計：5,180 − 836 − 630 − 115</span></td><td class="num">US$1,187</td><td class="num">US$1,206</td><td class="num">US$3,599</td></tr>
             <tr><td>邀請函（已付，含在 US$900 裡）<span class="formula">270 ÷ 3 ＝ 90</span></td><td class="num">US$90</td><td class="num">US$90</td><td class="num">US$270</td></tr>
             <tr><td>落地簽（機場現金）<span class="formula">每人約 US$65，機場付現金</span></td><td class="num">US$65</td><td class="num">US$65</td><td class="num">US$195</td></tr>
             <tr class="grand"><td>烏茲別克合計<span class="formula">Leo：1,830 ＋ 90 ＋ 65；Faith、Megan：1,675 ＋ 90 ＋ 65；合計：5,180 ＋ 270 ＋ 195</span></td><td class="num">US$1,985</td><td class="num">US$1,830</td><td class="num">US$5,645</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="ver-note">Megan 已先墊付 US$933（旅行社認列 US$900，差額為轉帳手續費）；Leo 與 Faith 各應付 Megan US$311。只收現金的飯店：Riad Nur、Art House、Jipek Joli Inn 和 Leo 希瓦續住的兩晚。</p>
+      <p class="ver-note">Megan 已先墊付 US$933（旅行社認列 US$900，差額為轉帳手續費）；Leo 與 Faith 各應付 Megan US$311。只收現金的飯店：Riad Nur、Art House、Jipek Joli Inn；Leo 希瓦續住兩晚改住 Sarzamin Guest House（自訂）。</p>
       <h3 class="sec-title" id="leo-pay"><svg class="ico" aria-hidden="true"><use href="#i-coins"/></svg>Leo 還要付多少（全程總覽）</h3>
       <div class="table-wrap breakdown-wrap">
         <table>
@@ -1328,20 +1340,20 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
           <thead><tr><th scope="col">項目</th><th scope="col" class="num">金額</th><th scope="col">算式</th></tr></thead>
           <tbody>
             <tr class="group"><td colspan="3">烏茲別克段</td></tr>
-            <tr><td>尾款</td><td class="num">US$1,302</td><td>1,830 − 318 − 210</td></tr>
-            <tr><td>飯店（現場付，含希瓦續住）</td><td class="num">US$402</td><td>318 ＋ 84</td></tr>
+            <tr><td>尾款</td><td class="num">US$1,187</td><td>1,830 − 318 − 210 − 115</td></tr>
+            <tr><td>飯店（現場付，含希瓦續住）</td><td class="num">US$347</td><td>318 ＋ 29</td></tr>
             <tr><td>落地簽（機場現金）</td><td class="num">US$65</td><td>—</td></tr>
             <tr><td>Nukus→Khiva 接送（僅 Leo）</td><td class="num">約 US$100</td><td>—</td></tr>
-            <tr class="subtotal"><td>烏茲別克小計</td><td class="num">US$1,869</td><td>1,302＋402＋65＋100</td></tr>
+            <tr class="subtotal"><td>烏茲別克小計</td><td class="num">US$1,699</td><td>1,187＋347＋65＋100</td></tr>
             <tr class="subtotal"><td>Leo 後段行程小計（明細見最後一頁）</td><td class="num">約 US$1,650</td><td>—</td></tr>
-            <tr class="total"><td>合計</td><td class="num">US$3,519</td><td>1,869 ＋ 1,650</td></tr>
+            <tr class="total"><td>合計</td><td class="num">US$3,349</td><td>1,699 ＋ 1,650</td></tr>
             <tr><td>還 Megan（代墊分攤）</td><td class="num">US$311</td><td>933 ÷ 3</td></tr>
-            <tr class="grand"><td>Leo 總共還要付</td><td class="num">US$3,830</td><td>3,519 ＋ 311</td></tr>
+            <tr class="grand"><td>Leo 總共還要付</td><td class="num">US$3,660</td><td>3,349 ＋ 311</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="pay-sub">全程總費用約 US$3,819，再加轉帳手續費分攤 US$11（33÷3），Leo 總支出約 US$3,830。Leo 後段行程若有另計項目，總額再調整，明細在最後一頁。Faith、Megan 每人還要付 <b>US$1,841</b>：尾款 1,206＋飯店現場付 259＋落地簽 65＋還 Megan 311。</p>
-      <p class="pay-sub">Leo 現金準備：只收現金的飯店約 US$230＋落地簽 65＋小費約 40，合計約 US$335；後段行程另需現金約 US$50（見最後一頁），兩邊合計約 US$385。接送費用看旅行社怎麼收，建議也先備現金。其他現場付的飯店約 US$172 可以刷卡。以上是還沒扣未用機票和住宿前的數字。</p>
+      <p class="pay-sub">全程總費用約 US$3,649，再加轉帳手續費分攤 US$11（33÷3），Leo 總支出約 US$3,660。Leo 後段行程若有另計項目，總額再調整，明細在最後一頁。Faith 還要付 <b>US$1,841</b>（尾款 1,206＋飯店現場付 259＋落地簽 65＋還 Megan 311）；Megan 還要付 <b>US$1,530</b>（尾款 1,206＋飯店 259＋落地簽 65，已先墊 US$933）。</p>
+      <p class="pay-sub">Leo 現金準備：只收現金的飯店約 US$175＋落地簽 65＋小費約 40，合計約 US$280；後段行程另需現金約 US$50（見最後一頁），兩邊合計約 US$330。接送費用看旅行社怎麼收，建議也先備現金。其他現場付的飯店約 US$172 可以刷卡。未用機票與住宿扣除 US$115 已確認（12/7），逐項明細待最終帳單。</p>
       <div class="two-col spaced">
         <div class="card list-card yes"><h3>團費包含</h3><ul>
           <li>住宿含早餐</li><li>行程內專車與火車</li><li>12/30 Faith、Megan 國內航班</li><li>當地英文導遊</li><li>景點門票</li><li>手抓飯課程</li>
@@ -1384,6 +1396,9 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
       <span class="medallion" aria-hidden="true"><svg viewBox="0 0 80 60"><use href="#i-scroll"/></svg></span>
       <div><h2>出發前確認事項</h2></div>
     </div>
+    <div class="legend-row"><span class="legend-lbl">負責方</span><span class="owner agency">旅行社</span><span class="owner leo">Leo</span><span class="owner all">全員</span><span class="owner tm">Leo 段</span></div>
+    <div class="dayjump" id="pendJump" role="navigation" aria-label="快速跳到待確認分組"></div>
+    <div id="pendingGroups"></div>
     <div class="rem-grid" style="margin-bottom:20px">
       <div class="card rem">
         <h3><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-passport"/></svg>塔什干入境流程（12/21）</h3>
@@ -1408,6 +1423,8 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
         <div class="emg"><b>旅行社當地聯絡人（烏茲別克）</b><span>待確認</span></div>
         <div class="emg"><b>保險緊急專線</b><span>待確認</span></div>
         <div class="emg"><b>領隊／訂位聯絡</b>Leo（電話待填）</div>
+        <div class="emg"><b>烏茲別克緊急電話</b><a href="tel:101">101 火警</a>・<a href="tel:102">102 警察</a>・<a href="tel:103">103 救護車</a>（出發前再查核）</div>
+        <div class="emg"><b>外交部急難救助</b><a href="tel:+886800085095">+886-800-085-095</a>（24 小時）</div>
       </div>
       <p class="emg-note">飯店電話見各飯店卡片（Premiere Hotel：<a href="tel:+998937001100">+998 93 700 11 00</a>）。土庫曼段的緊急聯絡在最後一頁。</p>
     </section>
@@ -1458,9 +1475,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
       </div>
     </div>
 
-    <div class="legend-row"><span class="legend-lbl">負責方</span><span class="owner agency">旅行社</span><span class="owner leo">Leo</span><span class="owner all">全員</span><span class="owner tm">Leo 段</span></div>
-    <div class="dayjump" id="pendJump" role="navigation" aria-label="快速跳到待確認分組"></div>
-    <div id="pendingGroups"></div>
+    
   </section>
 
   <!-- ================= 7. Turkmenistan ================= -->
@@ -1595,7 +1610,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
           <g class="deco-text" font-family="Cormorant Garamond, Noto Serif TC, serif" font-style="italic" fill="#8a7a66" letter-spacing="2">
             <text x="560" y="185" text-anchor="middle" font-size="15">Karakum · 卡拉庫姆沙漠</text>
           </g>
-          <text x="500" y="112" text-anchor="middle" font-size="17" font-weight="600" letter-spacing="4" fill="#8a5f14" fill-opacity=".85" font-family="var(--sans)">土庫曼</text>
+          <text x="500" y="112" text-anchor="middle" font-size="17" font-weight="600" letter-spacing="4" fill="#8a5f14" fill-opacity=".85" class="country-labels">土庫曼</text>
           <g class="deco-text" font-family="Cormorant Garamond, Noto Serif TC, serif" font-style="italic" fill="#8a7a66" letter-spacing="2">
             <text x="430" y="352" text-anchor="middle" font-size="12.5">Kopet Dag · 科佩特山脈</text>
             <text x="730" y="78" text-anchor="middle" font-size="13">Uzbekistan · 烏茲別克</text>
@@ -1620,9 +1635,9 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
               <path d="M442 282C520 300 600 300 677 296"/>
               <path d="M442 282C415 268 388 258 360 250C348 260 338 269 330 278"/>
             </g>
-            <path d="M575 105C545 88 520 72 492 64C470 95 458 130 446 167C443 205 442 245 442 282" stroke="#b7791f" stroke-width="3"/>
-            <path d="M442 282C520 300 600 300 677 296" stroke="#b7791f" stroke-width="2.2" stroke-dasharray="6 5"/>
-            <path d="M442 282C415 268 388 258 360 250C348 260 338 269 330 278" stroke="#b7791f" stroke-width="2.2" stroke-dasharray="6 5"/>
+            <path d="M575 105C545 88 520 72 492 64C470 95 458 130 446 167C443 205 442 245 442 282" stroke="#8a5f14" stroke-width="3"/>
+            <path d="M442 282C520 300 600 300 677 296" stroke="#8a5f14" stroke-width="2.2" stroke-dasharray="6 5"/>
+            <path d="M442 282C415 268 388 258 360 250C348 260 338 269 330 278" stroke="#8a5f14" stroke-width="2.2" stroke-dasharray="6 5"/>
           </g>
           <!-- leg labels -->
           <g class="leg">
@@ -1635,11 +1650,11 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
           </g>
           <!-- transport badges -->
           <g stroke-width="1">
-            <g class="tbadge"><g transform="translate(533 84)"><circle r="11" fill="#fbf7ef" stroke="#b7791f" stroke-opacity=".6"/><use href="#i-car" x="-7" y="-7" width="14" height="14" color="#b7791f"/></g></g>
-            <g class="tbadge"><g transform="translate(463 120)"><circle r="11" fill="#fbf7ef" stroke="#b7791f" stroke-opacity=".6"/><use href="#i-car" x="-7" y="-7" width="14" height="14" color="#b7791f"/></g></g>
-            <g class="tbadge"><g transform="translate(443 224)"><circle r="11" fill="#fbf7ef" stroke="#b7791f" stroke-opacity=".6"/><use href="#i-car" x="-7" y="-7" width="14" height="14" color="#b7791f"/></g></g>
-            <g class="tbadge"><g transform="translate(560 298)"><circle r="11" fill="#fbf7ef" stroke="#b7791f" stroke-opacity=".6"/><use href="#i-car" x="-7" y="-7" width="14" height="14" color="#b7791f"/></g></g>
-            <g class="tbadge"><g transform="translate(401 266)"><circle r="11" fill="#fbf7ef" stroke="#b7791f" stroke-opacity=".6"/><use href="#i-car" x="-7" y="-7" width="14" height="14" color="#b7791f"/></g></g>
+            <g class="tbadge"><g transform="translate(533 84)"><circle r="11" fill="#fbf7ef" stroke="#8a5f14" stroke-opacity=".6"/><use href="#i-car" x="-7" y="-7" width="14" height="14" color="#8a5f14"/></g></g>
+            <g class="tbadge"><g transform="translate(463 120)"><circle r="11" fill="#fbf7ef" stroke="#8a5f14" stroke-opacity=".6"/><use href="#i-car" x="-7" y="-7" width="14" height="14" color="#8a5f14"/></g></g>
+            <g class="tbadge"><g transform="translate(443 224)"><circle r="11" fill="#fbf7ef" stroke="#8a5f14" stroke-opacity=".6"/><use href="#i-car" x="-7" y="-7" width="14" height="14" color="#8a5f14"/></g></g>
+            <g class="tbadge"><g transform="translate(560 298)"><circle r="11" fill="#fbf7ef" stroke="#8a5f14" stroke-opacity=".6"/><use href="#i-car" x="-7" y="-7" width="14" height="14" color="#8a5f14"/></g></g>
+            <g class="tbadge"><g transform="translate(401 266)"><circle r="11" fill="#fbf7ef" stroke="#8a5f14" stroke-opacity=".6"/><use href="#i-car" x="-7" y="-7" width="14" height="14" color="#8a5f14"/></g></g>
           </g>
           <!-- Dashoguz (pass-through city, no stop number) -->
           <circle cx="548" cy="90" r="3" fill="#8a7a66"/>
@@ -1648,7 +1663,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
           <g class="node" tabindex="0" role="link" data-goto="tm-0101" aria-label="Shavat 邊境（Day 1）：跳到行程">
             <circle class="halo" cx="575" cy="105" r="15" fill="#fbf7ef" fill-opacity=".92" stroke="#94712f" stroke-opacity=".22" stroke-width="1"/>
             <circle class="ring" cx="575" cy="105" r="10.5" fill="#fffdf9" stroke="#8a5f14" stroke-width="1.5"/>
-            <circle class="dot" cx="575" cy="105" r="3.4" fill="#b7791f"/><g class="pillg"><rect class="daypill tm" x="600" y="152" width="60" height="19" rx="9.5"/><text class="daypill-t" x="630" y="165.5">Day 1</text></g>
+            <circle class="dot" cx="575" cy="105" r="3.4" fill="#8a5f14"/><g class="pillg"><rect class="daypill tm" x="600" y="152" width="60" height="19" rx="9.5"/><text class="daypill-t" x="630" y="165.5">Day 1</text></g>
             <text class="lbl" x="591" y="99">Shavat 邊境</text>
             <text class="lbl-en" x="591" y="116">Shavat Border</text>
             <text class="lbl-date" x="591" y="131">1/1 入境</text>
@@ -1656,7 +1671,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
           <g class="node" tabindex="0" role="link" data-goto="tm-0101" aria-label="庫尼亞-烏爾根奇（Day 1）：跳到行程">
             <circle class="halo" cx="492" cy="64" r="15" fill="#fbf7ef" fill-opacity=".92" stroke="#94712f" stroke-opacity=".22" stroke-width="1"/>
             <circle class="ring" cx="492" cy="64" r="10.5" fill="#fffdf9" stroke="#8a5f14" stroke-width="1.5"/>
-            <circle class="dot" cx="492" cy="64" r="3.4" fill="#b7791f"/><g class="pillg pillg-kunya"><rect class="daypill tm" x="462" y="4" width="60" height="19" rx="9.5"/><text class="daypill-t" x="492" y="17.5">Day 1</text></g>
+            <circle class="dot" cx="492" cy="64" r="3.4" fill="#8a5f14"/><g class="pillg pillg-kunya"><rect class="daypill tm" x="462" y="4" width="60" height="19" rx="9.5"/><text class="daypill-t" x="492" y="17.5">Day 1</text></g>
             <text class="lbl lbl-kunya" x="492" y="34" text-anchor="middle">庫尼亞-烏爾根奇</text>
             <text class="lbl-en" x="492" y="51" text-anchor="middle">Kunya-Urgench</text>
             <text class="lbl-date" x="492" y="90" text-anchor="middle">1/1</text>
@@ -1664,7 +1679,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
           <g class="node" tabindex="0" role="link" data-goto="tm-0101" aria-label="Darvaza 火山口（Day 1）：跳到行程">
             <circle class="halo" cx="446" cy="167" r="15" fill="#fbf7ef" fill-opacity=".92" stroke="#94712f" stroke-opacity=".22" stroke-width="1"/>
             <circle class="ring" cx="446" cy="167" r="10.5" fill="#fffdf9" stroke="#8a5f14" stroke-width="1.5"/>
-            <circle class="dot" cx="446" cy="167" r="3.4" fill="#b7791f"/><g class="pillg"><rect class="daypill tm" x="370" y="205" width="60" height="19" rx="9.5"/><text class="daypill-t" x="400" y="218.5">Day 1</text></g>
+            <circle class="dot" cx="446" cy="167" r="3.4" fill="#8a5f14"/><g class="pillg"><rect class="daypill tm" x="370" y="205" width="60" height="19" rx="9.5"/><text class="daypill-t" x="400" y="218.5">Day 1</text></g>
             <text class="lbl" x="430" y="165" text-anchor="end">Darvaza 火山口</text>
             <text class="lbl-en" x="430" y="182" text-anchor="end">Gas Crater</text>
             <text class="lbl-date" x="430" y="197" text-anchor="end">1/1 住蒙古包</text>
@@ -1672,7 +1687,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
           <g class="node" tabindex="0" role="link" data-goto="tm-0102" aria-label="阿什哈巴德（Day 2–5）：跳到行程">
             <circle class="halo" cx="442" cy="282" r="15" fill="#fbf7ef" fill-opacity=".92" stroke="#94712f" stroke-opacity=".22" stroke-width="1"/>
             <circle class="ring" cx="442" cy="282" r="10.5" fill="#fffdf9" stroke="#8a5f14" stroke-width="1.5"/>
-            <circle class="dot" cx="442" cy="282" r="3.4" fill="#b7791f"/><g class="pillg"><rect class="daypill tm" x="458" y="320" width="76" height="19" rx="9.5"/><text class="daypill-t" x="496" y="333.5">Day 2–5</text></g>
+            <circle class="dot" cx="442" cy="282" r="3.4" fill="#8a5f14"/><g class="pillg"><rect class="daypill tm" x="458" y="320" width="76" height="19" rx="9.5"/><text class="daypill-t" x="496" y="333.5">Day 2–5</text></g>
             <text class="lbl" x="458" y="280">阿什哈巴德</text>
             <text class="lbl-en" x="458" y="297">Ashgabat</text>
             <text class="lbl-date" x="458" y="312">1/2–1/5 住宿基地</text>
@@ -1680,7 +1695,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
           <g class="node" tabindex="0" role="link" data-goto="tm-0103" aria-label="梅爾夫古城（Day 3）：跳到行程">
             <circle class="halo" cx="677" cy="296" r="15" fill="#fbf7ef" fill-opacity=".92" stroke="#94712f" stroke-opacity=".22" stroke-width="1"/>
             <circle class="ring" cx="677" cy="296" r="10.5" fill="#fffdf9" stroke="#8a5f14" stroke-width="1.5"/>
-            <circle class="dot" cx="677" cy="296" r="3.4" fill="#b7791f"/><g class="pillg"><rect class="daypill tm" x="693" y="342" width="60" height="19" rx="9.5"/><text class="daypill-t" x="723" y="355.5">Day 3</text></g>
+            <circle class="dot" cx="677" cy="296" r="3.4" fill="#8a5f14"/><g class="pillg"><rect class="daypill tm" x="693" y="342" width="60" height="19" rx="9.5"/><text class="daypill-t" x="723" y="355.5">Day 3</text></g>
             <text class="lbl" x="693" y="294">梅爾夫古城</text>
             <text class="lbl-en" x="693" y="311">Merv</text>
             <text class="lbl-date" x="693" y="326">1/3 一日往返</text>
@@ -1688,7 +1703,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
           <g class="node" tabindex="0" role="link" data-goto="tm-0104" aria-label="Kow-Ata 地下湖（Day 4）：跳到行程">
             <circle class="halo" cx="360" cy="250" r="15" fill="#fbf7ef" fill-opacity=".92" stroke="#94712f" stroke-opacity=".22" stroke-width="1"/>
             <circle class="ring" cx="360" cy="250" r="10.5" fill="#fffdf9" stroke="#8a5f14" stroke-width="1.5"/>
-            <circle class="dot" cx="360" cy="250" r="3.4" fill="#b7791f"/><g class="pillg"><rect class="daypill tm" x="286" y="192" width="60" height="19" rx="9.5"/><text class="daypill-t" x="316" y="205.5">Day 4</text></g>
+            <circle class="dot" cx="360" cy="250" r="3.4" fill="#8a5f14"/><g class="pillg"><rect class="daypill tm" x="286" y="192" width="60" height="19" rx="9.5"/><text class="daypill-t" x="316" y="205.5">Day 4</text></g>
             <text class="lbl" x="346" y="232" text-anchor="end">Kow-Ata 地下湖</text>
             <text class="lbl-en" x="346" y="249" text-anchor="end">Kow-Ata</text>
             <text class="lbl-date" x="346" y="264" text-anchor="end">1/4 一日往返</text>
@@ -1696,7 +1711,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
           <g class="node" tabindex="0" role="link" data-goto="tm-0104" aria-label="Nokhur 山村（Day 4）：跳到行程">
             <circle class="halo" cx="330" cy="278" r="15" fill="#fbf7ef" fill-opacity=".92" stroke="#94712f" stroke-opacity=".22" stroke-width="1"/>
             <circle class="ring" cx="330" cy="278" r="10.5" fill="#fffdf9" stroke="#8a5f14" stroke-width="1.5"/>
-            <circle class="dot" cx="330" cy="278" r="3.4" fill="#b7791f"/><g class="pillg"><rect class="daypill tm" x="254" y="324" width="60" height="19" rx="9.5"/><text class="daypill-t" x="284" y="337.5">Day 4</text></g>
+            <circle class="dot" cx="330" cy="278" r="3.4" fill="#8a5f14"/><g class="pillg"><rect class="daypill tm" x="254" y="324" width="60" height="19" rx="9.5"/><text class="daypill-t" x="284" y="337.5">Day 4</text></g>
             <text class="lbl" x="314" y="276" text-anchor="end">Nokhur 山村</text>
             <text class="lbl-en" x="314" y="293" text-anchor="end">Nokhur</text>
             <text class="lbl-date" x="314" y="308" text-anchor="end">1/4 一日往返</text>
@@ -1712,9 +1727,9 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
           <button type="button" class="stop-row" data-goto="tm-0105"><span class="stop-pill tm">Day 5</span><span class="stop-main"><b>阿什哈巴德機場</b><small>1/5 16:00 離境</small></span><span class="stop-next">›</span></button>
         </div>
         <div class="map-legend" aria-hidden="true">
-          <span><i class="daydot" style="background:#b7791f">Day 1</i>每天在哪裡</span>
-          <span><i style="color:#b7791f"></i>主路線</span>
-          <span><i class="dash" style="color:#b7791f"></i>一日往返</span>
+          <span><i class="daydot" style="background:#8a5f14">Day 1</i>每天在哪裡</span>
+          <span><i style="color:#8a5f14"></i>主路線</span>
+          <span><i class="dash" style="color:#8a5f14"></i>一日往返</span>
         </div>
       </div>
       <p class="note">阿什哈巴德是 1/2–1/5 的住宿基地；梅爾夫（1/3）與 Kow-Ata、Nokhur（1/4）都是當天來回。點地圖上的站點可以跳到當日行程。</p>
@@ -1756,7 +1771,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
         <div class="card fee"><div class="who-l">另計</div><div class="amt mid">US$35 ＋ 約 US$25–60</div><div class="sub">Khiva→Shavat 接送 US$35；邊境現金約 US$25–60（視 PCR 是否收費）</div></div>
         <div class="card fee"><div class="who-l">e-Visa 官方費用</div><div class="amt">US$40</div><div class="sub">旅行社說含在已付的 US$900 裡，待帳單確認</div></div>
       </div>
-      <p class="note" style="margin:0 0 18px">土庫曼段 Leo 小計：<b>約 US$1,650</b> ＝ 團費 1,565 ＋ Shavat 接送 35 ＋ 邊境現金約 50（e-Visa 40 若另計則為 1,690）。加上烏茲別克段，Leo 還要付 <b>US$3,830</b>，算法見「費用與文件」頁的 Leo 全程總覽。</p>
+      <p class="note" style="margin:0 0 18px">土庫曼段 Leo 小計：<b>約 US$1,650</b> ＝ 團費 1,565 ＋ Shavat 接送 35 ＋ 邊境現金約 50（e-Visa 40 若另計則為 1,690）。加上烏茲別克段，Leo 還要付 <b>US$3,660</b>，算法見「費用與文件」頁的 Leo 全程總覽。</p>
       <div class="two-col spaced">
         <div class="card list-card yes"><h3>包含</h3><ul>
           <li>英文導遊</li><li>專車與司機</li><li>阿什哈巴德 3 晚飯店</li><li>Darvaza 蒙古包 1 晚</li><li>早餐與蒙古包晚餐</li><li>景點門票</li>
@@ -1790,6 +1805,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
       <div class="emg-grid">
         <div class="emg"><b>土庫曼導遊</b><span>待確認</span></div>
         <div class="emg"><b>駐俄羅斯代表處</b><a href="tel:+79163940995">+7-916-394-0995</a></div>
+        <div class="emg"><b>土庫曼緊急電話</b><a href="tel:01">01 火警</a>・<a href="tel:02">02 警察</a>・<a href="tel:03">03 救護車</a>（出發前再查核）</div>
       </div>
       <p class="emg-note">土庫曼外國 SIM 幾乎無訊號，請事先約定導遊聯絡方式與集合點。</p>
     </section>
@@ -1807,8 +1823,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
     <g class="art" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M20 51.6h190" stroke-width="1" stroke-opacity=".55"/><path d="M60 55.6h110" stroke-width=".8" stroke-opacity=".3"/></g>
     <path d="M12 51.6l3-3 3 3-3 3zM212 51.6l3-3 3 3-3 3z" fill="#94712f" fill-opacity=".85"/>
   </svg>
-  <span class="foot-title">冬季中亞絲路之旅 ・ 旅伴共用行程手帳</span>標示「待確認」的項目以旅行社最終確認為準。<br>2026-12-07 更新：即時匯率改為三幣別卡片、每日行程新增景點詳情與照片、地圖標示每天位置與交通、退房拿登記證明提醒、Leo 後段行程內容集中至最後一頁、手機版介面優化、入境流程、Megan 提醒與緊急聯絡集中至確認事項頁、打包清單分類擴充；提醒事項改為打包清單。
-</footer>
+  <span class="foot-title">冬季中亞絲路之旅 ・ 旅伴共用行程手帳</span>標示「待確認」的項目以旅行社最終確認為準。<br>最後更新 2026-12-08</footer>
 
 <!-- Phrase overlay -->
 <div class="overlay" id="phraseOverlay" role="dialog" aria-modal="true" aria-label="大字顯示常用語" tabindex="-1" hidden>
@@ -1827,9 +1842,10 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
   <div class="ov-frame">
     <div class="ov-name" id="ovName"></div>
     <div class="ov-addr" id="ovAddr"></div>
+    <div class="ov-addr-ru" id="ovAddrRu" lang="ru"></div>
     <div class="ov-phone" id="ovPhone"></div>
   </div>
-  <div class="ov-hint">Please take me to this hotel. ・ 點任意處關閉</div>
+  <div class="ov-hint" id="ovHint">Please take me to this hotel. ・ 點任意處關閉</div>
 </div>
 
 <script>
@@ -1904,21 +1920,21 @@ var DAYS = [
   meet:'07:30 專車出發', sun:'日出 08:30、日落 17:36', meals:'早餐（午餐不含）', stayD:'Jipek Joli Inn', hotel:'h-jipek', pend:[]},
  {key:'1230', iso:'2026-12-30', dow:'三', city:'努庫斯 → 分頭', wx:['Nukus','Tashkent','Khiva'],
   plan:'Savitsky 博物館，下午三人分開行動', temp:'4°C / −4°C', hum:'約65%', wear:'保暖全套，室內可脫外層',
-  stay:'旅伴 MIMFRI；Leo 希瓦 Art House', trans:'旅伴 HY16 16:45→18:05；Leo 專車回希瓦（約 US$100 另計）',
-  tl:[['09:00','飯店出發赴 Savitsky 博物館（約 10 分鐘）','car'],['上午','薩維茨基博物館（Savitsky Museum）'],['約 13:00','Leo 專車回希瓦，約 16:00–16:30 抵達，入住 Art House','car','l'],['15:00','旅伴飯店出發赴努庫斯機場','car','g'],['16:45→18:05','HY16 努庫斯 → 塔什干 T3（PNR ZGQBM7）','plane','g'],['約 18:55','抵達 MIMFRI 入住','car','g']],
-  meet:'09:00 飯店出發赴博物館', meals:'早餐', stayD:'旅伴：MIMFRI（塔什干）；Leo：Art House Boutique Hotel（希瓦）', hotel:'h-mimfri', hotel2:'h-arthouse',
+  stay:'旅伴 MIMFRI；Leo 希瓦 Sarzamin', trans:'旅伴 HY16 16:45→18:05；Leo 專車回希瓦（約 US$100 另計）',
+  tl:[['09:00','飯店出發赴 Savitsky 博物館（約 10 分鐘）','car'],['上午','薩維茨基博物館（Savitsky Museum）'],['約 13:00','Leo 專車回希瓦，約 16:00–16:30 抵達，入住 Sarzamin Guest House','car','l'],['15:00','旅伴飯店出發赴努庫斯機場','car','g'],['16:45→18:05','HY16 努庫斯 → 塔什干 T3','plane','g'],['約 18:55','抵達 MIMFRI 入住','car','g']],
+  meet:'09:00 飯店出發赴博物館', meals:'早餐', stayD:'旅伴：MIMFRI（塔什干）；Leo：Sarzamin Guest House（希瓦）', hotel:'h-mimfri', hotel2:'h-sarzamin',
   pend:['MIMFRI 取消多訂的 Double 房','12/31 行李寄放']},
  {key:'1231', iso:'2026-12-31', dow:'四', city:'塔什干／希瓦', wx:['Tashkent','Khiva'],
   plan:'Faith、Megan 從塔什干離境；Leo 留在希瓦', temp:'8°C / −1°C（塔什干）；4°C / −5°C（希瓦）', hum:'約70%', wear:'依所在地保暖',
-  stay:'Leo Art House', trans:'旅伴 MU6038 20:10',
+  stay:'Leo Sarzamin', trans:'旅伴 MU6038 20:10',
   tl:[['12:00 前','旅伴退房，行李寄放櫃檯',null,'g'],['全日','塔什干自由活動（日出 07:49、日落 17:02）',null,'g'],['17:00','旅伴送機（MU6038 20:10，登機於起飛前 1 小時截止）','car','g'],['20:10','MU6038 塔什干離境','plane','g'],['全日','Leo 希瓦自由活動、跨年攝影（日出 08:24、日落 17:38）',null,'l']],
   sun:'塔什干 日出 07:49、日落 17:02；希瓦 日出 08:24、日落 17:38', photo:'Leo 希瓦攝影：日出 08:24、日落 17:38',
-  meals:'早餐（午晚餐自理）', stayD:'Leo：Art House Boutique Hotel（希瓦）；旅伴：夜航離境', hotel:'h-arthouse',
+  meals:'早餐（午晚餐自理）', stayD:'Leo：Sarzamin Guest House（希瓦）；旅伴：夜航離境', hotel:'h-sarzamin',
   pend:[]},
  {key:'0101', iso:'2027-01-01', dow:'五', city:'返台', wx:['Shanghai'],
   plan:'Faith、Megan 返台；Leo 自希瓦出發，後段行程見最後一頁', temp:'上海約 2–9°C，台北約 14–19°C', hum:'—', wear:'轉機與機上保暖層；回台後換季衣物',
   stay:'—', trans:'MU5007 12:10→14:00 桃園',
-  tl:[['06:00','抵達上海浦東，轉機約 6 小時（行李是否直掛請於塔什干櫃檯確認；可考慮機場休息室或磁浮列車短程進城，務必預留回程時間）','plane','g'],['12:10→14:00','MU5007 浦東 → 桃園，平安返台','plane','g'],['07:30–08:00','Leo 自希瓦飯店出發（<a href="#tm-0101" data-goto="tm-0101">後段行程見最後一頁</a>）','car','l']],
+  tl:[['06:00','抵達上海浦東，轉機約 6 小時（行李是否直掛請於塔什干櫃檯確認；可考慮機場休息室或磁浮列車短程進城，務必預留回程時間）','plane','g'],['07:30–08:00','Leo 自希瓦飯店出發（<a href="#tm-0101" data-goto="tm-0101">後段行程見最後一頁</a>）','car','l'],['12:10→14:00','MU5007 浦東 → 桃園，平安返台','plane','g']],
   meet:'Leo：07:30–08:00 自希瓦飯店出發；旅伴：依航班', sun:'—',
   meals:'旅伴：自理；Leo：早餐（希瓦）', stayD:'旅伴：返家；Leo：見最後一頁',
   pend:['旅伴浦東轉機行李直掛（塔什干櫃檯確認）']}
@@ -1972,26 +1988,28 @@ var TM = [
 
 /* ---------------- Hotels ---------------- */
 var HOTELS = [
- {id:'h-premiere', stays:[['2026-12-21','2026-12-22']], name:'Premiere Hotel Tashkent Pool&Spa', cityZh:'塔什干', cityEn:'Tashkent', addr:'Urikzor Street 140, Tashkent 100080, Uzbekistan',
+ {id:'h-premiere', stays:[['2026-12-21','2026-12-22']], name:'Premiere Hotel Tashkent Pool&Spa', cityZh:'塔什干', cityEn:'Tashkent', addr:'Urikzor Street 140, Tashkent 100080, Uzbekistan', addrRu:'г. Ташкент, ул. Урикзор, 140',
   dates:'12/21 一晚', rooms:['Standard Double（Leo）','Standard Twin（旅伴，兩張分開床）'], phone:'+998 93 700 11 00', price:'US$96', pay:'現場付', day:'day-1221'},
- {id:'h-registon', stays:[['2026-12-22','2026-12-24']], name:'Registon Saroy Hotel', cityZh:'撒馬爾罕', cityEn:'Samarkand', addr:'Suzangaron Street 66, Samarkand 140100, Uzbekistan',
+ {id:'h-registon', stays:[['2026-12-22','2026-12-24']], name:'Registon Saroy Hotel', cityZh:'撒馬爾罕', cityEn:'Samarkand', addr:'Suzangaron Street 66, Samarkand 140100, Uzbekistan', addrRu:'г. Самарканд, ул. Сузангарон, 66',
   dates:'12/22–24 兩晚', rooms:['Standard Single（Leo）','Standard Twin（旅伴，待書面確認兩張分開床）'], phone:'+998 93 330 77 99', price:'US$156（含旅遊稅 US$22）', pay:'現場付', day:'day-1222'},
- {id:'h-riad', stays:[['2026-12-24','2026-12-25']], name:'Riad Nur', cityZh:'Nuratau 村莊（Nurata）', cityEn:'Nurata', addr:'Oxunboboy Street 2, Nurata 210700, Uzbekistan',
+ {id:'h-riad', stays:[['2026-12-24','2026-12-25']], name:'Riad Nur', cityZh:'Nuratau 村莊（Nurata）', cityEn:'Nurata', addr:'Oxunboboy Street 2, Nurata 210700, Uzbekistan', addrRu:'г. Нурата, ул. Охунбобой, 2',
   dates:'12/24 一晚', rooms:['Budget Single（Leo）','Budget Twin（旅伴）','均獨立衛浴'], phone:'+998 93 661 10 13', price:'US$78', pay:'僅收現金', day:'day-1224'},
- {id:'h-eshoni', stays:[['2026-12-25','2026-12-27']], name:'Eshoni PIR Boutique Hotel', cityZh:'布哈拉', cityEn:'Bukhara', addr:'36 Eshoni Pir Street, Bukhara 200118, Uzbekistan',
+ {id:'h-eshoni', stays:[['2026-12-25','2026-12-27']], name:'Eshoni PIR Boutique Hotel', cityZh:'布哈拉', cityEn:'Bukhara', addr:'36 Eshoni Pir Street, Bukhara 200118, Uzbekistan', addrRu:'г. Бухара, ул. Эшони Пир, 36',
   dates:'12/25–27 兩晚', rooms:['Deluxe Double（Leo）','Triple Room 三張分開床（旅伴）'], phone:'+998 91 411 04 40', price:'US$167（含稅費 US$35）', pay:'現場付', day:'day-1225'},
- {id:'h-arthouse', stays:[['2026-12-27','2026-12-28'],['2026-12-30','2027-01-01']], name:'Art House Boutique Hotel', cityZh:'希瓦', cityEn:'Khiva', addr:'A. Boltayev Street 59, Khiva 220900, Uzbekistan',
-  dates:'12/27 一晚（全員）；Leo 12/30–1/1 續住', rooms:['Standard 房'], phone:'+998 91 429 83 03', price:'US$101（12/27）＋ Leo 續住 US$84', pay:'僅收現金', day:'day-1227'},
- {id:'h-jipek', stays:[['2026-12-28','2026-12-30']], name:'Jipek Joli Inn', cityZh:'努庫斯', cityEn:'Nukus', addr:'Jipek Joli 4, Nukus 230103, Uzbekistan',
+ {id:'h-arthouse', stays:[['2026-12-27','2026-12-28']], name:'Art House Boutique Hotel', cityZh:'希瓦', cityEn:'Khiva', addr:'A. Boltayev Street 59, Khiva 220900, Uzbekistan', addrRu:'г. Хива, ул. А. Болтаев, 59',
+  dates:'12/27 一晚（全員）', rooms:['Standard 房'], phone:'+998 91 429 83 03', price:'US$101', pay:'僅收現金', day:'day-1227'},
+ {id:'h-sarzamin', stays:[['2026-12-30','2027-01-01']], name:'Sarzamin Guest House', cityZh:'希瓦', cityEn:'Khiva', addr:'15 Q.Beregin, Khiva 220900, Uzbekistan', addrRu:'г. Хива, ул. К. Берегин, 15',
+  dates:'12/30–1/1 兩晚（Leo 自訂）', rooms:['4 床宿舍房 1 個床位'], phone:'', price:'US$29（2 晚）', pay:'現場付', day:'day-1230'},
+ {id:'h-jipek', stays:[['2026-12-28','2026-12-30']], name:'Jipek Joli Inn', cityZh:'努庫斯', cityEn:'Nukus', addr:'Jipek Joli 4, Nukus 230103, Uzbekistan', addrRu:'г. Нукус, ул. Жипек Жолы, 4',
   dates:'12/28–30 兩晚', rooms:['Superior King（Leo）','Twin Room（旅伴）'], phone:'+998 61 222 11 00', price:'US$190', pay:'僅收現金', day:'day-1228'},
- {id:'h-mimfri', stays:[['2026-12-30','2026-12-31']], name:'MIMFRI guest house', cityZh:'塔什干', cityEn:'Tashkent', addr:"Bog'tepa 4, 15, Tashkent 100100, Uzbekistan",
+ {id:'h-mimfri', stays:[['2026-12-30','2026-12-31']], name:'MIMFRI guest house', cityZh:'塔什干', cityEn:'Tashkent', addr:"Bog'tepa 4, 15, Tashkent 100100, Uzbekistan", addrRu:'г. Ташкент, ул. Богтепа, 4',
   dates:'12/30 一晚（旅伴）', rooms:['Deluxe Twin（旅伴，兩張分開床）','含早餐'], phone:'+998 99 099 04 44', price:'約 US$47（修正後，待旅行社確認取消多訂的房）', pay:'現場付', day:'day-1230', pend:'取消多訂的 Deluxe Double 房'}
 ];
 
 /* ---------------- Map nodes ---------------- */
 var NODES = [
  {zh:'台北', en:'Taipei', day:'Day 1', x:905, y:425, go:'day-1220', lx:-16, ly:4, anchor:'end', pup:true, dates:'12/20 出發', next:'飛行 2h05', mx:905, my:425, mob:{lx:-20, ly:8, anchor:'end', pup:true}},
- {zh:'上海', en:'Shanghai', day:'Day 1–2', x:905, y:295, go:'day-1220', lx:-16, ly:36, anchor:'end', pup:true, dates:'12/20–21 轉機過夜', next:'飛行 4h55', mx:905, my:295, mob:{lx:-20, ly:-18, anchor:'end', pup:true}},
+ {zh:'上海', en:'Shanghai', day:'Day 1–2', x:905, y:295, go:'day-1220', lx:-16, ly:36, anchor:'end', pup:true, dates:'12/20–21 轉機過夜', next:'飛行 7h55', mx:905, my:295, mob:{lx:-20, ly:-18, anchor:'end', pup:true}},
  {zh:'塔什干', en:'Tashkent', day:'Day 2、11–12', x:661, y:164, go:'day-1221', lx:14, ly:-30, pup:true, dates:'12/21、12/30–31', next:'火車 3h10', mx:661, my:164, mob:{lx:16, ly:-34, pup:true}},
  {zh:'撒馬爾罕', en:'Samarkand', day:'Day 3–4', x:542, y:277, go:'day-1222', lx:14, ly:34, dates:'12/22–24', next:'專車約 3h', mx:542, my:277, mob:{lx:16, ly:48}},
  {zh:'Nuratau', en:'Nurata', day:'Day 5', x:475, y:215, go:'day-1224', lx:0, ly:-40, anchor:'middle', pup:true, dates:'12/24–25', next:'專車約 4h', mx:475, my:215, mob:{lx:0, ly:-48, anchor:'middle', pup:true}},
@@ -2105,10 +2123,10 @@ var PACK_CATS = [
 /* ---------------- Pending groups ---------------- */
 var PENDING = [
  {title:'出發前必須確認', sub:'旅行社', owner:['agency','旅行社'], items:[
-  '最終帳單與尾款金額（含未用機票與住宿扣除）','MIMFRI 更正後訂房書面確認（只留 Twin 房，約 US$47）','Riad Nur 50% 預付款由誰支付','1/1 希瓦確切出發時間',
+  '最終帳單逐項明細（US$115 扣除的計算方式）','MIMFRI 更正後訂房書面確認（只留 Twin 房，約 US$47）','Riad Nur 50% 預付款由誰支付','1/1 希瓦確切出發時間',
   '跨城車輛確認為 crossover／SUV','塔什干–撒馬爾罕火車為何不是 Afrosiyob','第 3 天導遊是否陪同 Konigil 與 plov 課程','車站／機場接應細節（舉牌接人、行李搬運、上車出示什麼）','緊急聯絡人與每段司機／導遊電話',
   'Premiere 訂房人數更正','撒馬爾罕與希瓦的旅伴房床型書面確認','希瓦／努庫斯／MIMFRI 以旅客姓名入住的確認','12/21 接機配合 18:20 抵達（司機等候＋SIM 卡協助）','提早出發日早餐與提早入住／行李寄放安排','冬季路況備案（下雪時的替代安排）','駱駝體驗報價（還沒定）','洗衣服務']},
- {title:'出發前必須確認', sub:'Leo', owner:['leo','Leo'], items:['決定 12/30–1/1 希瓦住宿要不要自己訂（Art House 免費取消到 12/26）']},
+ {title:'出發前必須確認', sub:'Leo', owner:['leo','Leo'], items:['傳回程航班給旅行社（12/8）']},
  {title:'出發前必須確認', sub:'全員', owner:['all','全員'], items:['投保旅平險','換美金現金（小額新鈔）','保暖衣物準備好']},
  {title:'可途中確認', sub:'', owner:null, items:[['all','全員','Faith、Megan 1/1 浦東轉機行李是否直掛'],['agency','旅行社','博物館假日開放時間']]}
 ];
@@ -2174,7 +2192,7 @@ function dayCard(d, prefix){
   var pend = d.pend.length ? d.pend.map(function(p){ return '<span class="tag-p">' + esc(p) + '</span>'; }).join('') : '<span class="muted">—</span>';
   var spots = (SPOTS[id] || []).map(function(s, i){
     return '<figure class="spot">' +
-      (s.img ? '<a class="spot-link" data-lb="' + id + ':' + i + '" href="' + s.img.replace('/960px-', '/1920px-') + '" target="_blank" rel="noopener" aria-label="看大圖：' + esc(s.n) + '"><img loading="lazy" src="' + s.img + '" alt="' + esc(s.n) + '" onerror="this.parentNode.style.display=\'none\'"></a>' : '') +
+      (s.img ? '<a class="spot-link" data-lb="' + id + ':' + i + '" href="' + s.img.replace('/960px-', '/1280px-') + '" target="_blank" rel="noopener" aria-label="看大圖：' + esc(s.n) + '"><img loading="lazy" data-src="' + s.img + '" alt="' + esc(s.n) + '" onerror="this.parentNode.style.display=\'none\'"></a>' : '') +
       '<figcaption><b>' + esc(s.n) + '</b>' + (s.d ? '<span>' + esc(s.d) + '</span>' : '') + '</figcaption></figure>';
   }).join('');
   var spotsBlock = spots ? '<div class="spots-wrap"><button type="button" class="btn small spots-toggle" aria-expanded="false">景點詳情 <span class="chev-t" aria-hidden="true">▾</span></button><div class="spots"><div class="spots-in"><p class="spots-hint">點照片可以看大圖</p>' + spots + '</div></div></div>' : '';
@@ -2211,7 +2229,7 @@ function mapsUrl(h){ return 'https://www.google.com/maps/search/?api=1&query=' +
 var SHANGHAI_HOTEL = {name:'如家精選酒店（上海兒童醫學中心浦建路店）', addr:'浦建路 727 號，浦東新區，上海', phone:'+86-21-5832 6688'};
 function hotelCard(h, i){
   return '<article class="card hotel" id="' + h.id + '" data-stays="' + h.stays.map(function(s){ return s[0] + '/' + s[1]; }).join(',') + '">' +
-    '<button type="button" class="hotel-head" data-htoggle aria-expanded="true" aria-label="展開或收合 ' + esc(h.name) + ' 詳細資訊">' +
+    '<button type="button" class="hotel-head" data-htoggle aria-expanded="true">' +
       '<span class="hotel-head-main"><span class="city">' + esc(h.cityZh) + ' ・ ' + esc(h.cityEn) + '</span>' +
       '<span class="hotel-name">' + esc(h.name) + '</span>' +
       '<span class="hotel-dates">' + esc(h.dates) + '</span></span>' +
@@ -2236,15 +2254,17 @@ function setHotelOpen(card, open){
 }
 /* Hotel cards follow the calendar (destination time, UTC+5): tonight's hotel opens by itself, past stays fold away, the next stay is previewed before the trip. */
 function applyHotelStates(){
-  var today;
-  try { today = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Tashkent', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date()); }
-  catch(e) { today = new Date().toISOString().slice(0,10); }
+  var today, hour = 12;
+  try {
+    today = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Tashkent', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
+    hour = +new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Tashkent', hour:'2-digit', hour12:false}).format(new Date());
+  } catch(e) { today = new Date().toISOString().slice(0,10); }
   var cards = $$('.hotel[data-stays]');
   var anyTonight = false, next = null;
   cards.forEach(function(c){
     var stays = c.dataset.stays.split(',').map(function(s){ return s.split('/'); });
-    var tonight = stays.some(function(s){ return today >= s[0] && today < s[1]; });
-    var past = stays.every(function(s){ return today >= s[1]; });
+    var tonight = stays.some(function(s){ return (today >= s[0] && today < s[1]) || (today === s[1] && hour < 12); });
+    var past = stays.every(function(s){ return today > s[1] || (today === s[1] && hour >= 12); });
     var future = stays.some(function(s){ return today < s[0]; });
     c.dataset.hstate = tonight ? 'tonight' : (past ? 'past' : 'future');
     if (tonight) anyTonight = true;
@@ -2268,7 +2288,7 @@ function renderAll(){
   $('#tmCards').innerHTML = TM.map(function(d){ return dayCard(d, 'tm-'); }).join('');
   $('#hotelCards').innerHTML =
     '<article class="card hotel" id="h-shanghai" data-stays="2026-12-20/2026-12-21">' +
-    '<button type="button" class="hotel-head" data-htoggle aria-expanded="true" aria-label="展開或收合 如家精選酒店 詳細資訊">' +
+    '<button type="button" class="hotel-head" data-htoggle aria-expanded="true">' +
       '<span class="hotel-head-main"><span class="city">上海 ・ Shanghai</span>' +
       '<span class="hotel-name">如家精選酒店（上海兒童醫學中心浦建路店）</span>' +
       '<span class="hotel-dates">12/20 一晚</span></span>' +
@@ -2276,9 +2296,10 @@ function renderAll(){
     '<div class="hotel-body">' +
     '<div class="addr">' + ICON('pin') + ' 浦建路 727 號，浦東新區，上海（近楊高南路；地鐵 4／6 號線藍村路站 1 號口，步行約 800 公尺）</div><ul><li><b>入住：</b>12/20 一晚，14:00 後入住、12:00 前退房</li><li><b>房型：</b>兩間房：Leo 單人、旅伴雙床房</li><li><b>電話：</b><a href="tel:+862158326688">+86-21-5832 6688</a></li><li><span class="tag-p">Leo 於攜程訂房</span></li></ul>' +
     '<div class="card-actions"><a class="btn small" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('如家精選酒店 上海兒童醫學中心浦建路店') + '" target="_blank" rel="noopener">' + ICON('pin') + 'Google Maps</a>' +
+    '<a class="btn small" href="https://uri.amap.com/search?keyword=' + encodeURIComponent('如家精選酒店 浦建路727號') + '" target="_blank" rel="noopener">高德地圖</a>' +
     '<button type="button" class="btn small primary" data-driver="sh">出示給司機</button>' +
     '<button type="button" class="btn small" data-goto="day-1220">當日行程</button></div></div></article>' +
-    HOTELS.map(hotelCard).join('');
+    HOTELS.slice().sort(function(a,b){ return a.stays[0][0] < b.stays[0][0] ? -1 : 1; }).map(function(h){ return hotelCard(h, HOTELS.indexOf(h)); }).join('');
   $('#tmHotels').innerHTML =
     '<article class="card hotel placeholder" data-stays="2027-01-01/2027-01-02">' +
     '<button type="button" class="hotel-head" data-htoggle aria-expanded="true" aria-label="展開或收合 Darvaza 蒙古包 詳細資訊">' +
@@ -2338,7 +2359,7 @@ function renderAll(){
     '<path d="' + arc(byZh['努庫斯'], byZh['塔什干'], 88, 0) + '" stroke="#0f6b69" stroke-opacity=".5" stroke-width="2" stroke-dasharray=".1 7"/>' +
     '<path d="' + arc(byZh['台北'], byZh['上海'], -6, 26) + '" stroke="#0f6b69" stroke-opacity=".5" stroke-width="2" stroke-dasharray=".1 7"/>' +
     '<path d="' + land + '" stroke="#a2462a" stroke-width="2.2"/>' +
-    '<path d="' + tmR + '" stroke="#b7791f" stroke-width="3" stroke-dasharray="7 5"/>';
+    '<path d="' + tmR + '" stroke="#8a5f14" stroke-width="3" stroke-dasharray="7 5"/>';
   function pillW(t){
     var w = 18 * ps;
     for (var i = 0; i < t.length; i++){
@@ -2357,9 +2378,10 @@ function renderAll(){
     px = Math.max(4, Math.min(px, 996 - pw));
     var py = m.pup ? (pt.y + m.ly - 41 * ps) : (pt.y + m.ly + 24 * ps);
     g += '<g class="node" tabindex="0" role="link" data-goto="' + n.go + '" aria-label="' + n.zh + ' ' + n.en + '（' + n.day + '）：跳到行程">' +
+      '<circle class="hit" cx="' + pt.x + '" cy="' + pt.y + '" r="40" fill="transparent"/>' +
       '<circle class="halo" cx="' + pt.x + '" cy="' + pt.y + '" r="15" fill="#fbf7ef" fill-opacity=".92" stroke="' + (n.tm ? '#94712f' : '#463b32') + '" stroke-opacity=".22" stroke-width="1"/>' +
       '<circle class="ring" cx="' + pt.x + '" cy="' + pt.y + '" r="10.5" fill="#fffdf9" stroke="' + (n.tm ? '#8a5f14' : '#1f1a16') + '" stroke-width="1.5"/>' +
-      '<circle class="dot" cx="' + pt.x + '" cy="' + pt.y + '" r="3.4" fill="' + (n.tm ? '#b7791f' : '#0f6b69') + '"/>' +
+      '<circle class="dot" cx="' + pt.x + '" cy="' + pt.y + '" r="3.4" fill="' + (n.tm ? '#8a5f14' : '#0f6b69') + '"/>' +
       '<text class="lbl" x="' + (pt.x + m.lx) + '" y="' + (pt.y + m.ly) + '" text-anchor="' + anchor + '">' + n.zh + '</text>' +
       '<text class="lbl-en" x="' + (pt.x + m.lx) + '" y="' + (pt.y + m.ly + 17) + '" text-anchor="' + anchor + '">' + n.en + '</text>' +
       '<rect class="daypill' + (n.tm ? ' tm' : '') + '" x="' + px + '" y="' + py + '" width="' + pw + '" height="' + ph + '" rx="' + (9.5 * ps) + '"/>' +
@@ -2471,7 +2493,10 @@ function lbShow(i){
   lbIdx = (i + lbList.length) % lbList.length;
   var s = lbList[lbIdx];
   var img = lbEl.querySelector('.lb-img');
-  img.src = s.img.replace('/960px-', '/1920px-');
+  img.src = s.img;
+  var hi = new Image();
+  hi.onload = function(){ if (lbList[lbIdx] === s) img.src = hi.src; };
+  hi.src = s.img.replace('/960px-', '/1280px-');
   img.alt = s.n;
   lbEl.querySelector('.lb-cap').innerHTML = '<b>' + esc(s.n) + '</b>' + (s.d ? '<span>' + esc(s.d) + '</span>' : '');
   lbEl.querySelector('.lb-count').textContent = (lbIdx + 1) + ' / ' + lbList.length;
@@ -2479,6 +2504,7 @@ function lbShow(i){
   lbEl.querySelector('.lb-prev').disabled = single;
   lbEl.querySelector('.lb-next').disabled = single;
 }
+var lbScrollY = 0;
 function lbOpen(cardId, rawIdx){
   lbBuild();
   var raw = SPOTS[cardId] || [];
@@ -2486,6 +2512,8 @@ function lbOpen(cardId, rawIdx){
   if (!lbList.length) return;
   var start = lbList.indexOf(raw[rawIdx]);
   lbLastFocus = document.activeElement;
+  lbScrollY = window.scrollY || 0;
+  document.body.style.position = 'fixed'; document.body.style.top = (-lbScrollY) + 'px'; document.body.style.left = '0'; document.body.style.right = '0';
   lbEl.hidden = false;
   document.body.classList.add('lb-open');
   requestAnimationFrame(function(){ lbEl.classList.add('show'); });
@@ -2495,8 +2523,10 @@ function lbOpen(cardId, rawIdx){
 function lbClose(){
   if (!lbEl || lbEl.hidden) return;
   lbEl.classList.remove('show');
-  lbEl.hidden = true;
   document.body.classList.remove('lb-open');
+  document.body.style.position = ''; document.body.style.top = ''; document.body.style.left = ''; document.body.style.right = '';
+  window.scrollTo(0, lbScrollY);
+  setTimeout(function(){ lbEl.hidden = true; }, 250);
   if (lbLastFocus && lbLastFocus.focus) lbLastFocus.focus();
 }
 document.addEventListener('keydown', function(e){
@@ -2504,6 +2534,13 @@ document.addEventListener('keydown', function(e){
   if (e.key === 'Escape') lbClose();
   else if (e.key === 'ArrowLeft') lbShow(lbIdx - 1);
   else if (e.key === 'ArrowRight') lbShow(lbIdx + 1);
+  else if (e.key === 'Tab') {
+    var f = [lbEl.querySelector('.lb-close'), lbEl.querySelector('.lb-prev'), lbEl.querySelector('.lb-next')].filter(function(b){ return b && !b.disabled; });
+    if (!f.length) return;
+    var i = f.indexOf(document.activeElement);
+    e.preventDefault();
+    f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+  }
 });
 
 function bindNav(){
@@ -2535,7 +2572,7 @@ function bindNav(){
     var tg = e.target.closest('.card-toggle');
     if (tg) { var card = tg.closest('.card'); setExpanded(card, tg.getAttribute('aria-expanded') !== 'true'); return; }
     var sp = e.target.closest('.spots-toggle');
-    if (sp) { var panel = sp.parentElement.querySelector('.spots'); var open = panel.classList.toggle('open'); sp.setAttribute('aria-expanded', open ? 'true' : 'false'); sp.classList.toggle('open', open); return; }
+    if (sp) { var panel = sp.parentElement.querySelector('.spots'); var open = panel.classList.toggle('open'); sp.setAttribute('aria-expanded', open ? 'true' : 'false'); sp.classList.toggle('open', open); if (open) panel.querySelectorAll('img[data-src]').forEach(function(im){ im.src = im.dataset.src; im.removeAttribute('data-src'); }); return; }
     var ex = e.target.closest('[data-expand]');
     if (ex) { $$('.card.day', document.getElementById(ex.dataset.expand)).forEach(function(c){ setExpanded(c, true); }); return; }
     var co = e.target.closest('[data-collapse]');
@@ -2554,24 +2591,32 @@ function bindNav(){
     if (TABS.indexOf(h) >= 0) activateTab(h, {hash:false});
     else if (document.getElementById(h)) goTo(h, {hash:false});
   }
-  window.addEventListener('hashchange', fromHash);
-  window.addEventListener('popstate', fromHash);
+  var lastHashHandled = null;
+  function fromHashGuarded(){ var h = location.hash; if (h === lastHashHandled) return; lastHashHandled = h; fromHash(); }
+  window.addEventListener('hashchange', fromHashGuarded);
+  window.addEventListener('popstate', fromHashGuarded);
   $('#printBtn').addEventListener('click', function(){ window.print(); });
   return fromHash;
 }
 
 /* ================= Driver overlay ================= */
 var ov = $('#driverOverlay'), lastFocus = null;
+var wakeLock = null;
 function openDriver(h, src){
   lastFocus = src || document.activeElement;
   $('#ovName').textContent = h.name;
   $('#ovAddr').textContent = h.addr;
+  $('#ovAddrRu').textContent = h.addrRu || '';
+  $('#ovAddrRu').hidden = !h.addrRu;
+  $('#ovHint').textContent = h.addrRu ? 'Пожалуйста, отвезите меня в этот отель. / Please take me to this hotel. ・ 點任意處關閉' : '請帶我到這間飯店，謝謝。 ・ 點任意處關閉';
   $('#ovPhone').textContent = h.phone ? 'Tel ' + h.phone : '';
   ov.hidden = false; document.body.style.overflow = 'hidden'; ov.focus();
+  if ('wakeLock' in navigator) navigator.wakeLock.request('screen').then(function(l){ wakeLock = l; }).catch(function(){});
 }
 function closeDriver(){
   if (ov.hidden) return;
   ov.hidden = true; document.body.style.overflow = '';
+  if (wakeLock) { wakeLock.release(); wakeLock = null; }
   if (lastFocus) lastFocus.focus();
 }
 ov.addEventListener('click', closeDriver);
@@ -2597,11 +2642,21 @@ function applyHidden(){
   var t = $('#toggleHidden');
   if (t) { t.hidden = n === 0; t.textContent = document.body.classList.contains('show-hidden') ? '隱藏已隱藏項目' : '顯示已隱藏（' + n + '）'; }
 }
+function packId(txt){ var h = 5381; for (var i = 0; i < txt.length; i++) h = ((h << 5) + h + txt.charCodeAt(i)) >>> 0; return 'p-' + h.toString(36); }
+function migratePackKeys(){
+  try { if (localStorage.getItem('silkroad-pack-mig1')) return; } catch(e) { return; }
+  var map = {};
+  PACK_CATS.forEach(function(cat, ci){ cat.items.forEach(function(txt, i){ map['p' + ci + '-' + i] = packId(txt); }); });
+  function remap(obj){ var out = {}; Object.keys(obj || {}).forEach(function(k){ out[map[k] || k] = obj[k]; }); return out; }
+  saveState(remap(loadState())); saveHidden(remap(loadHidden()));
+  try { localStorage.setItem('silkroad-pack-mig1', '1'); } catch(e) {}
+}
 function renderChecklist(){
+  migratePackKeys();
   var st = loadState();
   $('#packCats').innerHTML = PACK_CATS.map(function(cat, ci){
     var items = cat.items.map(function(txt, i){
-      var id = 'p' + ci + '-' + i;
+      var id = packId(txt);
       return '<li data-item="' + id + '"><label for="ck-' + id + '"><input type="checkbox" id="ck-' + id + '" data-ck="' + id + '"' + (st[id] ? ' checked' : '') + '><span>' + esc(txt) + '</span></label><button type="button" class="hide-item" data-hide="' + id + '" aria-label="隱藏此項">×</button></li>';
     }).join('');
     return '<div class="card rem"><h3><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#' + cat.icon + '"/></svg>' + esc(cat.t) + ' <span class="mini-count" data-cat-count="' + ci + '"></span></h3><ul class="checklist">' + items + '</ul></div>';
@@ -2635,36 +2690,57 @@ $('#resetChecks').addEventListener('click', function(){
   saveState({}); $$('[data-ck]').forEach(function(c){ c.checked = false; }); updateProgress();
 });
 
-/* ================= Live FX rates (USD base, free API) ================= */
+/* ================= Live FX rates (USD base) ================= */
 (function(){
   var FALLBACK = {TWD: 32, UZS: 12050, TMT: 3.50};
   var rates = {TWD: FALLBACK.TWD, UZS: FALLBACK.UZS, TMT: FALLBACK.TMT};
   var twdEl = $('#liveTwd'), uzsEl = $('#liveUzs'), tmtEl = $('#liveTmt'), timeEl = $('#liveFxTime');
-  var usdIn = $('#fxLiveUsd'), twdOut = $('#liveTwdOut'), uzsOut = $('#liveUzsOut'), tmtOut = $('#liveTmtOut');
+  var ins = {usd: $('#fxUsd'), twd: $('#fxTwd'), uzs: $('#fxUzs'), tmt: $('#fxTmt')};
   function fmtNum(v, d){ return v.toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d}); }
-  function convert(){
-    var v = parseFloat(usdIn.value);
-    if (isNaN(v)) { twdOut.textContent = '—'; uzsOut.textContent = '—'; tmtOut.textContent = '—'; return; }
-    twdOut.textContent = fmtNum(v * rates.TWD, 0);
-    uzsOut.textContent = Math.round(v * rates.UZS).toLocaleString('en-US');
-    tmtOut.textContent = fmtNum(v * rates.TMT, 2);
+  function toUsd(cur, v){ return cur === 'usd' ? v : v / rates[cur.toUpperCase()]; }
+  function fromUsd(cur, usd){ return cur === 'usd' ? usd : usd * rates[cur.toUpperCase()]; }
+  function fmtVal(cur, v){
+    if (cur === 'uzs') return Math.round(v);
+    if (cur === 'twd') return Math.round(v * 10) / 10;
+    return Math.round(v * 100) / 100;
+  }
+  function convertFrom(cur){
+    var v = parseFloat(ins[cur].value);
+    if (isNaN(v)) { Object.keys(ins).forEach(function(k){ if (k !== cur) ins[k].value = ''; }); return; }
+    var usd = toUsd(cur, v);
+    Object.keys(ins).forEach(function(k){ if (k !== cur) ins[k].value = fmtVal(k, fromUsd(k, usd)); });
   }
   function show(){
     twdEl.textContent = fmtNum(rates.TWD, 2);
-    uzsEl.textContent = fmtNum(rates.UZS, 2);
+    uzsEl.textContent = fmtNum(rates.UZS, 0);
     tmtEl.textContent = fmtNum(rates.TMT, 2);
-    convert();
+    var cur = Object.keys(ins).filter(function(k){ return ins[k].value !== ''; })[0];
+    if (cur) convertFrom(cur);
   }
-  usdIn.addEventListener('input', convert);
-  $$('[data-usd]').forEach(function(b){ b.addEventListener('click', function(){ usdIn.value = b.dataset.usd; convert(); }); });
+  Object.keys(ins).forEach(function(k){ ins[k].addEventListener('input', function(){ convertFrom(k); }); });
+  $$('[data-fx]').forEach(function(b){ b.addEventListener('click', function(){
+    var p = b.dataset.fx.split(':'); ins[p[0]].value = p[1]; convertFrom(p[0]);
+  }); });
+  try {
+    var saved = JSON.parse(localStorage.getItem('silkroad-fx-v1'));
+    if (saved && saved.rates && saved.rates.UZS) {
+      rates = saved.rates;
+      var sd = new Date(saved.ts);
+      timeEl.textContent = '離線顯示 ' + sd.toLocaleString('zh-TW', {timeZone:'Asia/Taipei', month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit', hour12:false}) + ' 的匯率';
+    }
+  } catch(e) {}
   show();
-  fetch('https://open.er-api.com/v6/latest/USD').then(function(res){ return res.json(); }).then(function(d){
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 8000) : null;
+  fetch('https://open.er-api.com/v6/latest/USD', ctrl ? {signal: ctrl.signal} : {}).then(function(res){ if (!res.ok) throw new Error(res.status); return res.json(); }).then(function(d){
+    if (timer) clearTimeout(timer);
     if (!d || d.result !== 'success' || !d.rates || !d.rates.UZS || !d.rates.TMT || !d.rates.TWD) throw new Error('bad rates');
     rates.TWD = d.rates.TWD; rates.UZS = d.rates.UZS; rates.TMT = d.rates.TMT;
+    try { localStorage.setItem('silkroad-fx-v1', JSON.stringify({ts: Date.now(), rates: rates})); } catch(e) {}
     var upd = d.time_last_update_utc ? new Date(d.time_last_update_utc) : null;
     timeEl.textContent = upd && !isNaN(upd) ? '更新時間：' + upd.toLocaleString('zh-TW', {timeZone:'Asia/Taipei', month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit', hour12:false}) + '（台北時間・即時匯率）' : '即時匯率';
     show();
-  }).catch(function(){ timeEl.textContent = '離線顯示 2026-12-06 緩存匯率'; });
+  }).catch(function(){ if (timer) clearTimeout(timer); if (!rates || rates.UZS === FALLBACK.UZS) timeEl.textContent = '離線顯示緩存匯率'; });
 })();
 
 /* ================= Today & countdown ================= */
@@ -2680,26 +2756,44 @@ function tashkentToday(){
     var p = s.split('-').map(Number); return new Date(p[0], p[1]-1, p[2]);
   } catch(e) { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
 }
+function whoAmI(){ try { return localStorage.getItem('silkroad-who') || ''; } catch(e) { return ''; } }
 function todayInfo(){
   var t = override ? new Date(override.getFullYear(), override.getMonth(), override.getDate()) : tashkentToday();
   var idx = Math.round((t - START) / 864e5) + 1;
   var key = String(t.getMonth()+1).padStart(2,'0') + String(t.getDate()).padStart(2,'0');
   return {idx: idx, key: key};
 }
-function tashkentNowMinutes(){
+function minutesIn(tz){
   try {
-    var parts = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Tashkent', hour:'2-digit', minute:'2-digit', hour12:false}).formatToParts(new Date());
+    var parts = new Intl.DateTimeFormat('en-GB', {timeZone:tz, hour:'2-digit', minute:'2-digit', hour12:false}).formatToParts(new Date());
     var h = 0, m = 0;
     parts.forEach(function(p){ if (p.type === 'hour') h = +p.value; if (p.type === 'minute') m = +p.value; });
     return h * 60 + m;
   } catch(e) { var n = new Date(); return n.getHours() * 60 + n.getMinutes(); }
 }
-var TARGET = Date.UTC(2026, 11, 20, 7, 0, 0); // 2026-12-20 15:00 Asia/Taipei
+function tashkentNowMinutes(){ return minutesIn('Asia/Tashkent'); }
+var lastTiKey = null;
+function refreshDayChips(){
+  var ti = todayInfo();
+  $$('#dayJump .dj-chip, #tmJump .dj-chip').forEach(function(c){
+    var on = c.dataset.goto === 'day-' + ti.key || c.dataset.goto === 'tm-' + ti.key;
+    c.classList.toggle('on', on);
+    if (on) c.scrollIntoView({inline:'center', block:'nearest'});
+  });
+}
+function onDateChanged(){
+  $$('.badge-today').forEach(function(b){ b.remove(); });
+  $$('.card.today').forEach(function(c){ c.classList.remove('today'); });
+  $$('tr.today-row').forEach(function(r){ r.classList.remove('today-row'); });
+  applyToday(); applyHotelStates(); refreshDayChips();
+}
+var TARGET = Date.UTC(2026, 11, 20, 4, 0, 0); // 2026-12-20 12:00 Asia/Taipei（機場報到）
 function applyToday(){
   var ti = todayInfo(), ids = [];
   if (ti.idx >= 1 && ti.idx <= 17) {
     if (ti.idx <= 13) ids.push('day-' + ti.key);
     if (ti.idx >= 13) ids.push('tm-' + ti.key);
+    if (whoAmI() === 'Leo' && ti.idx >= 13) ids.sort(function(a, b){ return a.indexOf('tm-') === 0 ? -1 : 1; });
   }
   var phase = ti.idx < 1 ? 'before' : (ti.idx <= 17 ? 'during' : 'after');
   if (phase === 'before') ids = ['day-1220'];
@@ -2725,6 +2819,7 @@ function applyToday(){
 function pad(n){ return String(n).padStart(2,'0'); }
 function tick(){
   var n = now().getTime(), ti = todayInfo();
+  if (ti.key !== lastTiKey) { var first = lastTiKey === null; lastTiKey = ti.key; if (!first) onDateChanged(); else refreshDayChips(); }
   var loc = $('#cdLocal');
   if (loc) {
     try { var tstr = new Date().toLocaleTimeString('zh-TW', {timeZone:'Asia/Tashkent', hour:'2-digit', minute:'2-digit', hour12:false}); if (tstr !== loc._t) { loc._t = tstr; loc.innerHTML = '塔什干現在時間 <b class="tnum">' + tstr + '</b>（比台北慢 3 小時）'; } } catch(e){ loc.textContent = ''; }
@@ -2735,12 +2830,15 @@ function tick(){
     $('#cdD').textContent = Math.floor(s / 86400);
     $('#cdH').textContent = pad(Math.floor(s % 86400 / 3600));
     $('#cdM').textContent = pad(Math.floor(s % 3600 / 60));
-    label.textContent = ti.idx === 1 ? '今天出發！距離起飛' : '距離出發';
+    label.textContent = ti.idx === 1 ? '今天出發！距離機場報到（12:00）' : '距離機場報到（12/20 12:00）';
+    sub.textContent = 'MU5008 15:00 起飛・桃園 T2';
     units.hidden = false; text.hidden = true;
   } else if (ti.idx >= 1 && ti.idx <= 17) {
     label.textContent = '旅程進行中';
-    text.textContent = '旅程進行中 · 第 ' + ti.idx + ' 天';
-    sub.textContent = ti.idx <= 13 ? '主行程 2026/12/20 – 2027/01/01' : 'Leo 土庫曼獨行段 2027/01/01 – 01/05';
+    var tlist = (whoAmI() === 'Leo' && ti.idx >= 13) ? TM : (ti.idx <= 13 ? DAYS : TM);
+    var td = tlist.filter(function(x){ return x.key === ti.key; })[0];
+    text.textContent = '第 ' + ti.idx + ' 天';
+    sub.textContent = td ? td.plan : (ti.idx <= 13 ? '主行程 2026/12/20 – 2027/01/01' : 'Leo 土庫曼獨行段 2027/01/01 – 01/05');
     units.hidden = true; text.hidden = false;
   } else {
     label.textContent = '旅程圓滿結束'; text.textContent = '平安回家 🏠'; units.hidden = true; text.hidden = false;
@@ -2748,20 +2846,21 @@ function tick(){
   }
   var tp = $('#tripProg');
   if (tp) {
-    if (ti.idx >= 1 && ti.idx <= 17) {
+    var totalDays = whoAmI() === 'Leo' ? 17 : 13;
+    if (ti.idx >= 1 && ti.idx <= totalDays) {
       tp.hidden = false;
-      $('#tripProgText').textContent = '旅程進度：第 ' + ti.idx + ' 天・共 17 天';
-      var pct = Math.round(ti.idx / 17 * 100);
+      $('#tripProgText').textContent = '旅程進度：第 ' + ti.idx + ' 天・共 ' + totalDays + ' 天';
+      var pct = Math.round(ti.idx / totalDays * 100);
       $('#tripProgFill').style.width = pct + '%';
       $('#tripProgBar').setAttribute('aria-valuenow', pct);
-      var list = ti.idx <= 13 ? DAYS : TM;
+      var list = (whoAmI() === 'Leo' && ti.idx >= 13) ? TM : (ti.idx <= 13 ? DAYS : TM);
       var d = list.filter(function(x){ return x.key === ti.key; })[0];
       var st = $('#sunsetText'), txt = '';
       if (d && d.sun) {
         var mm = /日落\s*(\d{1,2}):(\d{2})/.exec(d.sun);
         if (mm) {
           var setMin = (+mm[1]) * 60 + (+mm[2]);
-          var diff = setMin - tashkentNowMinutes();
+          var diff = setMin - minutesIn(ti.key === '1220' ? 'Asia/Shanghai' : 'Asia/Tashkent');
           if (diff > 0) txt = '今日日落 ' + mm[1] + ':' + mm[2] + '・還有 ' + Math.floor(diff / 60) + ' 小時 ' + (diff % 60) + ' 分';
           else txt = '今日日落 ' + mm[1] + ':' + mm[2] + '・天色已暗';
         }
@@ -2811,47 +2910,64 @@ function loadWeather(){
       el.textContent = w ? ' ' + Math.round(w.t) + '°C' : '';
     });
     var ti = todayInfo(), city = 'Tashkent';
-    var list = ti.idx <= 13 ? DAYS : TM;
+    var list = (whoAmI() === 'Leo' && ti.idx >= 13) ? TM : (ti.idx <= 13 ? DAYS : TM);
     var d = list.filter(function(x){ return x.key === ti.key; })[0];
     if (d && d.wx && d.wx[0]) city = d.wx[0];
     var w2 = data[city], el2 = $('#wxLive');
-    if (el2 && w2) el2.innerHTML = WX_CITIES[city][2] + '現在 <b>' + Math.round(w2.t) + '°C</b>，' + (WX_LABEL[w2.c] || '') + '（即時天氣）';
+    if (el2 && w2) {
+      var ageTxt = '';
+      try { var cc = JSON.parse(localStorage.getItem(KEY)); if (cc && cc.ts && Date.now() - cc.ts > 35 * 60 * 1000) ageTxt = '（' + Math.round((Date.now() - cc.ts) / 60000) + ' 分鐘前）'; } catch(e) {}
+      el2.innerHTML = WX_CITIES[city][2] + '現在 <b>' + Math.round(w2.t) + '°C</b>，' + (WX_LABEL[w2.c] || '') + '（即時天氣' + ageTxt + '）';
+    }
   }
-  if (cached && Date.now() - cached.ts < 30 * 60 * 1000) { apply(cached.data); return; }
-  var names = Object.keys(WX_CITIES), data = {}, left = names.length;
-  names.forEach(function(name){
-    var c = WX_CITIES[name];
-    fetch('https://api.open-meteo.com/v1/forecast?latitude=' + c[0] + '&longitude=' + c[1] + '&current=temperature_2m,weather_code&timezone=Asia%2FTashkent')
-      .then(function(r){ return r.json(); })
-      .then(function(j){ if (j && j.current) data[name] = {t: j.current.temperature_2m, c: j.current.weather_code}; })
-      .catch(function(){})
-      .then(function(){
-        if (--left === 0) {
-          try { localStorage.setItem(KEY, JSON.stringify({ts: Date.now(), data: data})); } catch(e) {}
-          apply(data);
-        }
-      });
-  });
+  if (cached && cached.data) apply(cached.data);
+  if (cached && Date.now() - cached.ts < 30 * 60 * 1000) return;
+  var names = Object.keys(WX_CITIES);
+  var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + names.map(function(n){ return WX_CITIES[n][0]; }).join(',') +
+    '&longitude=' + names.map(function(n){ return WX_CITIES[n][1]; }).join(',') + '&current=temperature_2m,weather_code&timezone=Asia%2FTashkent';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 8000) : null;
+  fetch(url, ctrl ? {signal: ctrl.signal} : {}).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(arr){
+    if (timer) clearTimeout(timer);
+    var data = {};
+    (Array.isArray(arr) ? arr : [arr]).forEach(function(j, i){ if (j && j.current) data[names[i]] = {t: j.current.temperature_2m, c: j.current.weather_code}; });
+    if (Object.keys(data).length) {
+      try { localStorage.setItem(KEY, JSON.stringify({ts: Date.now(), data: data})); } catch(e) {}
+      apply(data);
+    }
+  }).catch(function(){ if (timer) clearTimeout(timer); });
 }
 function initPhraseOverlay(){
   var ov = $('#phraseOverlay'); if (!ov) return;
+  var phLastFocus = null;
+  function closePh(){
+    if (ov.hidden) return;
+    ov.hidden = true; document.body.style.overflow = '';
+    if (phLastFocus && phLastFocus.focus) phLastFocus.focus();
+  }
   $$('.phrase tbody tr').forEach(function(tr){
-    tr.setAttribute('tabindex', '0');
-    tr.setAttribute('role', 'button');
-    tr.setAttribute('aria-label', '放大顯示：' + tr.cells[0].textContent);
-    function open(){
-      $('#phZh').textContent = tr.cells[0].textContent;
-      $('#phRu').textContent = tr.cells[1].querySelector('.cy').textContent;
+    var ru = tr.cells[1].querySelector('.cy'), uz = tr.cells[2].querySelector('.cy');
+    if (ru) ru.setAttribute('lang', 'ru');
+    if (uz) uz.setAttribute('lang', 'uz-Latn');
+    function open(src){
+      phLastFocus = src || document.activeElement;
+      $('#phZh').textContent = tr.cells[0].textContent.replace(/放大\s*$/, '').trim();
+      $('#phRu').textContent = ru ? ru.textContent : '';
       $('#phRuRom').textContent = tr.cells[1].querySelector('.rom').textContent;
-      $('#phUz').textContent = tr.cells[2].querySelector('.cy').textContent;
+      $('#phUz').textContent = uz ? uz.textContent : '';
       $('#phUzRom').textContent = tr.cells[2].querySelector('.rom').textContent;
-      ov.hidden = false; ov.focus();
+      ov.hidden = false; document.body.style.overflow = 'hidden'; ov.focus();
     }
-    tr.addEventListener('click', open);
-    tr.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'ph-zoom'; btn.textContent = '放大';
+    btn.setAttribute('aria-label', '放大顯示：' + tr.cells[0].textContent);
+    btn.addEventListener('click', function(e){ e.stopPropagation(); open(btn); });
+    tr.cells[0].appendChild(btn);
+    tr.addEventListener('click', function(){ open(btn); });
   });
-  ov.addEventListener('click', function(){ ov.hidden = true; });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !ov.hidden) ov.hidden = true; });
+  ov.addEventListener('click', closePh);
+  ov.addEventListener('keydown', function(e){ if (e.key === 'Tab') e.preventDefault(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !ov.hidden) closePh(); });
 }
 /* ================= Shared synced checklist ================= */
 var SHARED_ITEMS = [
@@ -2874,11 +2990,18 @@ var SHARED_ITEMS = [
 var SYNC_URL = 'https://api.restful-api.dev/objects/ff808181a2289a8e01a24f382a602138';
 var sharedState = {};
 function saveSharedLocal(){ try { localStorage.setItem('silkroad-shared-v1', JSON.stringify(sharedState)); } catch(e) {} }
+var sharedDirty = false;
+try { sharedDirty = localStorage.getItem('silkroad-shared-dirty') === '1'; } catch(e) {}
+function setDirty(v){ sharedDirty = v; try { localStorage.setItem('silkroad-shared-dirty', v ? '1' : '0'); } catch(e) {} }
 function mergeShared(remote){
   var changed = false;
   Object.keys(remote || {}).forEach(function(id){
     var r = remote[id], l = sharedState[id];
     if (!l || (r.ts || 0) > (l.ts || 0)) { sharedState[id] = r; changed = true; }
+  });
+  Object.keys(sharedState).forEach(function(id){
+    var r = (remote || {})[id], l = sharedState[id];
+    if (!r || (l.ts || 0) > (r.ts || 0)) setDirty(true);
   });
   return changed;
 }
@@ -2898,11 +3021,11 @@ function renderShared(){
   $('#sharedText').textContent = done + ' / ' + SHARED_ITEMS.length + '（' + pct + '%）';
 }
 function pullShared(){
-  return fetch(SYNC_URL, {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
+  return fetch(SYNC_URL, {cache:'no-store'}).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){
     var remote = (j && j.data && j.data.items) || {};
     if (mergeShared(remote)) { saveSharedLocal(); renderShared(); }
-    syncStatus('已同步');
-  }).catch(function(){ syncStatus('離線中，勾選先存在這支手機'); });
+    if (sharedDirty) pushShared(); else syncStatus('已同步');
+  }).catch(function(){ syncStatus(sharedDirty ? '離線中，有未上傳的勾選' : '離線中，勾選先存在這支手機'); });
 }
 var pushTimer = null;
 function pushShared(){
@@ -2911,10 +3034,12 @@ function pushShared(){
     syncStatus('同步中…');
     pullShared().then(function(){
       return fetch(SYNC_URL, {method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify({name:'silkroad-trip-shared-checklist', data:{items: sharedState}})});
-    }).then(function(r){ return r.json(); }).then(function(j){
+    }).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){
       var remote = (j && j.data && j.data.items) || {};
-      mergeShared(remote); saveSharedLocal(); renderShared(); syncStatus('已同步');
-    }).catch(function(){ syncStatus('離線中，稍後自動同步'); });
+      setDirty(false);
+      mergeShared(remote); saveSharedLocal(); renderShared();
+      if (!sharedDirty) syncStatus('已同步'); else pushShared();
+    }).catch(function(){ setDirty(true); syncStatus('離線中，有未上傳的勾選'); });
   }, 500);
 }
 function initShared(){
@@ -2927,11 +3052,19 @@ function initShared(){
     var c = e.target.closest('[data-shared]'); if (!c) return;
     var who = '';
     try { who = localStorage.getItem('silkroad-who') || ''; } catch(e2) {}
-    sharedState[c.dataset.shared] = {done: c.checked, by: who || '未具名', ts: Date.now()};
+    var maxTs = 0;
+    Object.keys(sharedState).forEach(function(k){ if ((sharedState[k].ts || 0) > maxTs) maxTs = sharedState[k].ts; });
+    sharedState[c.dataset.shared] = {done: c.checked, by: who || '未具名', ts: Math.max(Date.now(), maxTs + 1)};
+    setDirty(true);
     saveSharedLocal(); renderShared(); pushShared();
   });
-  setInterval(function(){ if (!document.hidden) pullShared(); }, 6000);
+  setInterval(function(){
+    if (document.hidden) return;
+    var p = $('#panel-pending');
+    if (p && !p.hidden) pullShared();
+  }, 45000);
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) pullShared(); });
+  window.addEventListener('online', pullShared);
 }
 function initPolish(){
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2977,6 +3110,15 @@ function initPolish(){
   initPhraseOverlay();
   loadWeather();
   initShared();
+  if ('IntersectionObserver' in window) {
+    var ioPause = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ en.target.classList.toggle('paused', !en.isIntersecting); });
+    }, {threshold: 0.02});
+    $$('.map-box, .tm-hero').forEach(function(el){ ioPause.observe(el); });
+  }
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  }
   // gentle snow in the hero (winter trip)
   var cv = $('#snowCanvas');
   if (cv && !reduced) {
@@ -3001,17 +3143,22 @@ function initPolish(){
       });
       raf = requestAnimationFrame(step);
     }
-    size(); make(); raf = requestAnimationFrame(step);
+    var heroVisible = true;
+    function snowStart(){ if (!raf && heroVisible && !document.hidden) raf = requestAnimationFrame(step); }
+    function snowStop(){ if (raf) cancelAnimationFrame(raf); raf = null; }
+    size(); make(); snowStart();
     window.addEventListener('resize', function(){ size(); make(); });
     document.addEventListener('visibilitychange', function(){
-      if (document.hidden) { if (raf) cancelAnimationFrame(raf); raf = null; }
-      else if (!raf) raf = requestAnimationFrame(step);
+      if (document.hidden) snowStop(); else snowStart();
     });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(e){ heroVisible = e[0].isIntersecting; if (heroVisible) snowStart(); else snowStop(); }).observe(cv.parentNode);
+    }
   }
 }
 initPolish();
-tick(); setInterval(tick, 1000);
-window.addEventListener('beforeprint', function(){ $$('.card.day').forEach(function(c){ setExpanded(c, true); }); });
+tick(); setInterval(tick, 15000);
+document.addEventListener('visibilitychange', function(){ if (!document.hidden) tick(); });
 })();
 </script>
 </body>
