@@ -449,7 +449,7 @@ tr.today-row td.date-cell{box-shadow:inset 3px 0 0 var(--terra),inset -1px 0 0 v
 .overlay .ov-name{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,9vw,5.6rem);line-height:1.08;letter-spacing:.005em;word-break:break-word}
 .overlay .ov-addr-ru{font-size:clamp(1.1rem,4.5vmin,1.9rem);color:#5a4a38;margin-top:2vmin}.ov-addr{font-family:var(--sans);font-size:clamp(1.4rem,5.4vw,3rem);line-height:1.3;margin-top:3.5vmin;font-weight:700;word-break:break-word}
 .overlay .ov-phone{font-family:var(--sans);font-size:clamp(1.2rem,4.4vw,2.4rem);margin-top:2.5vmin;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.03em}
-.overlay #phraseOverlay .ov-hint{position:static;margin-top:4vmin}.ov-hint{position:absolute;bottom:4vmin;left:0;right:0;font-size:.9rem;letter-spacing:.06em;color:#5f564d}
+#phraseOverlay .ov-hint{position:static;margin-top:4vmin}.ov-hint{position:absolute;bottom:4vmin;left:0;right:0;font-size:.9rem;letter-spacing:.06em;color:#5f564d}
 
 /* ---------- Reminders & checklists ---------- */
 .rem-grid{display:grid;gap:20px}
@@ -559,7 +559,8 @@ body.lb-open{overflow:hidden}
 .phrase .rom{display:block;color:var(--turq);font-size:.82rem;font-family:var(--display);font-style:italic;font-weight:500}
 .phrase .zh{display:block;color:var(--terra);font-size:.82rem}
 .phrase table{min-width:640px}
-@media (max-width:640px){.phrase table{min-width:0}.phrase thead{display:none}.phrase tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding:12px 14px;border-bottom:1px solid var(--hair-2)}.phrase td{display:block;padding:0;border:0}.phrase td:first-child{grid-column:1/-1;font-size:1rem}.ph-zoom{margin-left:8px;min-height:36px;padding:2px 10px;border:1px solid var(--hair-2);border-radius:var(--r-pill);background:var(--card);color:var(--teal-d);font-size:.78rem;cursor:pointer}.btn.small,.chip{min-height:44px}.fx-card .fx-rate b{font-size:clamp(1rem,4.2vw,1.35rem)}#overviewTable th:nth-child(4),#overviewTable td:nth-child(4){display:none}}
+.ph-zoom{margin-left:8px;min-height:36px;padding:2px 10px;border:1px solid var(--hair-2);border-radius:var(--r-pill);background:var(--card);color:var(--turq);font-size:.78rem;cursor:pointer}
+@media (max-width:640px){.phrase table{min-width:0}.phrase thead{display:none}.phrase tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding:12px 14px;border-bottom:1px solid var(--hair-2)}.phrase td{display:block;padding:0;border:0}.phrase td:first-child{grid-column:1/-1;font-size:1rem}.ph-zoom{margin-left:8px;min-height:44px;padding:2px 10px;border:1px solid var(--hair-2);border-radius:var(--r-pill);background:var(--card);color:var(--turq);font-size:.78rem;cursor:pointer}.btn.small,.chip{min-height:44px}.fx-card .fx-rate b{font-size:clamp(1rem,4.2vw,1.35rem)}#overviewTable th:nth-child(4),#overviewTable td:nth-child(4){display:none}}
 .phrase-note{font-size:.78rem;line-height:1.65;color:var(--ink-soft);margin:12px 0 0}
 
 /* ---------- Costs ---------- */
@@ -656,8 +657,8 @@ body.lb-open{overflow:hidden}
 .flow-b{animation:dashFlowB 1.1s linear infinite}
 @keyframes dashFlowA{to{stroke-dashoffset:-15.2}}
 @keyframes dashFlowB{to{stroke-dashoffset:-11}}
-.reveal{opacity:0;transform:translateY(16px)}
-.reveal.in{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.22,.61,.36,1),transform .6s cubic-bezier(.22,.61,.36,1)}
+.reveal{opacity:0}
+.reveal.in{opacity:1;transition:opacity .6s cubic-bezier(.22,.61,.36,1)}
 .ph-zh{font-size:1.1rem;color:#6b5a44;letter-spacing:.14em;margin-bottom:18px}
 .ph-big{font-size:clamp(2rem,9vw,3.4rem);font-weight:700;line-height:1.25;margin:6px 0 2px}
 .ph-sub{font-size:1.05rem;color:#0f6b69;font-style:italic;margin-bottom:20px}
@@ -970,7 +971,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
 .flight .f-time{font-family:var(--num);font-size:1.55rem;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
 .flight .f-city{font-size:.78rem;color:var(--ink-soft);margin-top:2px;white-space:nowrap}
 .flight .f-city b{color:var(--ink);font-size:.84rem}
-.flight .f-line{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--gold-d);min-width:44px}
+.flight .f-line{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--gold);min-width:44px}
 .flight .f-line .bar{width:100%;border-top:2px dashed var(--hair-strong);position:relative}
 .flight .f-line .bar svg{position:absolute;left:50%;top:-9px;transform:translateX(-50%);width:17px;height:17px;color:var(--terra);background:var(--card);padding:0 2px}
 .flight .f-dur{font-size:.68rem;color:var(--ink-soft);letter-spacing:.04em;white-space:nowrap}
@@ -999,7 +1000,9 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
   .flight-band .f-main{padding:10px 10px 8px}
   .flight-band .f-route{gap:6px}
   .flight-band .f-line{min-width:28px}
-  .flight-band .f-city{white-space:nowrap;font-size:.68rem}
+  .flight-band{padding:14px 12px 8px}
+  .flight-band .f-city{white-space:normal;font-size:.68rem;line-height:1.3}
+  .flight-band .f-city b{display:block;font-size:.78rem}
   .flight-band .f-time{font-size:1.14rem}
 }
 
@@ -1015,11 +1018,12 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
 .f-conn-pill{position:relative;background:var(--card);border:1px solid var(--hair-strong);border-radius:999px;padding:3px 12px;font-size:.72rem;color:var(--ink-soft);letter-spacing:.03em}
 #heroMap.map-off{display:none}
 @media print{#heroMap.map-off{display:block}}
+#leo-pay{margin-top:30px}
 /* real-phone fixes (390px): stacked rows + ledger fit */
 @media (max-width:640px){
   .table-wrap.breakdown-wrap td:first-child{position:static;min-width:0;max-width:none;box-shadow:none}
   .table-wrap.breakdown-wrap tr.grand td,.table-wrap.breakdown-wrap tr.total td,.table-wrap.breakdown-wrap tr.subtotal td{border:0}
-  .table-wrap.breakdown-wrap tr.grand{border-top:2px solid var(--teal)}
+  .table-wrap.breakdown-wrap tr.grand{border-top:2px solid var(--turq)}
   .table-wrap.breakdown-wrap tr.total{border-top:1px solid var(--hair)}
   .split-ledger{overflow:hidden}
   .split col:first-child{width:44%}
@@ -1439,7 +1443,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
       font-family: inherit;
       cursor: pointer;
       display: grid;
-      grid-template-columns: 104px 1fr 78px;
+      grid-template-columns: 134px 1fr 78px;
       align-items: center;
       gap: 8px;
       text-align: left;
@@ -2150,7 +2154,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
           <!-- 3. 三人尾款量化進度 -->
           <article class="dash-card" aria-label="三人尾款狀態">
             <div class="dash-card-head">
-              <h2 class="dash-card-title dash-num" id="dash-balance-title">三人共還差 US$7,031 尾款</h2>
+              <h2 class="dash-card-title dash-num" id="dash-balance-title">三人各自待付合計 US$7,031</h2>
               <button type="button" class="dash-link-inline" data-dash-nav="costs">看明細 ›</button>
             </div>
 
@@ -2505,6 +2509,16 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
       <span class="medallion" aria-hidden="true"><svg viewBox="0 0 80 60"><use href="#i-scroll"/></svg></span>
       <div><h2>出發前確認事項</h2></div>
     </div>
+    <section class="block" aria-labelledby="shared-title">
+      <h3 class="sec-title" id="shared-title">三人共用清單（即時同步）</h3>
+      <div class="card list-card shared-card">
+        <div class="who-row"><span>我是：</span><div class="who-btns" id="whoBtns"><button type="button" class="who-btn" data-who="Leo">Leo</button><button type="button" class="who-btn" data-who="Faith">Faith</button><button type="button" class="who-btn" data-who="Megan">Megan</button></div><span class="sync-status" id="syncStatus">同步中…</span></div>
+        <div class="progress-row"><b>共同進度</b><div class="progress" role="progressbar" id="sharedBar" aria-label="三人共用清單進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="sharedFill"></span></div><span class="progress-text" id="sharedText">0 / 0</span></div>
+        <ul class="checklist" id="sharedList"></ul>
+        <p class="shared-note">先選你是誰，勾選會顯示名字；三個人勾同一張清單，狀態會即時同步到彼此手機。打包清單則是各自獨立的。</p>
+      </div>
+    </section>
+
     <div class="legend-row"><span class="legend-lbl">負責方</span><span class="owner agency">旅行社</span><span class="owner leo">Leo</span><span class="owner all">全員</span><span class="owner tm">Leo 段</span></div>
     <div class="dayjump" id="pendJump" role="navigation" aria-label="快速跳到待確認分組"></div>
     <div id="pendingGroups"></div>
@@ -2549,16 +2563,6 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
         </ul>
         <a class="ins-cta" href="https://www.fubon.com/insurance/b2c/content/prod_travel/index1.html" target="_blank" rel="noopener">富邦產險旅平險線上投保<span>出發前 180 天內可投保・本人最晚出發前 1 小時</span></a>
         <p class="ins-note">買好後保單電子檔存手機，紙本帶一份。</p>
-      </div>
-    </section>
-
-    <section class="block" aria-labelledby="shared-title">
-      <h3 class="sec-title" id="shared-title">三人共用清單（即時同步）</h3>
-      <div class="card list-card shared-card">
-        <div class="who-row"><span>我是：</span><div class="who-btns" id="whoBtns"><button type="button" class="who-btn" data-who="Leo">Leo</button><button type="button" class="who-btn" data-who="Faith">Faith</button><button type="button" class="who-btn" data-who="Megan">Megan</button></div><span class="sync-status" id="syncStatus">同步中…</span></div>
-        <div class="progress-row"><b>共同進度</b><div class="progress" role="progressbar" id="sharedBar" aria-label="三人共用清單進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="sharedFill"></span></div><span class="progress-text" id="sharedText">0 / 0</span></div>
-        <ul class="checklist" id="sharedList"></ul>
-        <p class="shared-note">先選你是誰，勾選會顯示名字；三個人勾同一張清單，狀態會即時同步到彼此手機。打包清單則是各自獨立的。</p>
       </div>
     </section>
 
@@ -3543,6 +3547,7 @@ function activateTab(id, opts){
   });
   $$('.tab-panel').forEach(function(p){ p.hidden = p.id !== 'panel-' + id; });
   var hm = document.getElementById('heroMap'); if (hm) hm.classList.toggle('map-off', id !== 'overview' && id !== 'daily');
+  setTimeout(function(){ $$('#panel-' + id + ' .reveal:not(.in)').forEach(function(el){ var r = el.getBoundingClientRect(); if (r.top < window.innerHeight + 240 && r.bottom > -240) el.classList.add('in'); }); }, 60);
   if (opts.hash !== false && location.hash !== '#' + id) {
     try { history.pushState(null, '', '#' + id); } catch(e) { location.hash = id; }
   }
@@ -3571,10 +3576,11 @@ function goTo(id, opts){
     if (el.id === 'emergency') el.focus({preventScroll:true});
   });
 }
-function scrollToTabs(){
+function scrollToTabs(tabId){
   var bar = $('.tabs-bar'), main = $('#main');
   var target = window.innerWidth <= 640 ? main.offsetTop - 10 : main.offsetTop - bar.offsetHeight - 10;
-  if (window.pageYOffset > target) window.scrollTo({top: target, behavior: reduceMotion ? 'auto' : 'smooth'});
+  if ((window.innerWidth <= 640 && tabId !== 'overview') || window.pageYOffset > target)
+    window.scrollTo({top: Math.max(0, target), behavior: reduceMotion ? 'auto' : 'smooth'});
 }
 
 /* ---------- lightbox ---------- */
@@ -3658,7 +3664,7 @@ function bindNav(){
   var tablist = $('#tablist');
   tablist.addEventListener('click', function(e){
     var t = e.target.closest('[role=tab]'); if (!t) return;
-    activateTab(t.dataset.tab); scrollToTabs();
+    activateTab(t.dataset.tab); scrollToTabs(t.dataset.tab);
   });
   tablist.addEventListener('keydown', function(e){
     var tabs = $$('[role=tab]'), i = tabs.indexOf(document.activeElement); if (i < 0) return;
@@ -3679,7 +3685,7 @@ function bindNav(){
     var ht = e.target.closest('[data-htoggle]');
     if (ht) { var hc = ht.closest('.hotel'); setHotelOpen(hc, ht.getAttribute('aria-expanded') !== 'true'); return; }
     var tl = e.target.closest('[data-tablink]');
-    if (tl) { e.preventDefault(); activateTab(tl.dataset.tablink); scrollToTabs(); return; }
+    if (tl) { e.preventDefault(); activateTab(tl.dataset.tablink); scrollToTabs(tl.dataset.tablink); return; }
     var tg = e.target.closest('.card-toggle');
     if (tg) { var card = tg.closest('.card'); setExpanded(card, tg.getAttribute('aria-expanded') !== 'true'); return; }
     var sp = e.target.closest('.spots-toggle');
@@ -3768,7 +3774,7 @@ function renderChecklist(){
   $('#packCats').innerHTML = PACK_CATS.map(function(cat, ci){
     var items = cat.items.map(function(txt, i){
       var id = packId(txt);
-      return '<li data-item="' + id + '"><label for="ck-' + id + '"><input type="checkbox" id="ck-' + id + '" data-ck="' + id + '"' + (st[id] ? ' checked' : '') + '><span>' + esc(txt) + '</span></label><button type="button" class="hide-item" data-hide="' + id + '" aria-label="隱藏此項">×</button></li>';
+      return '<li data-item="' + id + '"><label><input type="checkbox" id="ck-' + id + '" data-ck="' + id + '"' + (st[id] ? ' checked' : '') + '><span>' + esc(txt) + '</span></label><button type="button" class="hide-item" data-hide="' + id + '" aria-label="隱藏此項">×</button></li>';
     }).join('');
     return '<div class="card rem"><h3><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#' + cat.icon + '"/></svg>' + esc(cat.t) + ' <span class="mini-count" data-cat-count="' + ci + '"></span></h3><ul class="checklist">' + items + '</ul></div>';
   }).join('');
@@ -4123,7 +4129,7 @@ function renderShared(){
   $$('#whoBtns .who-btn').forEach(function(b){ b.classList.toggle('on', b.dataset.who === who); });
   $('#sharedList').innerHTML = SHARED_ITEMS.map(function(it){
     var s = sharedState[it[0]] || {};
-    return '<li><label for="sh-' + it[0] + '"><input type="checkbox" id="sh-' + it[0] + '" data-shared="' + it[0] + '"' + (s.done ? ' checked' : '') + '><span>' + esc(it[1]) + (s.done && s.by ? '<span class="shared-by">' + esc(s.by) + ' 已確認</span>' : '') + '</span></label></li>';
+    return '<li><label><input type="checkbox" id="sh-' + it[0] + '" data-shared="' + it[0] + '"' + (s.done ? ' checked' : '') + '><span>' + esc(it[1]) + (s.done && s.by ? '<span class="shared-by">' + esc(s.by) + ' 已確認</span>' : '') + '</span></label></li>';
   }).join('');
   var done = SHARED_ITEMS.filter(function(it){ return sharedState[it[0]] && sharedState[it[0]].done; }).length;
   var pct = Math.round(done / SHARED_ITEMS.length * 100);
@@ -4132,26 +4138,36 @@ function renderShared(){
   $('#sharedText').textContent = done + ' / ' + SHARED_ITEMS.length + '（' + pct + '%）';
   if (window.__onSharedRender) window.__onSharedRender();
 }
-function pullShared(){
-  return fetch(SYNC_URL, {cache:'no-store'}).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){
+function fetchTimeout(url, opts){
+  opts = opts || {};
+  if (!('AbortController' in window)) return fetch(url, opts);
+  var ctl = new AbortController(); opts.signal = ctl.signal;
+  var t = setTimeout(function(){ ctl.abort(); }, 10000);
+  return fetch(url, opts).then(function(r){ clearTimeout(t); return r; }, function(e){ clearTimeout(t); throw e; });
+}
+function pullShared(skipPush){
+  return fetchTimeout(SYNC_URL, {cache:'no-store'}).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){
     var remote = (j && j.data && j.data.items) || {};
     if (mergeShared(remote)) { saveSharedLocal(); renderShared(); }
-    if (sharedDirty) pushShared(); else syncStatus('已同步');
+    if (sharedDirty && !skipPush) pushShared(); else if (!sharedDirty) syncStatus('已同步');
   }).catch(function(){ syncStatus(sharedDirty ? '離線中，有未上傳的勾選' : '離線中，勾選先存在這支手機'); });
 }
-var pushTimer = null;
+var pushTimer = null, pushing = false;
 function pushShared(){
   clearTimeout(pushTimer);
   pushTimer = setTimeout(function(){
+    if (pushing) { pushShared(); return; }
+    pushing = true;
     syncStatus('同步中…');
-    pullShared().then(function(){
-      return fetch(SYNC_URL, {method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify({name:'silkroad-trip-shared-checklist', data:{items: sharedState}})});
+    pullShared(true).then(function(){
+      return fetchTimeout(SYNC_URL, {method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify({name:'silkroad-trip-shared-checklist', data:{items: sharedState}})});
     }).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){
       var remote = (j && j.data && j.data.items) || {};
-      setDirty(false);
+      pushing = false;
+      setDirty(false); clearTimeout(pushTimer);
       mergeShared(remote); saveSharedLocal(); renderShared();
       if (!sharedDirty) syncStatus('已同步'); else pushShared();
-    }).catch(function(){ setDirty(true); syncStatus('離線中，有未上傳的勾選'); });
+    }).catch(function(){ pushing = false; setDirty(true); syncStatus('離線中，有未上傳的勾選'); });
   }, 500);
 }
 function initShared(){
@@ -4299,7 +4315,7 @@ document.addEventListener('visibilitychange', function(){ if (!document.hidden) 
       var defaultState = {
         // 正式部署請設為 null（改用使用者即時時間）；原型鎖定 2026-12-10 以對應需求真實日期
         referenceNow: null,
-        departureISO: '2026-12-20T00:00:00+08:00',
+        departureISO: '2026-12-20T12:00:00+08:00',
         settlementNote: 'Megan 已先墊付 US$933，Leo 與 Faith 記得各轉 US$311 給 Megan。',
         members: [
           {
@@ -4310,7 +4326,7 @@ document.addEventListener('visibilitychange', function(){ if (!document.hidden) 
             remaining: 3660,
             paid: null,
             color: 'lapis',
-            detailNote: 'Leo 尚待付 US$3,660（含土庫曼獨行段）；另記得轉 US$311 給 Megan。'
+            detailNote: 'Leo 尚待付 US$3,660（已含土庫曼獨行段及轉給 Megan 的 US$311）。'
           },
           {
             id: 'faith',
@@ -4320,7 +4336,7 @@ document.addEventListener('visibilitychange', function(){ if (!document.hidden) 
             remaining: 1841,
             paid: null,
             color: 'turquoise',
-            detailNote: 'Faith 尚待付 US$1,841；另記得轉 US$311 給 Megan。'
+            detailNote: 'Faith 尚待付 US$1,841（已含轉給 Megan 的 US$311）。'
           },
           {
             id: 'megan',
@@ -4442,8 +4458,8 @@ document.addEventListener('visibilitychange', function(){ if (!document.hidden) 
       function renderCountdown() {
         var now = getCurrentTime();
         var depart = new Date(state.departureISO);
-        var dayDiff = daysBetween(now, depart);
         var diffMs = depart.getTime() - now.getTime();
+        var dayDiff = diffMs > 0 ? Math.floor(diffMs / 86400000) : daysBetween(now, depart);
 
         var prefixEl = document.getElementById('dash-cd-prefix');
         var daysEl = document.getElementById('dash-cd-days');
@@ -4451,7 +4467,7 @@ document.addEventListener('visibilitychange', function(){ if (!document.hidden) 
         var hmEl = document.getElementById('dash-cd-hm');
         var subnoteEl = document.getElementById('dash-cd-subnote');
 
-        if (dayDiff > 0) {
+        if (diffMs > 0) {
           prefixEl.textContent = '再';
           daysEl.textContent = String(dayDiff);
           unitEl.textContent = '天出發';
@@ -4463,19 +4479,21 @@ document.addEventListener('visibilitychange', function(){ if (!document.hidden) 
           var mm = String(remMinutes).padStart(2, '0');
           hmEl.textContent = hh + ' 時 ' + mm + ' 分';
           subnoteEl.textContent = 'Leo · Faith · Megan';
-        } else if (dayDiff === 0) {
-          prefixEl.textContent = '就是';
-          daysEl.textContent = '今';
-          unitEl.textContent = '天出發';
-          hmEl.textContent = '一路順風';
-          subnoteEl.textContent = '確認護照、美金與 eSIM';
         } else {
           var tripDay = Math.abs(dayDiff) + 1;
-          prefixEl.textContent = '旅程第';
-          daysEl.textContent = String(tripDay);
-          unitEl.textContent = '天';
-          hmEl.textContent = tripDay <= 12 ? '烏茲別克三人行' : '土庫曼獨行中';
-          subnoteEl.textContent = '點下方卡片看每日行程';
+          if (tripDay > 17) {
+            prefixEl.textContent = '旅程';
+            daysEl.textContent = '圓滿';
+            unitEl.textContent = '結束';
+            hmEl.textContent = '歡迎回家';
+            subnoteEl.textContent = 'Leo · Faith · Megan';
+          } else {
+            prefixEl.textContent = '旅程第';
+            daysEl.textContent = String(tripDay);
+            unitEl.textContent = '天';
+            hmEl.textContent = tripDay <= 12 ? '烏茲別克三人行' : '土庫曼獨行中';
+            subnoteEl.textContent = '點下方卡片看每日行程';
+          }
         }
       }
 
@@ -4540,8 +4558,8 @@ document.addEventListener('visibilitychange', function(){ if (!document.hidden) 
         var calloutTextEl = document.getElementById('dash-settlement-text');
 
         titleEl.textContent = totalRemaining > 0
-          ? '三人共還差 ' + formatUSD(totalRemaining) + ' 尾款'
-          : '三人尾款已全部結清';
+          ? '三人各自待付合計 ' + formatUSD(totalRemaining)
+          : '三人待付已全部結清';
 
         stackEl.innerHTML = '';
         listEl.innerHTML = '';
@@ -4729,6 +4747,7 @@ document.addEventListener('visibilitychange', function(){ if (!document.hidden) 
         renderDeadlines();
       }
 
+      document.addEventListener('visibilitychange', function(){ if (!document.hidden) renderCountdown(); });
       function startClock() {
         if (clockTimer) clearInterval(clockTimer);
         clockTimer = setInterval(function () {
@@ -4795,9 +4814,9 @@ document.addEventListener('visibilitychange', function(){ if (!document.hidden) 
       externalChecklist: {done: snap.done, total: snap.total},
       members: [
         {id:'leo',name:'Leo',tag:'含土庫曼',tagType:'neutral',remaining:amt.leo,paid:null,color:'lapis',
-         detailNote:'Leo 尚待付 ' + fmt(amt.leo) + '（含土庫曼獨行段）；另記得轉 US$311 給 Megan。'},
+         detailNote:'Leo 尚待付 ' + fmt(amt.leo) + '（已含土庫曼獨行段及轉給 Megan 的 US$311）。'},
         {id:'faith',name:'Faith',tag:'',tagType:'neutral',remaining:amt.faith,paid:null,color:'turquoise',
-         detailNote:'Faith 尚待付 ' + fmt(amt.faith) + '；另記得轉 US$311 給 Megan。'},
+         detailNote:'Faith 尚待付 ' + fmt(amt.faith) + '（已含轉給 Megan 的 US$311）。'},
         {id:'megan',name:'Megan',tag:'已墊 $933',tagType:'fronted',remaining:amt.megan,paid:null,color:'saffron',
          detailNote:'Megan 尚待付 ' + fmt(amt.megan) + '（已先墊付 US$933，待 Leo 與 Faith 各轉回 US$311）。'}
       ],
@@ -4816,7 +4835,7 @@ document.addEventListener('visibilitychange', function(){ if (!document.hidden) 
   function syncDash(){ window.TripDashboard.update(dashData()); }
   window.TripDashboard.init({
     data: dashData(),
-    onNavigate: function(tabId){ B.activateTab(tabId); B.scrollToTabs(); },
+    onNavigate: function(tabId){ B.activateTab(tabId); B.scrollToTabs(tabId); },
     onToggleDeadline: function(id, done){ var k = DL_MAP[id]; if(k) B.toggleShared(k, done); }
   });
   window.__onSharedRender = syncDash;
