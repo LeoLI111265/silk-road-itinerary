@@ -597,8 +597,13 @@ body.lb-open{overflow:hidden}
 .owner.all{color:var(--turq);background:var(--turq-pale);border-color:rgba(15,107,105,.3)}
 .owner.tm{color:#73561c;background:#f6edd6;border-color:rgba(148,113,47,.35)}
 .pend-list{list-style:none;margin:0;padding:0;font-size:.9rem;line-height:1.65;color:var(--ink-2)}
-.pend-list li{padding:11px 4px 11px 32px;border-bottom:1px solid var(--hair-2);position:relative}
-.pend-list li::before{content:"";position:absolute;left:4px;top:14px;width:15px;height:15px;border:1px solid rgba(58,42,28,.38);border-radius:4px;background:var(--card)}
+.pend-list li{padding:0;border-bottom:1px solid var(--hair-2);position:relative}
+.pend-list label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:11px 4px;border-radius:var(--r-sm);transition:background-color .2s}
+.pend-list label:hover{background:var(--turq-pale)}
+.pend-list input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:2px 0 0;border:1px solid rgba(58,42,28,.4);border-radius:6px;background:var(--card);cursor:pointer;position:relative;transition:background-color .2s,border-color .2s}
+.pend-list input:checked{background:var(--turq);border-color:var(--turq)}
+.pend-list input:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.pend-list li.done .pend-txt{text-decoration:line-through;opacity:.55}
 .pend-list li:last-child{border-bottom:none}
 .pend-group{padding:22px 24px;margin-bottom:18px}
 .pend-group h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:1.1rem;letter-spacing:.06em;margin:0 0 8px;padding-bottom:12px;border-bottom:1px solid var(--hair)}
@@ -3517,20 +3522,34 @@ function renderAll(){
       '</button>';
   }).join('');
 
-  // pending
+  // pending (tappable checkboxes, saved on this device)
+  var pendDone = {};
+  try { pendDone = JSON.parse(localStorage.getItem('pendDone') || '{}'); } catch(e){}
+  function pendId(t){ var h = 0; for (var i = 0; i < t.length; i++) h = ((h << 5) - h + t.charCodeAt(i)) | 0; return 'p' + (h >>> 0).toString(36); }
+  function pendLi(badges, txt){
+    var id = pendId(txt), done = !!pendDone[id];
+    return '<li' + (done ? ' class="done"' : '') + '><label><input type="checkbox" data-pend="' + id + '"' + (done ? ' checked' : '') + '><span class="pend-txt">' + badges + esc(txt) + '</span></label></li>';
+  }
   var html = '', total = 0;
   PENDING.forEach(function(p, pi){
     var items = p.items.map(function(it){
-      if (Array.isArray(it)) return '<li><span class="owner ' + it[0] + '">' + it[1] + '</span>' + esc(it[2]) + '</li>';
-      return '<li><span class="owner ' + p.owner[0] + '">' + p.owner[1] + '</span>' + esc(it) + '</li>';
+      if (Array.isArray(it)) return pendLi('<span class="owner ' + it[0] + '">' + it[1] + '</span>', it[2]);
+      return pendLi('<span class="owner ' + p.owner[0] + '">' + p.owner[1] + '</span>', it);
     });
-    if (p.tmItems) items = items.concat(p.tmItems.map(function(it){ return '<li><span class="owner agency">旅行社</span><span class="owner tm">Leo 段</span>' + esc(it) + '</li>'; }));
+    if (p.tmItems) items = items.concat(p.tmItems.map(function(it){ return pendLi('<span class="owner agency">旅行社</span><span class="owner tm">Leo 段</span>', it); }));
     total += items.length;
     html += '<div class="card pend-group" id="pend-' + pi + '"><h3>' + p.title + (p.sub ? '<span class="owner ' + p.owner[0] + '">' + p.sub + '</span>' : '') + '<span class="cnt">共 ' + items.length + ' 項</span></h3><ul class="pend-list">' + items.join('') + '</ul></div>';
   });
   $('#pendingGroups').innerHTML = html;
   $('#pendJump').innerHTML = PENDING.map(function(p, pi){ return '<button type="button" class="dj-chip" data-goto="pend-' + pi + '">' + esc(p.title) + '</button>'; }).join('');
-  $('#tmPendList').innerHTML = TM_PEND.map(function(t){ return '<li><span class="owner agency">旅行社</span>' + esc(t) + '</li>'; }).join('');
+  $('#tmPendList').innerHTML = TM_PEND.map(function(t){ return pendLi('<span class="owner agency">旅行社</span>', t); }).join('');
+  document.addEventListener('change', function(e){
+    var cb = e.target.closest ? e.target.closest('input[data-pend]') : null;
+    if (!cb) return;
+    if (cb.checked) pendDone[cb.dataset.pend] = 1; else delete pendDone[cb.dataset.pend];
+    try { localStorage.setItem('pendDone', JSON.stringify(pendDone)); } catch(err){}
+    var li = cb.closest('li'); if (li) li.classList.toggle('done', cb.checked);
+  });
 }
 
 /* ================= Tabs & navigation ================= */
