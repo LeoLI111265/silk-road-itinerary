@@ -1028,6 +1028,714 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
   .split th,.split td{padding:10px 8px}
 }
 </style>
+<style id="dash-styles">
+    #dash-root {
+      --dash-bg: #F5F0E6;
+      --dash-surface: #FFFDF9;
+      --dash-surface-soft: #F7F1E5;
+      --dash-border: #E2D7C3;
+      --dash-lapis: #7C4821;
+      --dash-lapis-deep: #693B1A;
+      --dash-turquoise: #1E6B7B;
+      --dash-saffron: #C2883A;
+      --dash-saffron-soft: #FBF4E6;
+      --dash-terracotta: #B5402F;
+      --dash-terracotta-soft: #FCEEEB;
+      --dash-oasis: #246A4D;
+      --dash-oasis-soft: #EBF5F0;
+      --dash-ink: #231F1A;
+      --dash-ink-muted: #5E554B;
+      --dash-ink-subtle: #857A6B;
+      --dash-radius-lg: 18px;
+      --dash-radius-md: 14px;
+      --dash-shadow: 0 2px 10px rgba(124, 72, 33, 0.07);
+
+      background: var(--dash-bg);
+      color: var(--dash-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      padding: 10px 12px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      line-height: 1.4;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #dash-root *, #dash-root *::before, #dash-root *::after {
+      box-sizing: border-box;
+    }
+
+    #dash-root .dash-num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 1. Hero Countdown Card */
+    #dash-root .dash-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--dash-radius-lg);
+      background: linear-gradient(135deg, var(--dash-lapis) 0%, var(--dash-lapis-deep) 100%);
+      color: #FAF6EE;
+      padding: 13px 15px 12px;
+      box-shadow: 0 6px 18px rgba(105, 59, 26, 0.22);
+    }
+
+    #dash-root .dash-hero-pattern {
+      position: absolute;
+      right: -18px;
+      top: -16px;
+      width: 142px;
+      height: 142px;
+      opacity: 0.085;
+      pointer-events: none;
+    }
+
+    #dash-root .dash-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    #dash-root .dash-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: #F6E6D4;
+      font-weight: 500;
+    }
+
+    #dash-root .dash-eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #F4D29C;
+      flex-shrink: 0;
+    }
+
+    #dash-root .dash-date-pill {
+      font-size: 11px;
+      color: #F4DFBC;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(244, 210, 156, 0.35);
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+
+    #dash-root .dash-hero-main {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 10px;
+    }
+
+    #dash-root .dash-countdown-lead {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    #dash-root .dash-countdown-prefix {
+      font-size: 14px;
+      color: #F6E6D4;
+      font-weight: 500;
+    }
+
+    #dash-root .dash-countdown-days {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 0.95;
+      color: #FFFDF8;
+      letter-spacing: -0.02em;
+    }
+
+    #dash-root .dash-countdown-unit {
+      font-size: 15px;
+      font-weight: 600;
+      color: #F4D29C;
+    }
+
+    #dash-root .dash-clock-box {
+      text-align: right;
+    }
+
+    #dash-root .dash-clock-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: #F5E6CC;
+      letter-spacing: 0.02em;
+    }
+
+    #dash-root .dash-clock-note {
+      font-size: 10.5px;
+      color: #E8CBA8;
+      margin-top: 1px;
+    }
+
+    #dash-root .dash-route-bar {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    #dash-root .dash-route-chip {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFF8EE;
+      border-radius: 9px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      text-align: left;
+    }
+
+    #dash-root .dash-route-chip:active {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    #dash-root .dash-route-chip-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #dash-root .dash-route-dot-uz {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #9CC5CC;
+      flex-shrink: 0;
+    }
+
+    #dash-root .dash-route-dot-tm {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #F4D29C;
+      flex-shrink: 0;
+    }
+
+    #dash-root .dash-route-dates {
+      font-size: 10px;
+      color: #F0D9B8;
+      white-space: nowrap;
+    }
+
+    /* 2. Bento Row (Checklist + Next Deadline) */
+    #dash-root .dash-bento {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    #dash-root .dash-card {
+      background: var(--dash-surface);
+      border: 1px solid var(--dash-border);
+      border-radius: var(--dash-radius-md);
+      box-shadow: var(--dash-shadow);
+      padding: 11px 12px;
+    }
+
+    #dash-root .dash-card-btn {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    #dash-root .dash-card-btn:active {
+      transform: scale(0.99);
+      border-color: var(--dash-turquoise);
+    }
+
+    #dash-root .dash-mini-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 7px;
+    }
+
+    #dash-root .dash-mini-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--dash-ink-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    #dash-root .dash-link-inline {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--dash-turquoise);
+      display: inline-flex;
+      align-items: center;
+      gap: 1px;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    #dash-root .dash-ring-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    #dash-root .dash-ring-svg {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+
+    #dash-root .dash-ring-track {
+      fill: none;
+      stroke: var(--dash-surface-soft);
+      stroke-width: 5.5;
+    }
+
+    #dash-root .dash-ring-fill {
+      fill: none;
+      stroke: var(--dash-turquoise);
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+      transition: stroke-dashoffset 0.35s ease, stroke 0.25s ease;
+    }
+
+    #dash-root .dash-ring-fill.is-done {
+      stroke: var(--dash-oasis);
+    }
+
+    #dash-root .dash-ring-pct {
+      font-size: 12px;
+      font-weight: 700;
+      fill: var(--dash-lapis);
+    }
+
+    #dash-root .dash-mini-stat-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--dash-ink);
+      line-height: 1.25;
+      margin-bottom: 2px;
+    }
+
+    #dash-root .dash-mini-stat-sub {
+      font-size: 11px;
+      color: var(--dash-ink-muted);
+      line-height: 1.3;
+    }
+
+    /* Next deadline mini card */
+    #dash-root .dash-next-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    #dash-root .dash-next-badge.is-overdue,
+    #dash-root .dash-next-badge.is-critical {
+      background: var(--dash-terracotta);
+      color: #FFFDF9;
+    }
+
+    #dash-root .dash-next-badge.is-soon {
+      background: var(--dash-saffron-soft);
+      color: #9A6620;
+      border: 1px solid rgba(194, 136, 58, 0.45);
+    }
+
+    #dash-root .dash-next-badge.is-upcoming {
+      background: #EDF3F7;
+      color: var(--dash-lapis);
+    }
+
+    #dash-root .dash-next-badge.is-done {
+      background: var(--dash-oasis-soft);
+      color: var(--dash-oasis);
+    }
+
+    /* 3. Balance Card */
+    #dash-root .dash-card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    #dash-root .dash-card-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--dash-ink);
+      letter-spacing: -0.01em;
+    }
+
+    #dash-root .dash-stack-bar {
+      height: 9px;
+      width: 100%;
+      border-radius: 999px;
+      background: var(--dash-surface-soft);
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+      margin-bottom: 9px;
+    }
+
+    #dash-root .dash-stack-seg {
+      height: 100%;
+      transition: width 0.35s ease;
+    }
+
+    #dash-root .dash-stack-seg.is-lapis { background: var(--dash-lapis); }
+    #dash-root .dash-stack-seg.is-turquoise { background: var(--dash-turquoise); }
+    #dash-root .dash-stack-seg.is-saffron { background: var(--dash-saffron); }
+
+    #dash-root .dash-member-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    #dash-root .dash-member-row {
+      border: 0;
+      background: transparent;
+      padding: 2px 0;
+      width: 100%;
+      font-family: inherit;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 104px 1fr 78px;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      border-radius: 7px;
+      transition: background 0.14s ease;
+    }
+
+    #dash-root .dash-member-row:active,
+    #dash-root .dash-member-row.is-selected {
+      background: #F4EFE4;
+    }
+
+    #dash-root .dash-member-id {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    #dash-root .dash-swatch {
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    #dash-root .dash-swatch.is-lapis { background: var(--dash-lapis); }
+    #dash-root .dash-swatch.is-turquoise { background: var(--dash-turquoise); }
+    #dash-root .dash-swatch.is-saffron { background: var(--dash-saffron); }
+
+    #dash-root .dash-member-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--dash-ink);
+      white-space: nowrap;
+    }
+
+    #dash-root .dash-member-tag {
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--dash-surface-soft);
+      color: var(--dash-ink-muted);
+      white-space: nowrap;
+    }
+
+    #dash-root .dash-member-tag.is-fronted {
+      background: #E6F2F4;
+      color: var(--dash-turquoise);
+      font-weight: 600;
+    }
+
+    #dash-root .dash-mini-meter {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #dash-root .dash-meter-track {
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--dash-surface-soft);
+      overflow: hidden;
+    }
+
+    #dash-root .dash-meter-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    #dash-root .dash-meter-fill.is-lapis { background: var(--dash-lapis); }
+    #dash-root .dash-meter-fill.is-turquoise { background: var(--dash-turquoise); }
+    #dash-root .dash-meter-fill.is-saffron { background: var(--dash-saffron); }
+
+    #dash-root .dash-meter-pct {
+      font-size: 10.5px;
+      color: var(--dash-ink-subtle);
+      width: 26px;
+      text-align: right;
+    }
+
+    #dash-root .dash-member-amt {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--dash-ink);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    #dash-root .dash-callout {
+      background: var(--dash-surface-soft);
+      border-left: 3px solid var(--dash-saffron);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 11.5px;
+      color: #464E58;
+      line-height: 1.42;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    #dash-root .dash-callout svg {
+      width: 14px;
+      height: 14px;
+      stroke: #9A6620;
+      fill: none;
+      stroke-width: 1.8;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* 4. Deadlines Timeline Card */
+    #dash-root .dash-deadline-summary {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--dash-ink-muted);
+    }
+
+    #dash-root .dash-deadline-summary.is-alert {
+      color: var(--dash-terracotta);
+    }
+
+    #dash-root .dash-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    #dash-root .dash-dl-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid #EDE5D7;
+      background: #FCF9F2;
+      transition: background 0.15s ease, border-color 0.15s ease, opacity 0.2s ease;
+    }
+
+    #dash-root .dash-dl-item.is-overdue {
+      background: var(--dash-terracotta-soft);
+      border-color: rgba(184, 74, 57, 0.35);
+      border-left: 3px solid var(--dash-terracotta);
+    }
+
+    #dash-root .dash-dl-item.is-critical {
+      background: #FFF7F4;
+      border-color: rgba(184, 74, 57, 0.28);
+    }
+
+    #dash-root .dash-dl-item.is-done {
+      opacity: 0.62;
+      background: #F6F3EC;
+      border-color: #E8E1D3;
+    }
+
+    #dash-root .dash-check-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.6px solid #BFB5A2;
+      background: var(--dash-surface);
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    #dash-root .dash-check-btn.is-checked {
+      background: var(--dash-oasis);
+      border-color: var(--dash-oasis);
+    }
+
+    #dash-root .dash-check-btn svg {
+      width: 11px;
+      height: 11px;
+      stroke: #FFFDF9;
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0;
+      transform: scale(0.7);
+      transition: all 0.15s ease;
+    }
+
+    #dash-root .dash-check-btn.is-checked svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    #dash-root .dash-dl-body {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    #dash-root .dash-dl-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--dash-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #dash-root .dash-dl-item.is-done .dash-dl-title {
+      text-decoration: line-through;
+      color: var(--dash-ink-muted);
+    }
+
+    #dash-root .dash-dl-meta {
+      font-size: 10.5px;
+      color: var(--dash-ink-subtle);
+      margin-top: 1px;
+    }
+
+    #dash-root .dash-dl-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    #dash-root .dash-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    #dash-root .dash-pill.is-overdue,
+    #dash-root .dash-pill.is-critical {
+      background: var(--dash-terracotta);
+      color: #FFFDF9;
+    }
+
+    #dash-root .dash-pill.is-soon {
+      background: var(--dash-saffron-soft);
+      color: #9A6620;
+      border: 1px solid rgba(194, 136, 58, 0.45);
+    }
+
+    #dash-root .dash-pill.is-upcoming {
+      background: #EDF3F7;
+      color: var(--dash-lapis);
+    }
+
+    #dash-root .dash-pill.is-flexible {
+      background: var(--dash-surface-soft);
+      color: var(--dash-ink-muted);
+      font-weight: 600;
+    }
+
+    #dash-root .dash-pill.is-done {
+      background: var(--dash-oasis-soft);
+      color: var(--dash-oasis);
+    }
+
+    #dash-root .dash-go-btn {
+      border: 0;
+      background: transparent;
+      color: var(--dash-turquoise);
+      font-size: 11px;
+      font-weight: 600;
+      font-family: inherit;
+      padding: 2px 3px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    #dash-root .dash-ico {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #dash-root * {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -1351,6 +2059,119 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
 
   <!-- ================= 1. Overview ================= -->
   <section class="tab-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+    <section id="dash-root" aria-label="中亞行程出發儀表板">
+          <!-- 1. Hero 出發倒數 -->
+          <article class="dash-hero">
+            <svg class="dash-hero-pattern" viewBox="0 0 160 160" aria-hidden="true">
+              <g fill="none" stroke="#FAF6EE" stroke-width="1.2">
+                <polygon points="80,8 100,60 152,80 100,100 80,152 60,100 8,80 60,60" />
+                <polygon points="80,24 94,66 136,80 94,94 80,136 66,94 24,80 66,66" />
+                <rect x="44" y="44" width="72" height="72" transform="rotate(45 80 80)" />
+                <circle cx="80" cy="80" r="56" stroke-dasharray="3 4" />
+                <circle cx="80" cy="80" r="22" />
+              </g>
+            </svg>
+
+            <div class="dash-hero-top">
+              <span class="dash-eyebrow">
+                <span class="dash-eyebrow-dot"></span>
+                <span id="dash-hero-eyebrow">中亞絲路行前儀表板</span>
+              </span>
+              <span class="dash-date-pill dash-num" id="dash-hero-date-pill">2026/12/20 出發</span>
+            </div>
+
+            <div class="dash-hero-main">
+              <div class="dash-countdown-lead">
+                <span class="dash-countdown-prefix" id="dash-cd-prefix">再</span>
+                <span class="dash-countdown-days dash-num" id="dash-cd-days">10</span>
+                <span class="dash-countdown-unit" id="dash-cd-unit">天出發</span>
+              </div>
+              <div class="dash-clock-box">
+                <div class="dash-clock-sub dash-num" id="dash-cd-hm">09 時 18 分</div>
+                <div class="dash-clock-note" id="dash-cd-subnote">Leo · Faith · Megan</div>
+              </div>
+            </div>
+
+            <div class="dash-route-bar">
+              <button type="button" class="dash-route-chip" data-dash-nav="daily">
+                <span class="dash-route-chip-tag">
+                  <span class="dash-route-dot-uz"></span>烏茲別克三人
+                </span>
+                <span class="dash-route-dates dash-num">12/20–31 ›</span>
+              </button>
+              <button type="button" class="dash-route-chip" data-dash-nav="turkmen">
+                <span class="dash-route-chip-tag">
+                  <span class="dash-route-dot-tm"></span>土庫曼獨行
+                </span>
+                <span class="dash-route-dates dash-num">1/1–5 ›</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 2. 雙欄快覽：清單進度 ＋ 最近期限 -->
+          <div class="dash-bento">
+            <!-- 左：出發前清單進度 -->
+            <button type="button" class="dash-card dash-card-btn" data-dash-nav="pending" aria-label="前往確認分頁查看出發前清單">
+              <div class="dash-mini-head">
+                <span class="dash-mini-label">
+                  <svg class="dash-ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                  確認清單
+                </span>
+                <span class="dash-link-inline">去確認 ›</span>
+              </div>
+              <div class="dash-ring-wrap">
+                <svg class="dash-ring-svg" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle class="dash-ring-track" cx="32" cy="32" r="25"></circle>
+                  <circle class="dash-ring-fill" id="dash-ring-fill" cx="32" cy="32" r="25" stroke-dasharray="157.08" stroke-dashoffset="157.08"></circle>
+                  <text class="dash-ring-pct dash-num" id="dash-ring-pct" x="32" y="36" text-anchor="middle">0%</text>
+                </svg>
+                <div>
+                  <div class="dash-mini-stat-title dash-num" id="dash-check-headline">還差 4 項</div>
+                  <div class="dash-mini-stat-sub" id="dash-check-sub">三人同步勾選</div>
+                </div>
+              </div>
+            </button>
+
+            <!-- 右：最近關鍵期限 -->
+            <button type="button" class="dash-card dash-card-btn" id="dash-next-card" aria-label="檢視最近一筆關鍵期限">
+              <div class="dash-mini-head">
+                <span class="dash-mini-label">
+                  <svg class="dash-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  最急期限
+                </span>
+                <span class="dash-link-inline" id="dash-next-action">去處理 ›</span>
+              </div>
+              <div class="dash-next-badge is-soon dash-num" id="dash-next-badge">剩 7 天</div>
+              <div class="dash-mini-stat-title" id="dash-next-title">12/17 前換美金</div>
+              <div class="dash-mini-stat-sub" id="dash-next-sub">接著 12/19 上海住宿</div>
+            </button>
+          </div>
+
+          <!-- 3. 三人尾款量化進度 -->
+          <article class="dash-card" aria-label="三人尾款狀態">
+            <div class="dash-card-head">
+              <h2 class="dash-card-title dash-num" id="dash-balance-title">三人共還差 US$7,031 尾款</h2>
+              <button type="button" class="dash-link-inline" data-dash-nav="costs">看明細 ›</button>
+            </div>
+
+            <div class="dash-stack-bar" id="dash-stack-bar" role="img" aria-label="三人未付尾款占比條"></div>
+            <div class="dash-member-list" id="dash-member-list"></div>
+
+            <div class="dash-callout" id="dash-settlement-callout">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              <span id="dash-settlement-text">Megan 已先墊付 US$933，Leo 與 Faith 記得各轉 US$311 給 Megan。</span>
+            </div>
+          </article>
+
+          <!-- 4. 近期關鍵期限時間軸 -->
+          <article class="dash-card" id="dash-deadlines-card" aria-label="近期關鍵期限">
+            <div class="dash-card-head">
+              <h2 class="dash-card-title" id="dash-dl-title">這 4 件事出發前要搞定</h2>
+              <span class="dash-deadline-summary" id="dash-dl-summary">2 項有死線</span>
+            </div>
+            <div class="dash-timeline" id="dash-timeline"></div>
+          </article>
+        </section>
     <div class="panel-head">
       <span class="medallion" aria-hidden="true"><svg viewBox="0 0 120 100"><use href="#i-mosque"/></svg></span>
       <div><h2>行程總表</h2><p>2026/12/20 – 2027/01/01 ・ 三人主行程（Leo 1/1 起的後段行程見最後一頁）</p></div>
@@ -3309,6 +4130,7 @@ function renderShared(){
   $('#sharedFill').style.width = pct + '%';
   $('#sharedBar').setAttribute('aria-valuenow', pct);
   $('#sharedText').textContent = done + ' / ' + SHARED_ITEMS.length + '（' + pct + '%）';
+  if (window.__onSharedRender) window.__onSharedRender();
 }
 function pullShared(){
   return fetch(SYNC_URL, {cache:'no-store'}).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){
@@ -3356,6 +4178,22 @@ function initShared(){
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) pullShared(); });
   window.addEventListener('online', pullShared);
 }
+/* 儀表板橋接（總表頂部儀表板讀寫既有清單與切頁） */
+window.__dashBridge = {
+  activateTab: activateTab,
+  scrollToTabs: scrollToTabs,
+  sharedSnapshot: function(){
+    var done = SHARED_ITEMS.filter(function(it){ return sharedState[it[0]] && sharedState[it[0]].done; }).length;
+    var map = {}; SHARED_ITEMS.forEach(function(it){ map[it[0]] = !!(sharedState[it[0]] && sharedState[it[0]].done); });
+    return {done: done, total: SHARED_ITEMS.length, map: map};
+  },
+  toggleShared: function(key, done){
+    var who=''; try{ who=localStorage.getItem('silkroad-who')||''; }catch(e){}
+    var maxTs=0; Object.keys(sharedState).forEach(function(k){ if((sharedState[k].ts||0)>maxTs) maxTs=sharedState[k].ts; });
+    sharedState[key] = {done:done, by:who||'未具名', ts:Math.max(Date.now(), maxTs+1)};
+    setDirty(true); saveSharedLocal(); renderShared(); pushShared();
+  }
+};
 function initPolish(){
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   $$('.route-map path').forEach(function(p){
@@ -3449,6 +4287,540 @@ function initPolish(){
 initPolish();
 tick(); setInterval(tick, 15000);
 document.addEventListener('visibilitychange', function(){ if (!document.hidden) tick(); });
+})();
+</script>
+<script id="dash-script">
+    (function () {
+      'use strict';
+
+      var RING_CIRCUMFERENCE = 2 * Math.PI * 25; // 157.08
+      var DAY_MS = 24 * 60 * 60 * 1000;
+
+      var defaultState = {
+        // 正式部署請設為 null（改用使用者即時時間）；原型鎖定 2026-12-10 以對應需求真實日期
+        referenceNow: null,
+        departureISO: '2026-12-20T00:00:00+08:00',
+        settlementNote: 'Megan 已先墊付 US$933，Leo 與 Faith 記得各轉 US$311 給 Megan。',
+        members: [
+          {
+            id: 'leo',
+            name: 'Leo',
+            tag: '含土庫曼',
+            tagType: 'neutral',
+            remaining: 3660,
+            paid: null,
+            color: 'lapis',
+            detailNote: 'Leo 尚待付 US$3,660（含土庫曼獨行段）；另記得轉 US$311 給 Megan。'
+          },
+          {
+            id: 'faith',
+            name: 'Faith',
+            tag: '',
+            tagType: 'neutral',
+            remaining: 1841,
+            paid: null,
+            color: 'turquoise',
+            detailNote: 'Faith 尚待付 US$1,841；另記得轉 US$311 給 Megan。'
+          },
+          {
+            id: 'megan',
+            name: 'Megan',
+            tag: '已墊 $933',
+            tagType: 'fronted',
+            remaining: 1530,
+            paid: null,
+            color: 'saffron',
+            detailNote: 'Megan 尚待付 US$1,530（已先墊付 US$933，待 Leo 與 Faith 各轉回 US$311）。'
+          }
+        ],
+        deadlines: [
+          {
+            id: 'fx-usd',
+            title: '換匯（美元現金）',
+            shortTitle: '12/17 前換美金',
+            dueDate: '2026-12-17',
+            dueLabel: '12/17 前',
+            done: false,
+            targetTab: 'tools',
+            actionLabel: '匯率'
+          },
+          {
+            id: 'sh-hotel',
+            title: '上海住宿付款與入住名單確認',
+            shortTitle: '12/19 上海住宿確認',
+            dueDate: '2026-12-19',
+            dueLabel: '12/19 前',
+            done: false,
+            targetTab: 'pending',
+            actionLabel: '確認'
+          },
+          {
+            id: 'insurance',
+            title: '旅遊保險確認',
+            shortTitle: '旅遊保險確認',
+            dueDate: null,
+            dueLabel: '出發前',
+            done: false,
+            targetTab: 'pending',
+            actionLabel: '確認'
+          },
+          {
+            id: 'esim',
+            title: 'eSIM 購買安裝',
+            shortTitle: 'eSIM 購買安裝',
+            dueDate: null,
+            dueLabel: '出發前',
+            done: false,
+            targetTab: 'tools',
+            actionLabel: '工具'
+          }
+        ],
+        // 若串接現有「確認」分頁完整總數，可傳入 { done, total }；為 null 時直接與 deadlines 同步
+        externalChecklist: null
+      };
+
+      var state = cloneData(defaultState);
+      var selectedMemberId = null;
+      var callbacks = {
+        onNavigate: function () {},
+        onToggleDeadline: function () {}
+      };
+      var clockTimer = null;
+      var clockOffsetMs = 0;
+
+      function cloneData(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function formatUSD(amount) {
+        return 'US$' + Math.round(amount).toLocaleString('en-US');
+      }
+
+      function getCurrentTime() {
+        if (!state.referenceNow) {
+          return new Date();
+        }
+        return new Date(new Date(state.referenceNow).getTime() + clockOffsetMs);
+      }
+
+      function getStartOfDay(date) {
+        return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      }
+
+      function parseLocalDate(isoDate) {
+        var parts = isoDate.split('-');
+        return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      }
+
+      function daysBetween(fromDate, toDate) {
+        return Math.round((getStartOfDay(toDate) - getStartOfDay(fromDate)) / DAY_MS);
+      }
+
+      function classifyDeadline(item, now) {
+        if (item.done) {
+          return { level: 'done', label: '已完成', sortScore: 900, diffDays: null };
+        }
+        if (!item.dueDate) {
+          return { level: 'flexible', label: item.id === 'insurance' ? '待確認' : '待辦理', sortScore: 500, diffDays: null };
+        }
+        var diff = daysBetween(now, parseLocalDate(item.dueDate));
+        if (diff < 0) {
+          return { level: 'overdue', label: '已逾期 ' + Math.abs(diff) + ' 天', sortScore: -100 + diff, diffDays: diff };
+        }
+        if (diff === 0) {
+          return { level: 'critical', label: '今天到期', sortScore: 0, diffDays: 0 };
+        }
+        if (diff <= 3) {
+          return { level: 'critical', label: '剩 ' + diff + ' 天', sortScore: diff, diffDays: diff };
+        }
+        if (diff <= 7) {
+          return { level: 'soon', label: '剩 ' + diff + ' 天', sortScore: 10 + diff, diffDays: diff };
+        }
+        return { level: 'upcoming', label: '剩 ' + diff + ' 天', sortScore: 100 + diff, diffDays: diff };
+      }
+
+      function renderCountdown() {
+        var now = getCurrentTime();
+        var depart = new Date(state.departureISO);
+        var dayDiff = daysBetween(now, depart);
+        var diffMs = depart.getTime() - now.getTime();
+
+        var prefixEl = document.getElementById('dash-cd-prefix');
+        var daysEl = document.getElementById('dash-cd-days');
+        var unitEl = document.getElementById('dash-cd-unit');
+        var hmEl = document.getElementById('dash-cd-hm');
+        var subnoteEl = document.getElementById('dash-cd-subnote');
+
+        if (dayDiff > 0) {
+          prefixEl.textContent = '再';
+          daysEl.textContent = String(dayDiff);
+          unitEl.textContent = '天出發';
+
+          var totalMinutes = Math.max(0, Math.floor(diffMs / 60000));
+          var remHours = Math.floor((totalMinutes % (24 * 60)) / 60);
+          var remMinutes = totalMinutes % 60;
+          var hh = String(remHours).padStart(2, '0');
+          var mm = String(remMinutes).padStart(2, '0');
+          hmEl.textContent = hh + ' 時 ' + mm + ' 分';
+          subnoteEl.textContent = 'Leo · Faith · Megan';
+        } else if (dayDiff === 0) {
+          prefixEl.textContent = '就是';
+          daysEl.textContent = '今';
+          unitEl.textContent = '天出發';
+          hmEl.textContent = '一路順風';
+          subnoteEl.textContent = '確認護照、美金與 eSIM';
+        } else {
+          var tripDay = Math.abs(dayDiff) + 1;
+          prefixEl.textContent = '旅程第';
+          daysEl.textContent = String(tripDay);
+          unitEl.textContent = '天';
+          hmEl.textContent = tripDay <= 12 ? '烏茲別克三人行' : '土庫曼獨行中';
+          subnoteEl.textContent = '點下方卡片看每日行程';
+        }
+      }
+
+      function renderChecklistAndNext() {
+        var now = getCurrentTime();
+        var total = state.externalChecklist ? state.externalChecklist.total : state.deadlines.length;
+        var done = state.externalChecklist
+          ? state.externalChecklist.done
+          : state.deadlines.filter(function (d) { return d.done; }).length;
+        var remaining = Math.max(0, total - done);
+        var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+        var ringEl = document.getElementById('dash-ring-fill');
+        var pctEl = document.getElementById('dash-ring-pct');
+        var headEl = document.getElementById('dash-check-headline');
+        var subEl = document.getElementById('dash-check-sub');
+
+        ringEl.style.strokeDashoffset = String((RING_CIRCUMFERENCE * (1 - pct / 100)).toFixed(2));
+        ringEl.classList.toggle('is-done', remaining === 0 && total > 0);
+        pctEl.textContent = pct + '%';
+        headEl.textContent = remaining === 0 ? '全部搞定了' : '還差 ' + remaining + ' 項';
+        subEl.textContent = done + '/' + total + ' · 三人同步';
+
+        // Next urgent deadline
+        var enriched = state.deadlines.map(function (item, idx) {
+          return { item: item, meta: classifyDeadline(item, now), idx: idx };
+        });
+        var pending = enriched
+          .filter(function (x) { return !x.item.done; })
+          .sort(function (a, b) { return a.meta.sortScore - b.meta.sortScore || a.idx - b.idx; });
+
+        var nextCard = document.getElementById('dash-next-card');
+        var badgeEl = document.getElementById('dash-next-badge');
+        var titleEl = document.getElementById('dash-next-title');
+        var nextSubEl = document.getElementById('dash-next-sub');
+        var actionEl = document.getElementById('dash-next-action');
+
+        if (pending.length === 0) {
+          badgeEl.className = 'dash-next-badge is-done';
+          badgeEl.textContent = '全數完成';
+          titleEl.textContent = '關鍵期限都妥當';
+          nextSubEl.textContent = '安心準備打包出發';
+          actionEl.textContent = '看清單 ›';
+          nextCard.setAttribute('data-dash-nav', 'pending');
+        } else {
+          var first = pending[0];
+          var second = pending[1];
+          badgeEl.className = 'dash-next-badge is-' + (first.meta.level === 'flexible' ? 'upcoming' : first.meta.level) + ' dash-num';
+          badgeEl.textContent = first.meta.label;
+          titleEl.textContent = first.item.shortTitle;
+          nextSubEl.textContent = second ? ('接著：' + second.item.shortTitle) : '這是最後一項待辦';
+          actionEl.textContent = '去' + first.item.actionLabel + ' ›';
+          nextCard.setAttribute('data-dash-nav', first.item.targetTab);
+        }
+      }
+
+      function renderBalances() {
+        var totalRemaining = state.members.reduce(function (sum, m) { return sum + m.remaining; }, 0);
+        var titleEl = document.getElementById('dash-balance-title');
+        var stackEl = document.getElementById('dash-stack-bar');
+        var listEl = document.getElementById('dash-member-list');
+        var calloutTextEl = document.getElementById('dash-settlement-text');
+
+        titleEl.textContent = totalRemaining > 0
+          ? '三人共還差 ' + formatUSD(totalRemaining) + ' 尾款'
+          : '三人尾款已全部結清';
+
+        stackEl.innerHTML = '';
+        listEl.innerHTML = '';
+
+        var rawPcts = state.members.map(function (m) {
+          return totalRemaining > 0 ? (m.remaining / totalRemaining) * 100 : 0;
+        });
+        // 整數百分比配平至 100%
+        var roundedPcts = rawPcts.map(function (p) { return Math.round(p); });
+        if (totalRemaining > 0) {
+          var sumPct = roundedPcts.reduce(function (a, b) { return a + b; }, 0);
+          if (sumPct !== 100) {
+            roundedPcts[0] += (100 - sumPct);
+          }
+        }
+
+        state.members.forEach(function (member, idx) {
+          var sharePct = roundedPcts[idx];
+
+          // 堆疊占比條
+          var seg = document.createElement('div');
+          seg.className = 'dash-stack-seg is-' + member.color;
+          seg.style.width = (totalRemaining > 0 ? rawPcts[idx] : 0).toFixed(2) + '%';
+          seg.title = member.name + ' ' + sharePct + '%';
+          stackEl.appendChild(seg);
+
+          // 若未來 Muse 傳入 paid，則個人進度條自動顯示已付百分比；否則顯示待付占比
+          var hasPaid = typeof member.paid === 'number' && member.paid >= 0;
+          var barPct = hasPaid
+            ? Math.round((member.paid / Math.max(1, member.paid + member.remaining)) * 100)
+            : sharePct;
+
+          var row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'dash-member-row' + (selectedMemberId === member.id ? ' is-selected' : '');
+          row.setAttribute('data-member-id', member.id);
+
+          var tagHtml = member.tag
+            ? '<span class="dash-member-tag' + (member.tagType === 'fronted' ? ' is-fronted' : '') + '">' + member.tag + '</span>'
+            : '';
+
+          row.innerHTML =
+            '<span class="dash-member-id">' +
+              '<span class="dash-swatch is-' + member.color + '"></span>' +
+              '<span class="dash-member-name">' + member.name + '</span>' +
+              tagHtml +
+            '</span>' +
+            '<span class="dash-mini-meter">' +
+              '<span class="dash-meter-track">' +
+                '<span class="dash-meter-fill is-' + member.color + '" style="width:' + barPct + '%"></span>' +
+              '</span>' +
+              '<span class="dash-meter-pct dash-num">' + barPct + '%</span>' +
+            '</span>' +
+            '<span class="dash-member-amt dash-num">' + formatUSD(member.remaining) + '</span>';
+
+          row.addEventListener('click', function () {
+            selectedMemberId = selectedMemberId === member.id ? null : member.id;
+            renderBalances();
+          });
+
+          listEl.appendChild(row);
+        });
+
+        var selectedMember = state.members.filter(function (m) { return m.id === selectedMemberId; })[0];
+        calloutTextEl.textContent = selectedMember ? selectedMember.detailNote : state.settlementNote;
+      }
+
+      function renderDeadlines() {
+        var now = getCurrentTime();
+        var timelineEl = document.getElementById('dash-timeline');
+        var titleEl = document.getElementById('dash-dl-title');
+        var summaryEl = document.getElementById('dash-dl-summary');
+
+        var enriched = state.deadlines.map(function (item, idx) {
+          return { item: item, meta: classifyDeadline(item, now), idx: idx };
+        });
+
+        // 逾期自動置頂，其餘依急迫度與完成狀態排序
+        enriched.sort(function (a, b) {
+          return a.meta.sortScore - b.meta.sortScore || a.idx - b.idx;
+        });
+
+        var overdueCount = enriched.filter(function (x) { return x.meta.level === 'overdue'; }).length;
+        var pendingCount = enriched.filter(function (x) { return !x.item.done; }).length;
+        var datedPendingCount = enriched.filter(function (x) { return !x.item.done && x.item.dueDate; }).length;
+
+        if (overdueCount > 0) {
+          titleEl.textContent = '有 ' + overdueCount + ' 件事過期了，先處理';
+          summaryEl.textContent = '逾期置頂提醒';
+          summaryEl.className = 'dash-deadline-summary is-alert';
+        } else if (pendingCount === 0) {
+          titleEl.textContent = '出發前關鍵項目都完成了';
+          summaryEl.textContent = '4/4 已就緒';
+          summaryEl.className = 'dash-deadline-summary';
+        } else {
+          titleEl.textContent = '這 ' + pendingCount + ' 件事出發前要搞定';
+          summaryEl.textContent = datedPendingCount > 0 ? (datedPendingCount + ' 項有死線') : '皆無硬性日';
+          summaryEl.className = 'dash-deadline-summary';
+        }
+
+        timelineEl.innerHTML = '';
+
+        enriched.forEach(function (entry) {
+          var item = entry.item;
+          var meta = entry.meta;
+
+          var row = document.createElement('div');
+          row.className = 'dash-dl-item is-' + meta.level;
+
+          var checkBtn = document.createElement('button');
+          checkBtn.type = 'button';
+          checkBtn.className = 'dash-check-btn' + (item.done ? ' is-checked' : '');
+          checkBtn.setAttribute('aria-pressed', String(item.done));
+          checkBtn.setAttribute('aria-label', (item.done ? '取消完成：' : '標記完成：') + item.title);
+          checkBtn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg>';
+          checkBtn.addEventListener('click', function () {
+            toggleDeadline(item.id);
+          });
+
+          var body = document.createElement('div');
+          body.className = 'dash-dl-body';
+          body.innerHTML =
+            '<div class="dash-dl-title">' + item.title + '</div>' +
+            '<div class="dash-dl-meta dash-num">' + item.dueLabel + '</div>';
+          body.addEventListener('click', function () {
+            toggleDeadline(item.id);
+          });
+
+          var right = document.createElement('div');
+          right.className = 'dash-dl-right';
+
+          var pill = document.createElement('span');
+          pill.className = 'dash-pill is-' + meta.level + ' dash-num';
+          pill.textContent = meta.label;
+          right.appendChild(pill);
+
+          var goBtn = document.createElement('button');
+          goBtn.type = 'button';
+          goBtn.className = 'dash-go-btn';
+          goBtn.textContent = item.actionLabel + ' ›';
+          goBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            callbacks.onNavigate(item.targetTab, item);
+          });
+          right.appendChild(goBtn);
+
+          row.appendChild(checkBtn);
+          row.appendChild(body);
+          row.appendChild(right);
+          timelineEl.appendChild(row);
+        });
+      }
+
+      function toggleDeadline(id) {
+        var target = null;
+        state.deadlines.forEach(function (d) {
+          if (d.id === id) {
+            d.done = !d.done;
+            target = d;
+          }
+        });
+        if (target) {
+          callbacks.onToggleDeadline(target.id, target.done);
+          renderAll();
+        }
+      }
+
+      function bindNavigation() {
+        var root = document.getElementById('dash-root');
+        if (!root) return;
+        root.addEventListener('click', function (e) {
+          var navEl = e.target.closest('[data-dash-nav]');
+          if (!navEl) return;
+          var tabId = navEl.getAttribute('data-dash-nav');
+          if (tabId) {
+            callbacks.onNavigate(tabId);
+          }
+        });
+      }
+
+      function renderAll() {
+        renderCountdown();
+        renderChecklistAndNext();
+        renderBalances();
+        renderDeadlines();
+      }
+
+      function startClock() {
+        if (clockTimer) clearInterval(clockTimer);
+        clockTimer = setInterval(function () {
+          clockOffsetMs += 60000;
+          renderCountdown();
+        }, 60000);
+      }
+
+      window.TripDashboard = {
+        init: function (options) {
+          if (options && typeof options.onNavigate === 'function') {
+            callbacks.onNavigate = options.onNavigate;
+          }
+          if (options && typeof options.onToggleDeadline === 'function') {
+            callbacks.onToggleDeadline = options.onToggleDeadline;
+          }
+          if (options && options.data) {
+            state = Object.assign(cloneData(defaultState), cloneData(options.data));
+          }
+          bindNavigation();
+          renderAll();
+          startClock();
+        },
+        update: function (partial) {
+          if (!partial) return;
+          state = Object.assign(state, cloneData(partial));
+          clockOffsetMs = 0;
+          renderAll();
+        },
+        reset: function () {
+          state = cloneData(defaultState);
+          selectedMemberId = null;
+          clockOffsetMs = 0;
+          renderAll();
+        }
+      };
+    })();
+  </script>
+<script id="dash-wiring">
+/* 儀表板接線：資料接既有三人同步清單與費用頁數字，避免兩邊手動同步 */
+(function(){
+  var B = window.__dashBridge; if(!B || !window.TripDashboard) return;
+  var DL_MAP = {'fx-usd':'cash','sh-hotel':'shanghai','insurance':'insurance','esim':'esim'};
+  function parseUSD(txt){ var m = String(txt||'').replace(/,/g,'').match(/US\$(\d+)/); return m ? parseInt(m[1],10) : null; }
+  function memberAmounts(){
+    var out = {leo:3660, faith:1841, megan:1530};
+    document.querySelectorAll('.settle-item').forEach(function(el){
+      var l = el.querySelector('.s-l'), v = el.querySelector('.s-v');
+      if(!l||!v) return;
+      var amt = parseUSD(v.textContent); if(amt==null) return;
+      if(l.textContent.indexOf('Faith 還要付')>=0) out.faith = amt;
+      if(l.textContent.indexOf('Megan 還要付')>=0) out.megan = amt;
+    });
+    document.querySelectorAll('tr.grand').forEach(function(r){
+      if(r.textContent.indexOf('Leo 總共還要付')>=0){ var c=r.querySelector('td.num'); var a = c?parseUSD(c.textContent):null; if(a!=null) out.leo = a; }
+    });
+    return out;
+  }
+  function fmt(n){ return 'US$' + n.toLocaleString('en-US'); }
+  function dashData(){
+    var snap = B.sharedSnapshot(), amt = memberAmounts();
+    return {
+      referenceNow: null,
+      externalChecklist: {done: snap.done, total: snap.total},
+      members: [
+        {id:'leo',name:'Leo',tag:'含土庫曼',tagType:'neutral',remaining:amt.leo,paid:null,color:'lapis',
+         detailNote:'Leo 尚待付 ' + fmt(amt.leo) + '（含土庫曼獨行段）；另記得轉 US$311 給 Megan。'},
+        {id:'faith',name:'Faith',tag:'',tagType:'neutral',remaining:amt.faith,paid:null,color:'turquoise',
+         detailNote:'Faith 尚待付 ' + fmt(amt.faith) + '；另記得轉 US$311 給 Megan。'},
+        {id:'megan',name:'Megan',tag:'已墊 $933',tagType:'fronted',remaining:amt.megan,paid:null,color:'saffron',
+         detailNote:'Megan 尚待付 ' + fmt(amt.megan) + '（已先墊付 US$933，待 Leo 與 Faith 各轉回 US$311）。'}
+      ],
+      deadlines: [
+        {id:'fx-usd',title:'換匯（美元現金）',shortTitle:'12/17 前換美金',dueDate:'2026-12-17',dueLabel:'12/17 前',
+         done:!!snap.map.cash,targetTab:'tools',actionLabel:'匯率'},
+        {id:'sh-hotel',title:'上海住宿付款與入住名單確認',shortTitle:'12/19 上海住宿確認',dueDate:'2026-12-19',dueLabel:'12/19 前',
+         done:!!snap.map.shanghai,targetTab:'pending',actionLabel:'確認'},
+        {id:'insurance',title:'旅遊保險確認',shortTitle:'旅遊保險確認',dueDate:null,dueLabel:'出發前',
+         done:!!snap.map.insurance,targetTab:'pending',actionLabel:'確認'},
+        {id:'esim',title:'eSIM 購買安裝',shortTitle:'eSIM 購買安裝',dueDate:null,dueLabel:'出發前',
+         done:!!snap.map.esim,targetTab:'tools',actionLabel:'工具'}
+      ]
+    };
+  }
+  function syncDash(){ window.TripDashboard.update(dashData()); }
+  window.TripDashboard.init({
+    data: dashData(),
+    onNavigate: function(tabId){ B.activateTab(tabId); B.scrollToTabs(); },
+    onToggleDeadline: function(id, done){ var k = DL_MAP[id]; if(k) B.toggleShared(k, done); }
+  });
+  window.__onSharedRender = syncDash;
+  syncDash();
 })();
 </script>
 </body>
