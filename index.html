@@ -1036,6 +1036,23 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
   .split col.c-sum{display:none}
   .split th,.split td{padding:10px 8px}
 }
+.guide-intro{font-size:.92rem;line-height:1.75;color:var(--ink-2);margin:0 0 16px}
+.guide-group{margin-bottom:18px}
+.guide-item{border-bottom:1px solid var(--hair-2)}
+.guide-item:last-child{border-bottom:none}
+.guide-item summary{cursor:pointer;padding:13px 4px;font-size:1rem;font-weight:600;letter-spacing:.03em;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}
+.guide-item summary::-webkit-details-marker{display:none}
+.guide-item summary::after{content:"＋";flex:none;color:var(--turq);font-weight:400}
+.guide-item[open] summary::after{content:"－"}
+.guide-body{padding:2px 4px 16px;font-size:.93rem;line-height:1.85;color:var(--ink-2)}
+.guide-body p{margin:0 0 12px}
+.guide-body ul{margin:0 0 12px;padding-left:20px}
+.guide-body li{margin-bottom:6px}
+.guide-body a{color:var(--turq);word-break:break-all}
+.guide-src{font-size:.76rem;color:var(--ink-soft);line-height:1.6}
+.guide-fig{margin:6px 0 16px}
+.guide-fig img{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:var(--r-md)}
+.guide-fig figcaption{font-size:.74rem;color:var(--ink-soft);margin-top:6px;letter-spacing:.04em}
 </style>
 <style id="dash-styles">
     #dash-root {
@@ -2056,6 +2073,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
   <div class="tabs" role="tablist" id="tablist">
     <button class="tab" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="true"><svg class="tab-ico" aria-hidden="true"><use href="#i-pin"/></svg><span class="tab-txt">行程總表</span><span class="tab-short">總表</span></button>
     <button class="tab" role="tab" id="tab-daily" data-tab="daily" aria-controls="panel-daily" aria-selected="false" tabindex="-1"><svg class="tab-ico" aria-hidden="true"><use href="#i-sun"/></svg><span class="tab-txt">每日行程</span><span class="tab-short">每日</span></button>
+    <button class="tab" role="tab" id="tab-guide" data-tab="guide" aria-controls="panel-guide" aria-selected="false" tabindex="-1"><svg class="tab-ico" aria-hidden="true"><use href="#i-diamond"/></svg><span class="tab-txt">景點介紹</span><span class="tab-short">景點</span></button>
     <button class="tab" role="tab" id="tab-reminders" data-tab="reminders" aria-controls="panel-reminders" aria-selected="false" tabindex="-1"><svg class="tab-ico" aria-hidden="true"><use href="#i-bag"/></svg><span class="tab-txt">打包清單</span><span class="tab-short">打包</span></button>
     <button class="tab" role="tab" id="tab-tools" data-tab="tools" aria-controls="panel-tools" aria-selected="false" tabindex="-1"><svg class="tab-ico" aria-hidden="true"><use href="#i-clock"/></svg><span class="tab-txt">小工具</span><span class="tab-short">工具</span></button>
     <button class="tab" role="tab" id="tab-costs" data-tab="costs" aria-controls="panel-costs" aria-selected="false" tabindex="-1"><svg class="tab-ico" aria-hidden="true"><use href="#i-coins"/></svg><span class="tab-txt">費用</span><span class="tab-short">費用</span></button>
@@ -2316,6 +2334,1357 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
   </section>
 
   <!-- ================= 3. Reminders ================= -->
+  <!-- ================= Guide ================= -->
+  <section class="tab-panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" tabindex="0" hidden>
+    <div class="panel-head">
+      <span class="medallion" aria-hidden="true"><svg viewBox="0 0 80 60"><use href="#i-mosque"/></svg></span>
+      <div><h2>景點詳細介紹</h2></div>
+    </div>
+    <p class="guide-intro">依行程順序整理的城市與景點介紹：歷史、建築看點與冬季拍照提示。內容經 UNESCO、Britannica 等來源查證，傳說與史實有分開標明；每篇最後附來源。點標題展開。</p>
+    <div class="dayjump" role="navigation" aria-label="快速跳到城市"><button type="button" class="dj-chip" data-goto="guide-g0">塔什干・撒馬爾罕</button><button type="button" class="dj-chip" data-goto="guide-g1">Nuratau・Gijduvan・布哈拉</button><button type="button" class="dj-chip" data-goto="guide-g2">希瓦・沙漠城堡</button><button type="button" class="dj-chip" data-goto="guide-g3">努庫斯・Muynak</button><button type="button" class="dj-chip" data-goto="guide-g4">土庫曼（Leo 段）</button></div>
+    <div class="card pend-group guide-group" id="guide-g0"><h3>塔什干・撒馬爾罕<span class="cnt">12/21–23</span></h3><details class="guide-item"><summary>塔什干 Tashkent（城市介紹）</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Panama._Chorsu_bazaar001.jpg/1600px-Panama._Chorsu_bazaar001.jpg" target="_blank" rel="noopener" aria-label="看大圖：塔什干 Tashkent（城市介紹）"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Panama._Chorsu_bazaar001.jpg/1280px-Panama._Chorsu_bazaar001.jpg" alt="塔什干 Tashkent（城市介紹）" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p>塔什干是烏茲別克的首都，也是中亞最大的城市。它位在東北部的奇爾奇克河（Chirchiq
+River）河谷，背靠天山支脈的山麓。我們這趟只在 12/21 抵達當晚和 12/30–31
+過夜轉乘，沒有安排導覽行程，所以這裡只做背景介紹，方便大家自由活動時對這座城市有個概念。</p>
+<p>這座城市的歷史超過兩千年。古代它所在的綠洲叫 Chach（後來文獻裡也寫作
+Shash），是粟特與突厥文化交會的地方，位在絲路北線的要衝：商隊從費爾干納谷地往西去撒馬爾罕、布哈拉，或往北進草原，都會經過這裡。8
+世紀阿拉伯軍隊帶來伊斯蘭教；1219 年成吉思汗攻陷城市，之後重建；14
+世紀一度歸帖木兒（Timur）統治。1865
+年俄羅斯帝國占領塔什干，之後它成為俄屬中亞的行政中心，蘇聯時期更發展成工業與交通樞紐。</p>
+<p>今天的塔什干市容很大程度是 1966
+年大地震之後重建的：寬闊的林蔭大道、大型廣場、蘇聯式公寓大樓，與老城區殘存的土牆民居、清真寺和市集並存。「塔什干」在突厥語裡是「石頭之城」的意思，但走在街上，感覺更像一座綠樹很多的現代首都，和撒馬爾罕那種千年古城的氣氛完全不同。</p>
+<p><strong>自由活動可選（非行程安排）：</strong>
+如果過夜時有空檔，兩個最容易親近的點是 Chorsu 市集和塔什干地鐵。Chorsu
+市集在老城區，巨大的藍色圓頂下賣香料、乾果、麵包和熟食，是這座城市幾百年來買賣的心臟地帶，名字在波斯語裡是「四條路」的意思，正是商路交會之處。塔什干地鐵
+1977
+年通車，是中亞第一條地鐵，每站裝飾主題不同，馬賽克、吊燈、大理石柱像地下博物館；2018
+年之前站內禁止拍照，現在已經開放。這兩處都不在我們的行程裡，純粹是自由時間的選項。</p>
+<p class="guide-src">來源：Britannica Kids —
+Tashkent（<a href="http://kids.britannica.com/comptons/article-9277272/Tashkent" target="_blank" rel="noopener">http://kids.britannica.com/comptons/article-9277272/Tashkent</a>）；Wikipedia
+— Tashkent（<a href="https://en.wikipedia.org/wiki/Tashkent,_UZ" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Tashkent,_UZ</a>）</p>
+</div></details><details class="guide-item"><summary>撒馬爾罕 Samarkand（城市介紹）</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Registan_Square_in_the_evening_3.jpg/1600px-Registan_Square_in_the_evening_3.jpg" target="_blank" rel="noopener" aria-label="看大圖：撒馬爾罕 Samarkand（城市介紹）"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Registan_Square_in_the_evening_3.jpg/1280px-Registan_Square_in_the_evening_3.jpg" alt="撒馬爾罕 Samarkand（城市介紹）" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p>撒馬爾罕位在澤拉夫尚河（Zerafshan
+River）河谷的大綠洲裡，是中亞最古老的城市之一，有兩千五百年以上的歷史。最早的城市建在東北邊的阿夫拉西亞布（Afrosiab）高地上，公元前
+7
+世紀就已存在。波斯阿契美尼德帝國時期，它是粟特（Sogdiana）行省的首府，希臘人稱它
+Maracanda。公元前 329 年，亞歷山大大帝攻下這座城。</p>
+<p>粟特人是絲路上最厲害的商人，他們的商隊和聚落一路延伸到中國，粟特語一度是絲路貿易的通用語。撒馬爾罕正是這個商業網絡的心臟。8
+世紀阿拉伯人帶來伊斯蘭教之後，城市在薩曼王朝等政權下成為學術與造紙中心。1220
+年蒙古人攻陷並摧毀了阿夫拉西亞布舊城，城市重心南移到今天的位置。</p>
+<p>撒馬爾罕的黃金時代是帖木兒時期。1370
+年，帖木兒把撒馬爾罕定為帝國首都，從各地征調工匠，把戰利品和財富灌進這座城，蓋出比比哈努姆清真寺、古爾埃米爾陵墓這些巨型建築。他的孫子兀魯伯（Ulugh
+Beg）接著把城市推向學術巔峰，建了雷吉斯坦的第一座學院和天文台。2001
+年，聯合國教科文組織把「撒馬爾罕——文化的十字路口」列入世界遺產，理由是這裡的建築是伊斯蘭文化創造力的傑作，雷吉斯坦和比比哈努姆清真寺更影響了從地中海到印度次大陸的伊斯蘭建築發展。</p>
+<p>我們 12/22–23
+在撒馬爾罕的兩天，看的正是這座城市最精華的部分：雷吉斯坦廣場、古爾埃米爾陵墓、比比哈努姆清真寺、夏伊辛達陵墓群、Siab
+市集，再到城外 Konigil 村的桑皮紙工坊和手抓飯課程。冬天日出約
+07:45、日落約
+17:10，白天短，但低角度的陽光打在藍色磁磚上，是一年裡光線最柔和的時候。</p>
+<p class="guide-src">來源：UNESCO 世界遺產中心 — Samarkand – Crossroad of
+Cultures（<a href="https://whc.unesco.org/en/list/603" target="_blank" rel="noopener">https://whc.unesco.org/en/list/603</a>）；Britannica —
+Samarkand（<a href="https://www.britannica.com/place/Samarkand-Uzbekistan" target="_blank" rel="noopener">https://www.britannica.com/place/Samarkand-Uzbekistan</a>）</p>
+</div></details><details class="guide-item"><summary>雷吉斯坦廣場 Registan Square</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Registan_Samarkand_Uzbekistan.JPG/1600px-Registan_Samarkand_Uzbekistan.JPG" target="_blank" rel="noopener" aria-label="看大圖：雷吉斯坦廣場 Registan Square"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Registan_Samarkand_Uzbekistan.JPG/1280px-Registan_Samarkand_Uzbekistan.JPG" alt="雷吉斯坦廣場 Registan Square" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p><strong>建造年代與建造者：</strong>
+三座學院橫跨兩百多年——兀魯伯學院（Ulugh Beg
+Madrasa，1417–1420，帖木兒之孫兀魯伯建）、謝爾多學院（Sher-Dor
+Madrasa，1619–1636，布哈拉汗國治下的撒馬爾罕總督亞蘭圖什・巴哈杜爾建）、蒂拉科里學院（Tilya-Kori
+Madrasa，1646–1660，同為亞蘭圖什所建）。</p>
+<p><strong>歷史故事：</strong>
+「雷吉斯坦」在波斯語裡是「沙地」的意思，是中亞城市主廣場的通稱。這裡原本是市集和公共集會的空地，帖木兒王朝時期成為城市的官方中心。1417
+年，年輕的兀魯伯在廣場西側蓋了他的學院；他不只是統治者，更是天文學家，這座學院是
+15
+世紀穆斯林世界最好的學府之一，他本人也在這裡教過書。學院對面當時是蘇菲修道院，北側是商隊驛站。</p>
+<p>兩百年後，帖木兒王朝早已覆滅，撒馬爾罕歸布哈拉的烏茲別克汗國統治。總督亞蘭圖什拆掉修道院，1619–1636
+年在原地蓋了謝爾多學院，正面對著兀魯伯學院，像一面鏡子——規模、門樓、宣禮塔都刻意呼應兩百年前的老建築。接著
+1646–1660
+年，他又在北側驛站原址蓋了蒂拉科里學院，兼作城市的星期五清真寺（主麻清真寺），把廣場三面圍合起來。廣場今天的樣貌，就是這樣跨越兩個王朝、兩百多年拼出來的。</p>
+<p>三座學院各有性格。兀魯伯學院是原版，門樓拱門上以星辰圖案裝飾，呼應主人天文學家的身分，院內兩層學生宿舍房間環繞庭院，四角有圓頂講堂。謝爾多學院名字意思是「有獅子的」，門樓上方有兩隻老虎（或獅子）追逐羚羊、背上托著人面太陽的圖案——在通常避免描繪生物的伊斯蘭宗教建築上非常罕見。蒂拉科里名字是「鍍金的」，指的是它清真寺大廳內部滿牆的金箔裝飾；它的外觀相對低調，長長的兩層拱廊立面，進到裡面才被金色震住。</p>
+<p><strong>建築看點：</strong></p>
+<ul>
+<li><p>兀魯伯學院（西側）：門樓上的星辰馬賽克；庭院四角的圓頂講堂；它是三座裡最老的一座</p></li>
+<li><p>謝爾多學院（東側）：門樓頂的老虎、人面太陽圖案；兩座肋狀藍色圓頂</p></li>
+<li><p>蒂拉科里學院（北側）：清真寺大廳的鍍金內壁與壁龕（米哈拉布）；外牆長拱廊</p></li>
+<li><p>三座門樓（pishtaq）都朝廣場開口，站在廣場中央轉一圈，就是兩百年的建築對話</p></li>
+<li><p>現在學院房間多半是紀念品店，20
+世紀蘇聯時期大規模修復，傾斜的宣禮塔在 1932、1965 年被扶正</p></li>
+</ul>
+<p><strong>拍照提示：</strong> 冬天清晨 07:45
+日出後的光線斜打在謝爾多學院立面上，傍晚 17:10
+日落前換兀魯伯學院受光；廣場中央偏南的位置可以把三座學院收進同一畫面。</p>
+<p class="guide-src">來源：Wikipedia —
+Registan（<a href="https://en.wikipedia.org/wiki/Registan" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Registan</a>）；UNESCO
+世界遺產中心（<a href="https://whc.unesco.org/en/list/603" target="_blank" rel="noopener">https://whc.unesco.org/en/list/603</a>）</p>
+</div></details><details class="guide-item"><summary>古爾埃米爾陵墓 Gur-e-Amir
+Mausoleum</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/%D0%92%D0%B5%D1%87%D0%B5%D1%80%D0%BD%D0%B8%D0%B9_%D0%93%D1%83%D1%80-%D0%AD%D0%BC%D0%B8%D1%80.jpg/1600px-%D0%92%D0%B5%D1%87%D0%B5%D1%80%D0%BD%D0%B8%D0%B9_%D0%93%D1%83%D1%80-%D0%AD%D0%BC%D0%B8%D1%80.jpg" target="_blank" rel="noopener" aria-label="看大圖：古爾埃米爾陵墓 Gur-e-Amir Mausoleum"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/%D0%92%D0%B5%D1%87%D0%B5%D1%80%D0%BD%D0%B8%D0%B9_%D0%93%D1%83%D1%80-%D0%AD%D0%BC%D0%B8%D1%80.jpg/1280px-%D0%92%D0%B5%D1%87%D0%B5%D1%80%D0%BD%D0%B8%D0%B9_%D0%93%D1%83%D1%80-%D0%AD%D0%BC%D0%B8%D1%80.jpg" alt="古爾埃米爾陵墓 Gur-e-Amir Mausoleum" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p><strong>建造年代與建造者：</strong> 1403 年帖木兒下令興建，1404
+年大致完成，孫子兀魯伯時期續完並成為帖木兒王朝的家族陵墓。主建築師是來自伊朗伊斯法罕的穆罕默德・本・馬哈茂德。</p>
+<p><strong>歷史故事：</strong> 這座陵墓原本不是為帖木兒蓋的。1403
+年，帖木兒最疼愛的孫子、指定的繼承人穆罕默德・蘇丹在征戰途中突然病逝，帖木兒悲痛之下，在孫子生前建的學院和修道院旁邊，為他蓋了這座陵墓。</p>
+<p>沒想到兩年後，1405 年 2
+月，帖木兒本人在遠征中國（明朝）的途中病逝於奧特拉爾。他原打算葬在故鄉沙赫里薩布茲，但冬天山口大雪封路，遺體送不過去，只好改葬在撒馬爾罕這座還沒完工的陵墓裡。一座為孫子蓋的墓，就這樣成了帝國創建者的長眠之地，之後他的兒子沙哈魯、米蘭沙，孫子穆罕默德・蘇丹和兀魯伯，以及他的精神導師米爾・賽義德・巴拉卡都葬在這裡。</p>
+<p>1941 年 6
+月，蘇聯人類學家格拉西莫夫奉命開棺驗證帖木兒的遺骨（想確認他是否真的跛腳——「帖木兒」西文名
+Tamerlane
+就來自「跛子帖木兒」）。民間流傳開棺觸怒了詛咒、幾天後納粹就入侵蘇聯，這是撒馬爾罕最有名的傳說之一；史實部分是，遺骨在
+1942 年 12 月按伊斯蘭儀式重新安葬。</p>
+<p><strong>建築看點：</strong></p>
+<ul>
+<li><p>肋狀（瓜棱狀）的藍色圓頂立在高聳的圓筒形鼓座上，是這座建築的標誌，也是後來蒙兀兒帝國陵墓（包括泰姬瑪哈陵）的原型之一</p></li>
+<li><p>大廳地面中央深綠色的玉石墓碑，是整塊墨玉雕成的，據稱是世界上最大的單塊玉石之一；地面的墓碑只是標記，真正的遺體在正下方的墓室</p></li>
+<li><p>帖木兒葬在導師巴拉卡腳邊的位置，表示謙卑；兀魯伯後來在東側另開入口，避免從導師頭部方向進出</p></li>
+<li><p>門樓上的磚雕與馬賽克有建築師的署名</p></li>
+<li><p>兩座宣禮塔曾在 19 世紀倒塌，1996 年重建</p></li>
+</ul>
+<p><strong>拍照提示：</strong>
+圓頂在冬日低角度陽光下藍得最深；從庭院門樓方向拍，可以把門樓框和圓頂疊在同一畫面。室內光線昏暗，金色大廳適合放慢快門手持拍攝。</p>
+<p class="guide-src">來源：Wikipedia —
+Gur-e-Amir（<a href="https://en.wikipedia.org/wiki/Gur-e_Amir" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Gur-e_Amir</a>）</p>
+</div></details><details class="guide-item"><summary>比比哈努姆清真寺
+Bibi-Khanym Mosque</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Bibi-Khanym_Mosque_interior%2C_Samarkand_%28%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C_%D0%91%D0%B8%D0%B1%D0%B8-%D0%A5%D0%B0%D0%BD%D1%83%D0%BC%2C_%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BB_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D0%B8%29.jpg/1600px-Bibi-Khanym_Mosque_interior%2C_Samarkand_%28%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C_%D0%91%D0%B8%D0%B1%D0%B8-%D0%A5%D0%B0%D0%BD%D1%83%D0%BC%2C_%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BB_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D0%B8%29.jpg" target="_blank" rel="noopener" aria-label="看大圖：比比哈努姆清真寺 Bibi-Khanym Mosque"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Bibi-Khanym_Mosque_interior%2C_Samarkand_%28%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C_%D0%91%D0%B8%D0%B1%D0%B8-%D0%A5%D0%B0%D0%BD%D1%83%D0%BC%2C_%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BB_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D0%B8%29.jpg/1280px-Bibi-Khanym_Mosque_interior%2C_Samarkand_%28%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C_%D0%91%D0%B8%D0%B1%D0%B8-%D0%A5%D0%B0%D0%BD%D1%83%D0%BC%2C_%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BB_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D0%B8%29.jpg" alt="比比哈努姆清真寺 Bibi-Khanym Mosque" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p><strong>建造年代與建造者：</strong> 1399 年帖木兒下令興建，1404
+年大致完工（門樓銘文記為伊斯蘭曆 806
+年）。名字來自帖木兒的正妻薩萊・穆爾克・哈努姆（小名比比哈努姆）。</p>
+<p><strong>歷史故事：</strong> 1399
+年，帖木兒從印度征戰凱旋，帶回大量戰利品，決定在首都蓋一座無與倫比的星期五清真寺，要容納全撒馬爾罕的男性一起做禮拜。據宮廷史料記載，工地上有來自亞塞拜然、波斯和印度的
+200 名石匠，山裡還有 500 人開採石料，並從印度帶來 95
+頭大象搬運建材。1404
+年帖木兒從安納托利亞征戰回來，嫌剛蓋好的門樓不夠高，下令拆掉重蓋——當時在場的西班牙使節克拉維約（Clavijo）親眼記錄了這件事。</p>
+<p>這座清真寺的規模把當時的建築技術推到極限，加上趕工，完工沒幾年主圓頂就開始掉磚。之後幾百年逐漸荒廢，16
+世紀末布哈拉可汗甚至下令停止一切修繕；1897
+年地震震塌了門樓的內拱。蘇聯時期從 1974
+年開始大規模重建，我們今天看到的圓頂、立面和磁磚，很大一部分是 20
+世紀後期的復原成果。</p>
+<p>當地流傳的傳說是：王后趁帖木兒出征，偷偷蓋這座清真寺當驚喜，建築師愛上王后，堅持要一個吻才肯完工，吻痕留在王后臉上被帖木兒發現，從此女人出門要遮面。這是民間故事，不是史實——清真寺其實是帖木兒自己的工程，王后在對街蓋的是她自己的學院。</p>
+<p><strong>建築看點：</strong></p>
+<ul>
+<li><p>整體佔地約 167 × 109 公尺，中央露天庭院約 78 × 64
+公尺，是當時伊斯蘭世界最大的清真寺之一</p></li>
+<li><p>入口門樓高約 35 公尺，主禮拜大廳圓頂高約 40 公尺</p></li>
+<li><p>庭院中央的大型石製《古蘭經》書架，據說是 15
+世紀兀魯伯時期的遺物</p></li>
+<li><p>兩側各有一座較小的圓頂禮拜廳</p></li>
+<li><p>留意新舊建材的差異：這裡是「重建的遺跡」，和雷吉斯坦保存狀態的邏輯不同</p></li>
+</ul>
+<p><strong>拍照提示：</strong> 從 Siab
+市集入口方向拍，門樓和藍色圓頂最完整；冬天下午光線打在門樓立面上，磁磚顏色最飽和。庭院空曠，適合用人物當比例尺凸顯建築的巨大。</p>
+<p class="guide-src">來源：Wikipedia — Bibi-Khanym
+Mosque（<a href="https://en.wikipedia.org/wiki/Bibi-Khanym_Mosque" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Bibi-Khanym_Mosque</a>）；sam.uz —
+Bibi-Khanym Mosque（<a href="https://sam.uz/en/places/bibixonim-masjidi" target="_blank" rel="noopener">https://sam.uz/en/places/bibixonim-masjidi</a>）</p>
+</div></details><details class="guide-item"><summary>Siab 市集 Siab Bazaar</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Dry_Fruits_in_Siyob_Bazaar..JPG/1600px-Dry_Fruits_in_Siyob_Bazaar..JPG" target="_blank" rel="noopener" aria-label="看大圖：Siab 市集 Siab Bazaar"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Dry_Fruits_in_Siyob_Bazaar..JPG/1280px-Dry_Fruits_in_Siyob_Bazaar..JPG" alt="Siab 市集 Siab Bazaar" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p><strong>建造年代與建造者：</strong>
+市場本身歷史悠久、確切起源不可考；今天的室內大廳和藍色三拱門入口是現代建築。佔地超過
+7 公頃，是撒馬爾罕最大、最老的市場，就在比比哈努姆清真寺旁邊。</p>
+<p><strong>歷史故事：</strong> Siab
+的名字來自附近的溪流和街區，在波斯語、塔吉克語裡是「黑水」的意思。8 到
+13
+世紀，這一帶是撒馬爾罕南邊的商業與手工業郊區；蒙古人摧毀阿夫拉西亞布舊城之後，城市生活南移，這裡承接了舊城的商業命脈。1404
+年西班牙使節克拉維約記錄，帖木兒下令二十天內打通一條貫穿城市的商業街，兩側店鋪有石造櫃檯、噴泉和採光的拱頂——那條街已經消失，但「在主清真寺旁邊做買賣」的格局留到了今天，清真寺和市集至今仍是一牆之隔。</p>
+<p>2017 年曾有計畫要把市集改建成三層樓的量販商場，引起居民抗議；到 2025
+年，Siab
+仍以傳統市集的樣子運作，是撒馬爾罕人日常買菜的地方，不是專門給觀光客的景點。市集週一休息，其餘日子清晨最熱鬧。</p>
+<p><strong>建築看點：</strong></p>
+<ul>
+<li><p>藍色馬賽克三拱門主入口，正對比比哈努姆清真寺</p></li>
+<li><p>七座大型室內大廳，麵包、乾果、香料、肉類、甜點各有專區，延續中亞市集按品類分區的傳統</p></li>
+<li><p>撒馬爾罕麵包（non）攤位：這種圓麵包以耐放聞名，當地傳說布哈拉的埃米爾曾把撒馬爾罕麵包師連同烤爐、麵粉和水一起擄走，還是做不出同樣的味道</p></li>
+<li><p>乾果與香料攤的色彩層次，是整座市集最上相的角落</p></li>
+</ul>
+<p><strong>拍照提示：</strong>
+冬天上午光線從大廳高窗斜射進來，攤位色彩最立體；拍攤主特寫前先打招呼徵得同意，這裡是市民日常買菜的地方。</p>
+<p class="guide-src">來源：sam.uz — Siyob
+Bazaar（<a href="https://sam.uz/en/places/siyob-bozori" target="_blank" rel="noopener">https://sam.uz/en/places/siyob-bozori</a>）</p>
+</div></details><details class="guide-item"><summary>夏伊辛達陵墓群 Shah-i-Zinda</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Shohi-Zinda_majmuasi_%28Shah-i-Zinda%2C_%D0%A8%D0%B0%D1%85%D0%B8-%D0%97%D0%B8%D0%BD%D0%B4%D0%B0%29.jpg/1600px-Shohi-Zinda_majmuasi_%28Shah-i-Zinda%2C_%D0%A8%D0%B0%D1%85%D0%B8-%D0%97%D0%B8%D0%BD%D0%B4%D0%B0%29.jpg" target="_blank" rel="noopener" aria-label="看大圖：夏伊辛達陵墓群 Shah-i-Zinda"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Shohi-Zinda_majmuasi_%28Shah-i-Zinda%2C_%D0%A8%D0%B0%D1%85%D0%B8-%D0%97%D0%B8%D0%BD%D0%B4%D0%B0%29.jpg/1280px-Shohi-Zinda_majmuasi_%28Shah-i-Zinda%2C_%D0%A8%D0%B0%D1%85%D0%B8-%D0%97%D0%B8%D0%BD%D0%B4%D0%B0%29.jpg" alt="夏伊辛達陵墓群 Shah-i-Zinda" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p><strong>建造年代與建造者：</strong> 11
+世紀起在聖墓周圍形成，現存建築多為 14–15 世紀帖木兒王朝時期（約
+1370–1435 年為主），入口大門樓由兀魯伯於 1434–1435 年興建。整體沿一條約
+200 公尺長的窄巷排列，有二十多座建築。</p>
+<p><strong>歷史故事：</strong>
+「夏伊辛達」是波斯語「活著的國王」的意思。傳說先知穆罕默德的堂弟庫薩姆・本・阿巴斯（Qusam
+ibn Abbas）7
+世紀隨阿拉伯軍隊來到撒馬爾罕傳教，在祈禱時遇襲被斬首，他捧起自己的頭，走進一口深井，在井下的宮殿裡永生——這是傳說，不是史實，但他的墓自古就是朝聖地。11
+世紀喀喇汗王朝時期，聖墓旁已有學院建築；蒙古人摧毀舊城後，這片阿夫拉西亞布山坡南麓逐漸變成貴族墓園。14
+世紀旅行家伊本・白圖泰（Ibn
+Battuta）到撒馬爾罕時，特別記錄了這座聖墓。</p>
+<p>帖木兒時期，這裡成了王室女眷和將領的葬地：帖木兒的姊姊圖爾坎・阿卡為女兒沙迪・穆爾克蓋的陵墓（1371–1372）是帖木兒在撒馬爾罕最早的建築之一；妹妹希琳・比卡・阿卡的陵墓（1385–1386）就在對面。整條巷子像一座露天的磁磚工藝博物館，專家稱它為「穆斯林東方建築與裝飾的百科全書」。</p>
+<p><strong>建築看點：</strong></p>
+<ul>
+<li><p>入口門樓（1434–1435，兀魯伯時期）之後，階梯兩側是雙圓頂陵墓，傳統上歸於兀魯伯的老師、天文學家卡濟扎德・魯米，但
+1979 年開棺發現是女性遺骨，墓主至今成謎</p></li>
+<li><p>中段兩側陵墓相對而立：沙迪・穆爾克陵墓的雕刻釉面陶磚是 14
+世紀工藝的代表作</p></li>
+<li><p>巷子分下、中、上三段，由圓頂通道（chartak）串連，越往上越接近庫薩姆聖墓</p></li>
+<li><p>頂端的庫薩姆・本・阿巴斯建築群：1334 年的陵墓、15
+世紀的清真寺，以及 1404–1405 年的雕花木門（原鑲象牙）</p></li>
+<li><p>2004–2005
+年的修復換上大量新磁磚，仔細看能分辨新舊磚的色差，這在保存界有爭議</p></li>
+</ul>
+<p><strong>拍照提示：</strong>
+窄巷裡兩側藍色立面夾著天空，冬天上午光線斜進巷子時層次最好；從上段往下拍，圓頂和門樓層層疊疊。朝聖者多，拍人前先徵得同意。</p>
+<p class="guide-src">來源：Archnet — Aramgah-i Shah-i
+Zindah（<a href="https://www.archnet.org/sites/2145" target="_blank" rel="noopener">https://www.archnet.org/sites/2145</a>）；sam.uz —
+Shah-i-Zinda（<a href="https://sam.uz/en/places/shohi-zinda" target="_blank" rel="noopener">https://sam.uz/en/places/shohi-zinda</a>）</p>
+</div></details><details class="guide-item"><summary>Konigil
+村桑皮紙工坊 Konigil Mulberry Paper Workshop</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/222_Mol%C3%AD_paperer_Meros_%28Konigil%2C_Samarcanda%29%2C_ninos.jpg/1600px-222_Mol%C3%AD_paperer_Meros_%28Konigil%2C_Samarcanda%29%2C_ninos.jpg" target="_blank" rel="noopener" aria-label="看大圖：Konigil 村桑皮紙工坊 Konigil Mulberry Paper Workshop"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/222_Mol%C3%AD_paperer_Meros_%28Konigil%2C_Samarcanda%29%2C_ninos.jpg/1280px-222_Mol%C3%AD_paperer_Meros_%28Konigil%2C_Samarcanda%29%2C_ninos.jpg" alt="Konigil 村桑皮紙工坊 Konigil Mulberry Paper Workshop" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p><strong>建造年代與建造者：</strong> 傳統可追溯到 8
+世紀的撒馬爾罕造紙業；今天的 Meros 工坊（Meros
+意為「遺產」）由工匠兄弟扎里夫與伊斯洛姆・穆赫塔羅夫於 1996
+年創立，位在撒馬爾罕城外約 13 公里的 Konigil 村、Siab
+河邊。我們的行程包含工坊門票。</p>
+<p><strong>歷史故事：</strong>
+中世紀的「撒馬爾罕紙」在伊斯蘭世界赫赫有名：用桑樹皮製成，表面光滑有光澤，被比作絲綢，所以也叫「絲紙」。11
+世紀作家薩阿里比把紙列為撒馬爾罕的特產，說它取代了紙莎草和羊皮紙；15
+世紀克什米爾的蘇丹還賜地給來自撒馬爾罕的造紙匠，在當地開啟造紙業。最有名的起源故事是：751
+年怛羅斯之戰後，被俘的中國造紙匠把技術帶到撒馬爾罕。但歷史學家認為這是後來的傳說——粟特商人
+4 世紀初的書信就已經寫在紙上，造紙術更可能是沿著商路逐漸傳入的。</p>
+<p>19
+世紀工廠紙傳入後，手工桑皮紙競爭不過，工藝逐漸失傳，近兩百年無人會做。1990
+年代中期，穆赫塔羅夫兄弟翻閱古籍和文獻，花了數年反覆實驗，把工法一步步拼回來，1996
+年在 Konigil 村開了 Meros
+工坊。他們說完整復原前後花了約十年。今天工坊的紙除了賣給訪客，也供應烏茲別克國內外修復古籍手稿之用。</p>
+<p><strong>建築看點：</strong></p>
+<ul>
+<li><p>河邊的水車帶動木槌捶打樹皮，是整套工法的心臟；據工坊說法，過去撒馬爾罕周邊曾有數百座水力磨坊</p></li>
+<li><p>製程全程手工：剝下桑樹嫩枝的內皮、刮除外層、水煮數小時、捶打成漿、用細篩撈出薄層、壓製晾乾，最後在雲石桌面上用石頭或獸角逐張拋光</p></li>
+<li><p>不漂白、不加化學藥劑，成品帶自然的淡黃色</p></li>
+<li><p>工坊附設小店，賣桑皮紙筆記本、明信片和紙上細密畫；村莊 2020
+年被指定為「旅遊村」</p></li>
+<li><p>我們的手抓飯課程就安排在 Konigil
+當地人家中，參觀完工坊接著去學做飯</p></li>
+</ul>
+<p><strong>拍照提示：</strong>
+水車和捶打木槌的動態最值得拍，冬天河水量小、光線低，適合拍工匠手部特寫和拋光時紙面的光澤。</p>
+<p class="guide-src">來源：sam.uz — Konigil Meros Paper
+Mill（<a href="https://sam.uz/en/places/konigil-meros" target="_blank" rel="noopener">https://sam.uz/en/places/konigil-meros</a>）；AroundCA — Samarkand
+paper（<a href="https://aroundca.com/blog/samarkand-paper-konigil/" target="_blank" rel="noopener">https://aroundca.com/blog/samarkand-paper-konigil/</a>）</p>
+</div></details><details class="guide-item"><summary>手抓飯課程 Plov Cooking
+Class</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Plov_Tashkent.jpg/1600px-Plov_Tashkent.jpg" target="_blank" rel="noopener" aria-label="看大圖：手抓飯課程 Plov Cooking Class"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Plov_Tashkent.jpg/1280px-Plov_Tashkent.jpg" alt="手抓飯課程 Plov Cooking Class" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p><strong>建造年代與建造者：</strong> 不是建築，是一項活的傳統。2016
+年，聯合國教科文組織把烏茲別克的「Palov
+文化與傳統」列入人類非物質文化遺產代表名錄。我們的課程安排在 Konigil
+當地人家中，由主人帶著做，含晚餐。</p>
+<p><strong>歷史故事：</strong> 手抓飯（烏茲別克語 palov 或 osh，俄語
+plov）是烏茲別克的國菜：米、肉（通常是羊肉）、切成細條的紅蘿蔔、洋蔥、油和香料，在一口大鑄鐵鍋（kazan）裡分層燜煮。教科文組織列入名錄的不是某一份食譜，而是圍繞這道菜的社會習俗——婚禮、新年、招待貴客、救濟鄰里、追悼逝者，都要煮一大鍋手抓飯分享。當地有句話說：客人要等主人端上
+palov 之後才能告辭。</p>
+<p>起源有很多傳說：有人說亞歷山大大帝征服撒馬爾罕後要廚師做一道能餵飽軍隊的菜；也有人把功勞歸給
+10
+世紀生於布哈拉附近的醫學家伊本・西那（阿維森納），說他寫下了食譜。這些都是故事；可以確定的是，到了布哈拉與希瓦汗國時期，手抓飯已是宴席的主角，地位保持至今。大鍋手抓飯通常由男性大廚（oshpaz）掌勺，好的
+oshpaz
+在社區裡備受敬重；技藝靠師徒、家族和社區一代代傳下去，這正是教科文組織認定的價值。</p>
+<p>各地風格不同：塔什干、撒馬爾罕、布哈拉、費爾干納各有做法，米的品種、油的選擇、配料的擺法都有講究。在
+Konigil
+人家裡學做，是最貼近「文化傳統」本身的體驗——不是在餐廳點一份，而是在別人家廚房裡，看一鍋飯從生米變成招待客人的晚餐。</p>
+<p><strong>建築看點：</strong>（這一項看的是廚房裡的門道）</p>
+<ul>
+<li><p>kazan
+大鐵鍋：鍋底先煉油、炒肉和洋蔥，再鋪紅蘿蔔絲，最後鋪米加水燜煮，全程不攪拌分層</p></li>
+<li><p>紅蘿蔔切成火柴棒粗細，是手抓飯甜味和顏色的來源</p></li>
+<li><p>孜然、整顆蒜頭等香料在燜煮階段放進米層</p></li>
+<li><p>起鍋時把飯盛在大圓盤（lagan）中央，肉鋪在上面，全桌分享</p></li>
+<li><p>配著撒馬爾罕圓麵包和熱茶吃，是最道地的吃法</p></li>
+</ul>
+<p><strong>拍照提示：</strong> 蒸氣從 kazan
+掀蓋的瞬間最上相；冬天室內光線弱，靠近窗邊或爐火拍，蒸氣逆光效果最好。</p>
+<p class="guide-src">來源：UNESCO 非物質文化遺產 — Palov culture and
+tradition（<a href="https://ich.unesco.org/en/Decisions/11.COM/10.b.35" target="_blank" rel="noopener">https://ich.unesco.org/en/Decisions/11.COM/10.b.35</a>）；Smithsonian
+Magazine — A Brief History of Uzbekistan’s
+Plov（<a href="https://www.smithsonianmag.com/travel/rich-or-poor-uzbeks-eat-plov-180983483/" target="_blank" rel="noopener">https://www.smithsonianmag.com/travel/rich-or-poor-uzbeks-eat-plov-180983483/</a>）</p>
+</div></details></div><div class="card pend-group guide-group" id="guide-g1"><h3>Nuratau・Gijduvan・布哈拉<span class="cnt">12/24–26</span></h3><details class="guide-item"><summary>Nuratau 山區村莊 Nuratau
+Mountains</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Nurata_1.jpg/1600px-Nurata_1.jpg" target="_blank" rel="noopener" aria-label="看大圖：Nuratau 山區村莊 Nuratau Mountains"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Nurata_1.jpg/1280px-Nurata_1.jpg" alt="Nuratau 山區村莊 Nuratau Mountains" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p>Nuratau 山脈是吉薩爾山脈（Gissar Range）西端的支脈，最高峰海拔約
+2,169 公尺，北邊緊鄰克孜勒庫姆沙漠（Kyzylkum）。山腳下的小鎮
+Nurata（又拼作
+Nurota）位在農耕綠洲與荒漠草原的交界，自古就是戰略要地：進可集結軍隊、退可躲避追兵。鎮名中的「Nur」在阿拉伯語是「光」的意思，地方傳說說很久以前有一顆發光的隕石落在這裡，「Nur-ata」就是「光之父」。</p>
+<p>Nurata 最有名的故事是亞歷山大大帝。地方傳統說他西元前 327
+年在此建了名為 Nur 的要塞，山丘上至今還留著土坯城牆的遺跡，地下引水道
+kariz
+也被歸功於他。傳說還說，亞歷山大命部將築一座攻不破的堡壘，自己繼續東征，回來時大軍竟然攻不進去。這些是傳說，沒有同時代文獻能證明亞歷山大本人來過；可以確定的是，這裡的文化層很古老，考古發現可追溯到青銅時代，城牆遺跡「Pirosta
+牆」有研究者認為建於西元前 4 世紀，聚落圍繞著 Chashma
+泉水而生。伊斯蘭時代這裡又成了朝聖地：傳說先知穆罕默德的女婿阿里（Hazrat
+Ali）在此以手杖擊地湧出泉水，10 世紀史家 Narshakhi
+在《布哈拉史》中已記載人們來此朝拜，泉邊至今有清真寺與水池，池裡養著被視為神聖的鱒魚。</p>
+<p>我們住宿的山區村莊（如 Sentob、Hayat、Asraf 一帶）是另一種
+Nuratau：塔吉克語居民在溪谷梯田種核桃、杏與桑樹，養羊放牧，房子用石頭與泥磚砌成，驢子仍是常見的交通工具。2000
+年前後，聯合國開發計畫署（UNDP）與全球環境基金推動「Nuratau-Kyzylkum
+生物圈保護區」計畫，想法很實際：讓村民靠接待徒步旅客賺錢，就能少放牧、減輕保護區草場的壓力，家庭民宿（homestay）就是這樣發展起來的。要注意的是，這個生物圈保護區最終並未正式列入
+UNESCO 的世界生物圈保護區網絡（烏茲別克目前只有 Chatkal 與 Lower
+Amudarya 兩處）；真正存在的是 1975 年設立的 Nurata
+國家自然保護區，保護山脊的刺柏、野生核桃林，以及瀕危的謝韋爾佐夫盤羊（Severtsov
+argali）——這裡被認為是全球少數還能看到牠們野生族群的地方，Hayat
+村邊還有繁殖圍場。冬季山村安靜寒冷，重點不在觀光設施，而是跟主人家一起吃飯、喝茶，看山裡的生活節奏。</p>
+<p class="guide-src">來源：CyberLeninka 學術論文〈The historical and natural-geographical
+aspects of
+Nurota〉<a href="https://cyberleninka.ru/article/n/the-historical-and-natural-geographical-aspects-of-nurota" target="_blank" rel="noopener">https://cyberleninka.ru/article/n/the-historical-and-natural-geographical-aspects-of-nurota</a>
+；Wikipedia「Nurota」<a href="https://en.wikipedia.org/wiki/Nurota" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Nurota</a> ；Uzbek
+Travel「Nurata」<a href="https://uzbek-travel.com/about-uzbekistan/places/nurata/" target="_blank" rel="noopener">https://uzbek-travel.com/about-uzbekistan/places/nurata/</a>
+；Caravanistan「Nuratau
+mountains」<a href="https://caravanistan.com/uzbekistan/center/nuratau-mountains/" target="_blank" rel="noopener">https://caravanistan.com/uzbekistan/center/nuratau-mountains/</a>
+；Nuratau Travel 民宿介紹
+<a href="https://nuratau.com/about-us/sustainability/homestays" target="_blank" rel="noopener">https://nuratau.com/about-us/sustainability/homestays</a></p>
+</div></details><details class="guide-item"><summary>Gijduvan 吉杜萬 Gijduvan</summary><div class="guide-body">
+<p>Gijduvan 位在布哈拉東北方約 45
+公里，是前往撒馬爾罕路上的陶藝小鎮。聚落在阿拉伯征服前就已存在，10
+世紀史書開始提及，12
+世紀時是距布哈拉六帕拉桑（parasang，古代距離單位）的市集村莊。讓它出名的先是宗教：12
+世紀蘇菲大師 Abdul Khaliq Gijduvani（約
+1103–1179）在此傳道，他提倡的「默念」修行與八條準則，後來成為納克什班迪（Naqshbandi）教團的核心，他的陵墓至今仍是朝聖地。1433
+年，天文學家君主兀魯伯（Ulugh
+Beg）在他墓旁建了神學院——這是兀魯伯一生所建三座神學院（撒馬爾罕、布哈拉、Gijduvan）中最小、最晚的一座。</p>
+<p>但今天旅客停在 Gijduvan，多半是為了陶器。Gijduvan
+是布哈拉—撒馬爾罕陶藝流派的中心，風格和費爾干納谷地 Rishtan
+的藍綠釉完全不同：這裡用鉛釉燒出蜂蜜般的黃、赭、棕與綠，顏色在窯裡微微流動，圖案邊緣因此柔和暈開，這是
+Gijduvan
+陶器最容易辨認的特徵。紋樣以大朵花卉、玫瑰花結、葉形與鳥為主，顏料是本地礦物——錳出棕黑、銅出綠、鐵出黃赭。據說
+8–9 世紀此地已有陶器，15–16
+世紀鼎盛時，連布哈拉、撒馬爾罕的師傅都來這裡學藝；布哈拉汗國時期鎮上有
+41 家作坊。</p>
+<p>最有名的 Narzullaev 家族（又拼
+Narzulaev、Nazrullaev）傳承約七代，源頭可追溯到 1790 年出生的
+Sharifiddin Gijduvansky。家族在蘇聯時期經歷沒收財產與禁止私人經營，傳人
+Ibodullo Narzullaev（1927–1987）幼年喪父，靠繼父 Usman Umarov
+傳授技藝，後來在里加的陶瓷廠復興烏茲別克陶藝，1974
+年回鄉在家中設立作坊。他的兒子 Alisher（1953 年生）與 Abdullo（1963
+年生）接續至今，家中同時是作坊、陶藝博物館與民宿。參觀時可以看到完整的工序：本地陶土浸泡揉製、腳踩轆轤拉坯、白色化妝土打底、不打草稿直接手繪、入窯燒製。烏茲別克陶藝已在
+2023 年列入 UNESCO 人類非物質文化遺產代表名錄。</p>
+<p class="guide-src">來源：Wikipedia「Gʻijduvon」<a href="https://en.wikipedia.org/wiki/G%CA%BBijduvon" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/G%CA%BBijduvon</a>
+；Wikipedia「Ulugbek Madrasah
+(Gijduvan)」<a href="https://en.wikipedia.org/wiki/Ulugbek_Madrasah_(Gijduvan" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Ulugbek_Madrasah_(Gijduvan</a>)
+；Uzbek Travel「Gijduvon
+ceramics」<a href="https://uzbek-travel.com/about-uzbekistan/facts/gijduvon-ceramcis/" target="_blank" rel="noopener">https://uzbek-travel.com/about-uzbekistan/facts/gijduvon-ceramcis/</a>
+；Advantour「Alisher
+Nazrullaev」<a href="https://www.advantour.com/uzbekistan/artisans/alisher-nazrullaev.htm" target="_blank" rel="noopener">https://www.advantour.com/uzbekistan/artisans/alisher-nazrullaev.htm</a></p>
+</div></details><details class="guide-item"><summary>布哈拉 Bukhara</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Old_town_of_Bukhara_02.jpg/1600px-Old_town_of_Bukhara_02.jpg" target="_blank" rel="noopener" aria-label="看大圖：布哈拉 Bukhara"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Old_town_of_Bukhara_02.jpg/1280px-Old_town_of_Bukhara_02.jpg" alt="布哈拉 Bukhara" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p>布哈拉位在澤拉夫尚河（Zarafshan）綠洲上，撒馬爾罕以西約 225
+公里，是絲路上最古老的城市之一。官方常以西元前 500 年左右、今日 Ark
+城堡所在位置為建城起點，考古證據顯示此地聚落至少可追溯到西元前數世紀；它先後屬於波斯阿契美尼德帝國、希臘化王國與貴霜帝國，粟特商人從這裡把貨物運往唐朝長安與拜占庭君士坦丁堡。709
+年阿拉伯軍隊攻下布哈拉，892 年薩曼王朝（Samanids）的伊斯瑪儀（Ismail
+Samani）定都於此，布哈拉迎來第一個黃金時代：這是波斯語文藝復興的中心，詩人
+Rudaki 在此創作，醫學家伊本·西那（Avicenna，980
+年生於布哈拉近郊）也在此成長，當時的布哈拉被視為伊斯蘭世界的學術中心之一，足以與巴格達相提並論。</p>
+<p>1220 年成吉思汗攻陷並焚毀布哈拉，城市花了數十年才恢復；1370
+年納入帖木兒帝國版圖，但政治中心在撒馬爾罕，布哈拉相對沉寂。16
+世紀初，烏茲別克昔班尼王朝（Shaybanids）崛起，1533
+年後布哈拉成為汗國首都，迎來第二次建設高峰：我們這次看的 Kalyan
+清真寺、Mir-i-Arab 神學院、交易穹頂、Lyabi-Hauz
+水池廣場，大多是這個時期的作品。此後布哈拉先後是汗國與埃米爾國（Emirate）的首都，直到
+1920 年紅軍攻入、末代埃米爾出逃為止，前後作為首都的時間長達數百年。</p>
+<p>布哈拉為什麼保存得比撒馬爾罕完整？關鍵在於它「一直有人住、一直是首都，卻又沒有被大規模重建」。帖木兒把帝國的榮耀都堆在撒馬爾罕，布哈拉反而在
+16
+世紀由昔班尼王朝整體規劃出今日的城市格局，之後的朝代在原有街廓上修修補補，沒有推倒重來。1993
+年，布哈拉歷史中心以「中亞保存最完整的中世紀城市」列入 UNESCO
+世界遺產，範圍約 216
+公頃。走在老城裡，清真寺、神學院、穹頂市集與民居巷弄連成一片，不是孤立的古蹟，而是仍在運作的城市——這正是
+UNESCO 說的，布哈拉的價值在整體城市景觀，而不只是單棟建築。</p>
+<p class="guide-src">來源：Britannica「Bukhara」<a href="https://www.britannica.com/print/article/83938" target="_blank" rel="noopener">https://www.britannica.com/print/article/83938</a>
+；UNESCO 世界遺產中心「Historic Centre of Bukhara」評估文件
+<a href="https://whc.Unesco.org/document/153859" target="_blank" rel="noopener">https://whc.Unesco.org/document/153859</a> ；Wikipedia「History of
+Bukhara」<a href="https://en.wikipedia.org/wiki/History_of_Bukhara" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/History_of_Bukhara</a></p>
+</div></details><details class="guide-item"><summary>Ark 城堡 Ark Fortress</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Ark_of_Bukhara_%28%D0%A6%D0%B8%D1%82%D0%B0%D0%B4%D0%B5%D0%BB%D1%8C_%D0%90%D1%80%D0%BA._Buxoro_arki%29.jpg/1600px-Ark_of_Bukhara_%28%D0%A6%D0%B8%D1%82%D0%B0%D0%B4%D0%B5%D0%BB%D1%8C_%D0%90%D1%80%D0%BA._Buxoro_arki%29.jpg" target="_blank" rel="noopener" aria-label="看大圖：Ark 城堡 Ark Fortress"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Ark_of_Bukhara_%28%D0%A6%D0%B8%D1%82%D0%B0%D0%B4%D0%B5%D0%BB%D1%8C_%D0%90%D1%80%D0%BA._Buxoro_arki%29.jpg/1280px-Ark_of_Bukhara_%28%D0%A6%D0%B8%D1%82%D0%B0%D0%B4%D0%B5%D0%BB%D1%8C_%D0%90%D1%80%D0%BA._Buxoro_arki%29.jpg" alt="Ark 城堡 Ark Fortress" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p><strong>建造年代與建造者</strong>：城址至少可追溯到西元前 4–3
+世紀的土坯城牆，約西元 5 世紀起成為統治者居所；現存建築群主要形成於 16
+世紀昔班尼王朝之後，留存至今的房舍多為近三百年所建。</p>
+<p><strong>歷史故事</strong>：Ark
+是布哈拉的權力中心，一座城中之城。傳說《列王紀》（Shahnameh）的英雄
+Siyavash 在此建城並葬於此地；考古上，城堡建在人工土丘上，地下文化層厚達
+20
+公尺以上，層層疊著被毀又重建的堡壘。歷代埃米爾、維齊爾（宰相）、軍事將領與數千名僕役住在牆內，裡面有宮殿、後宮、謁見廳、清真寺、鑄幣廠、寶庫甚至地牢，儼然自給自足的小鎮。</p>
+<p>1220 年蒙古軍攻下 Ark；1920 年 9 月，紅軍在米哈伊爾·伏龍芝（Mikhail
+Frunze）指揮下以火炮與飛機轟炸城堡，末代埃米爾穆罕默德·阿里姆汗（Mohammed
+Alim
+Khan）帶著王室財寶逃往阿富汗，城內大火燒了數日。有一說認為埃米爾下令炸毀城堡，以免後宮等神聖處所被布爾什維克褻瀆。今日從廣場看城牆依舊雄偉，但牆內大半是廢墟與空地，保存或重建的是城門、坡道、謁見與加冕庭院（有大理石寶座）、清真寺與博物館建築。</p>
+<p><strong>建築看點</strong></p>
+<ul>
+<li><p>城牆周長約 790 公尺、高 16–20 公尺，圍出約 4
+公頃，整座城堡像一艘土黃色的船浮在平坦市區上</p></li>
+<li><p>入口由兩座 18
+世紀塔樓夾峙，上方有六拱廊的陽台，埃米爾曾在此俯瞰廣場</p></li>
+<li><p>謁見與加冕庭院是城內保存最古老的部分，歷代埃米爾在此登基，屋頂在
+1920 年轟炸中塌毀</p></li>
+<li><p>站上城牆東望，可看到 Kalyan 宣禮塔——兩者相距約 500
+公尺，是老城天際線的兩個錨點</p></li>
+</ul>
+<p><strong>拍照提示</strong>：城堡正門朝西，下午到傍晚光線正打在城牆上，12
+月底日落約 17:20，建議日落前一小時在 Registan 廣場拍全景；清晨則適合從
+Bolo Hauz 一側拍逆光剪影。</p>
+<p class="guide-src">來源：Wikipedia「Ark of
+Bukhara」<a href="https://en.wikipedia.org/wiki/Ark_of_Bukhara" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Ark_of_Bukhara</a> ；Central Asia
+Guide「Ark of
+Bukhara」<a href="https://central-asia.guide/uzbekistan/destinations-uz/bukhara/ark-of-bukhara/" target="_blank" rel="noopener">https://central-asia.guide/uzbekistan/destinations-uz/bukhara/ark-of-bukhara/</a></p>
+</div></details><details class="guide-item"><summary>Bolo Hauz 清真寺 Bolo Hauz
+Mosque</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Bolo_Hauz_Mosque%2C_Bukhara_%28483844%29_%282%29.jpg/1600px-Bolo_Hauz_Mosque%2C_Bukhara_%28483844%29_%282%29.jpg" target="_blank" rel="noopener" aria-label="看大圖：Bolo Hauz 清真寺 Bolo Hauz Mosque"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Bolo_Hauz_Mosque%2C_Bukhara_%28483844%29_%282%29.jpg/1280px-Bolo_Hauz_Mosque%2C_Bukhara_%28483844%29_%282%29.jpg" alt="Bolo Hauz 清真寺 Bolo Hauz Mosque" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p><strong>建造年代與建造者</strong>：1712
+年由阿斯特拉罕王朝（Ashtarkhanid）君主 Abulfayz Khan
+之母出資興建；今日所見的木柱門廊與小宣禮塔是 1914–1917 年末代埃米爾
+Sayyid Alim Khan 重修時所加，宣禮塔出自名匠 Shirin Muradov 之手。</p>
+<p><strong>歷史故事</strong>：Bolo Hauz 就在 Ark 城堡對面，隔著昔日的
+Registan 廣場——那裡曾是宣讀詔令與行刑的地方。直到 1920
+年，埃米爾每逢週五都從城堡走過廣場來此禮拜，據說儀式日還會在兩門之間鋪上地毯。它是老
+Registan
+廣場周邊唯一留存的建築，如今廣場已成公園，空曠本身就是歷史的證據。布爾什維克接管後，它在
+1920
+年代仍維持週五清真寺的功能，至今仍是實際使用的清真寺，不是博物館。</p>
+<p>名字 Bolo Hauz
+意為「水池邊」，指門前八角形的水池（hauz）。過去布哈拉靠運河與上百座石砌水池供水，蘇聯時期因衛生問題幾乎全數填平，這座池子是少數倖存者之一。</p>
+<p><strong>建築看點</strong></p>
+<ul>
+<li><p>夏季禮拜門廊（iwan）高約 12 公尺、42×10 公尺，由 20
+根細長的彩繪木柱支撐，柱頭是雕刻上色的鐘乳石飾（muqarnas）</p></li>
+<li><p>當地人稱它「四十柱清真寺」：20 根真柱子，加上水池裡的 20
+根倒影</p></li>
+<li><p>門廊天花板是彩繪木格天井，紅、綠、藍、金的圖案是布哈拉木工最後的輝煌之作</p></li>
+<li><p>後方是冬季禮拜廳，厚牆小窗、四根柱子撐起穹頂，與開放通風的夏季門廊正好互補——這是中亞氣候的建築智慧</p></li>
+</ul>
+<p><strong>拍照提示</strong>：清晨無風時水池倒影最完整，20 根柱子變 40
+根；12 月底日出約
+07:55，門廊朝東，剛好迎接第一道陽光，柱影與倒影同框最美。</p>
+<p class="guide-src">來源：Archnet「Bolo Havuz Masjidi」<a href="https://www.archnet.org/sites/2107" target="_blank" rel="noopener">https://www.archnet.org/sites/2107</a>
+；Wikipedia「Bolo Haouz
+Mosque」<a href="http://en.wikipedia.org/wiki/Bolo_Haouz_Mosque" target="_blank" rel="noopener">http://en.wikipedia.org/wiki/Bolo_Haouz_Mosque</a></p>
+</div></details><details class="guide-item"><summary>Kalyan 宣禮塔 Kalyan Minaret</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Kalan_Minaret_02.jpg/1600px-Kalan_Minaret_02.jpg" target="_blank" rel="noopener" aria-label="看大圖：Kalyan 宣禮塔 Kalyan Minaret"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Kalan_Minaret_02.jpg/1280px-Kalan_Minaret_02.jpg" alt="Kalyan 宣禮塔 Kalyan Minaret" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p><strong>建造年代與建造者</strong>：1127
+年由喀喇汗王朝（Karakhanids）君主 Arslan Khan Muhammad
+下令興建，建築師名為
+Bako，名字刻在塔身的磚帶銘文中。「Kalyan」意為「偉大」，完工時可能是中亞最高的建築。</p>
+<p><strong>歷史故事</strong>：這是 Arslan Khan
+的第二次嘗試——先前一座木頂宣禮塔完工不久就倒塌，於是新塔改為全磚砌築。約一百年後，1220
+年成吉思汗攻陷布哈拉，旁邊的週五清真寺被焚毀，宣禮塔卻留了下來。最有名的傳說是：成吉思汗仰頭看塔，帽子掉到地上，他彎腰撿起時說，連他這樣的人都向這座塔低頭了，它應該留下。史家認為更實際的理由是：實心磚塔拆起來費力，留著當瞭望塔反而有用。無論如何，它是布哈拉少數熬過蒙古征服的建築。</p>
+<p>它也有黑暗的一面：「死亡之塔」的別名來自記載——直到 20
+世紀初，死刑犯曾被從塔頂拋下處決。塔基傳說以駱駝奶調和的灰泥砌築、地基深達約
+10 公尺並墊蘆葦抗震，這些屬於地方說法；考古挖掘曾下探 13
+公尺仍未到底，足見地基之深。</p>
+<p><strong>建築看點</strong></p>
+<ul>
+<li><p>高約 46 公尺（各來源 45.6–48 公尺），基部直徑約 9
+公尺，向上收分為約 6 公尺</p></li>
+<li><p>塔身有 14
+道磚砌裝飾帶，每道圖案不同，全靠磚的排列方式變化，沒有上釉</p></li>
+<li><p>一道銘文帶以庫法體（Kufic）寫著 Arslan Khan
+的名字與建造年份</p></li>
+<li><p>塔頂是拱形燈籠層（lantern），宣禮員昔日在此呼喚禮拜；現在不開放攀登</p></li>
+</ul>
+<p><strong>拍照提示</strong>：Poi Kalyan
+廣場是經典角度，宣禮塔夾在清真寺與神學院之間；12
+月底下午斜射光會讓磚帶紋理立體起來，日落前後塔身轉為暖金色，藍調時刻（約
+17:30 後）配燈光也好看。</p>
+<p class="guide-src">來源：Wikipedia「Kalyan
+Minaret」<a href="https://en.wikipedia.org/wiki/Kalyan_Minaret" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Kalyan_Minaret</a> ；Lonely
+Planet「Kalon
+Minaret」<a href="https://www.lonelyplanet.com/points-of-interest/kalon-minaret/443693" target="_blank" rel="noopener">https://www.lonelyplanet.com/points-of-interest/kalon-minaret/443693</a></p>
+</div></details><details class="guide-item"><summary>Kalyan 清真寺 Kalyan Mosque</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Kalan_Mosque_01.jpg/1600px-Kalan_Mosque_01.jpg" target="_blank" rel="noopener" aria-label="看大圖：Kalyan 清真寺 Kalyan Mosque"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Kalan_Mosque_01.jpg/1280px-Kalan_Mosque_01.jpg" alt="Kalyan 清真寺 Kalyan Mosque" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p><strong>建造年代與建造者</strong>：現存建築 1514 年前後由昔班尼王朝的
+Ubaydullah Khan 下令興建（部分資料作 1515 年完工），建在 12
+世紀喀喇汗王朝週五清真寺的原址上。</p>
+<p><strong>歷史故事</strong>：Arslan Khan 在 1121
+年左右建了原來的週五清真寺與宣禮塔，1220
+年清真寺毀於蒙古軍。四百年後，年輕的 Ubaydullah
+成為布哈拉統治者，他刻意建一座能與撒馬爾罕比比哈努姆清真寺（Bibi-Khanym）比肩的大清真寺——這不只是宗教建築，更是政治宣示：他要把布哈拉打造成昔班尼王朝的新首都，而不是去爭奪對昔班尼人懷有敵意的撒馬爾罕。1533
+年他登上汗位，布哈拉果然成為汗國首都。</p>
+<p>清真寺可容納約一萬至一萬二千名禮拜者，除蘇聯時期外，一直是布哈拉的主要週五清真寺；1991
+年烏茲別克獨立後恢復禮拜功能至今。</p>
+<p><strong>建築看點</strong></p>
+<ul>
+<li><p>平面約 130×81
+公尺，採四伊萬（four-iwan）庭院格局，承襲帖木兒時代撒馬爾罕與赫拉特的傳統</p></li>
+<li><p>庭院四周是 288
+根柱子支撐的多穹頂迴廊，冬季與夏季各有禮拜空間</p></li>
+<li><p>米哈拉布（mihrab，朝向麥加的壁龕）上方覆著藍色大穹頂，是廣場上最醒目的色彩</p></li>
+<li><p>正門高大的 pishtaq（門樓）與對面 Mir-i-Arab
+神學院隔廣場相對，兩者軸線對齊</p></li>
+</ul>
+<p><strong>拍照提示</strong>：清晨開門前後庭院人少，迴廊的連續拱門與穹頂適合拍對稱構圖；傍晚從廣場拍門樓與宣禮塔同框，暖光打在釉面磚上顏色最飽和。</p>
+<p class="guide-src">來源：Wikipedia「Po-i-Kalyan」<a href="https://en.wikipedia.org/wiki/Mir-i_Arab_Madrassah" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Mir-i_Arab_Madrassah</a>
+；Central Asia
+Guide「Po-i-Kalyan」<a href="https://central-asia.guide/uzbekistan/destinations-uz/bukhara/poi-kalyan/" target="_blank" rel="noopener">https://central-asia.guide/uzbekistan/destinations-uz/bukhara/poi-kalyan/</a></p>
+</div></details><details class="guide-item"><summary>Mir-i-Arab 神學院
+Mir-i-Arab Madrasa</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Mir_Arab_madrasasi_7.jpg/1600px-Mir_Arab_madrasasi_7.jpg" target="_blank" rel="noopener" aria-label="看大圖：Mir-i-Arab 神學院 Mir-i-Arab Madrasa"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Mir_Arab_madrasasi_7.jpg/1280px-Mir_Arab_madrasasi_7.jpg" alt="Mir-i-Arab 神學院 Mir-i-Arab Madrasa" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p><strong>建造年代與建造者</strong>：1535–1536 年由 Ubaydullah Khan
+出資興建，獻給他的精神導師、來自葉門的謝赫 Abdullah
+Yamani——「Mir-i-Arab」意為「阿拉伯人的埃米爾」，是這位謝赫的稱號。</p>
+<p><strong>歷史故事</strong>：傳說這座神學院的經費來自贖金：Ubaydullah
+三度出征赫拉特，俘虜了三千多名波斯人，賣掉或贖回俘虜的錢用來建校。Ubaydullah
+本人與導師 Abdullah Yamani 都葬在神學院內。</p>
+<p>它最特殊的是「活著」：Mir-i-Arab
+是中亞少數幾乎不間斷運作至今的神學院，蘇聯時期是全蘇聯極少數獲准繼續招生的伊斯蘭學校之一，當時對面的
+Kalyan
+清真寺反而關閉——廣場兩側一邊是關閉的清真寺、一邊是運作的神學院，是很奇特的景象。因為現在仍在上課，遊客通常只能進入門廳，不能深入庭院。</p>
+<p><strong>建築看點</strong></p>
+<ul>
+<li><p>外觀約 73×55 公尺，內庭約 37×33 公尺，四面各有一座伊萬</p></li>
+<li><p>正門兩側有兩座藍色穹頂，是布哈拉天際線的標誌之一</p></li>
+<li><p>建築建在石砌基座上，補償廣場東側的地勢落差，讓門樓與對面清真寺在同一軸線上對齊</p></li>
+<li><p>門樓釉面磚的幾何與書法裝飾是 16 世紀昔班尼風格的代表</p></li>
+</ul>
+<p><strong>拍照提示</strong>：站在廣場中央拍神學院與宣禮塔的組合最經典；上午光線照在正門上，藍穹頂與磚塔的對比最鮮明。門廳內的光影也值得拍，但請尊重正在上課的學生，不要喧嘩。</p>
+<p class="guide-src">來源：Wikipedia「Po-i-Kalyan」<a href="https://en.wikipedia.org/wiki/Mir-i_Arab_Madrassah" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Mir-i_Arab_Madrassah</a>
+；Central Asia
+Guide「Po-i-Kalyan」<a href="https://central-asia.guide/uzbekistan/destinations-uz/bukhara/poi-kalyan/" target="_blank" rel="noopener">https://central-asia.guide/uzbekistan/destinations-uz/bukhara/poi-kalyan/</a></p>
+</div></details><details class="guide-item"><summary>交易穹頂
+Trading Domes (Toqi Zargaron / Toqi Telpak Furushon / Toqi
+Sarrafon)</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Tok-i-Zargoron_from_corner.jpg/1600px-Tok-i-Zargoron_from_corner.jpg" target="_blank" rel="noopener" aria-label="看大圖：交易穹頂 Trading Domes (Toqi Zargaron / Toqi Telpak Furushon / Toqi Sarrafon)"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Tok-i-Zargoron_from_corner.jpg/1280px-Tok-i-Zargoron_from_corner.jpg" alt="交易穹頂 Trading Domes (Toqi Zargaron / Toqi Telpak Furushon / Toqi Sarrafon)" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p><strong>建造年代與建造者</strong>：16
+世紀昔班尼王朝時期陸續興建。最古老的 Toqi Sarrafon（換錢商穹頂）建於
+1530 年代 Ubaydullah Khan 時期；Toqi Zargaron（珠寶商穹頂）1569–1570
+年、Toqi Telpak Furushon（帽商穹頂）1570–1571 年、Tim Abdullah
+Khan（絲綢市集廳）1577 年，多在 Abdullah Khan II
+掌權時期完成。原有五座十字路口穹頂，現存三座。</p>
+<p><strong>歷史故事</strong>：昔班尼王朝把布哈拉建成商業首都後，做了一件很聰明的事：直接在老城主要街道的十字路口上蓋磚穹頂，街道從穹頂下穿過，行人與駝隊在陰影中通行，兩旁是店鋪與作坊。每座穹頂專營一門生意，名字至今記錄著行業：Zargaron
+是珠寶商，曾容納 36 間金銀匠作坊；Telpak Furushon 賣
+telpak（一種羊皮毛帽）、頭巾與小帽；Sarrafon
+是換錢商，來自印度、波斯、俄羅斯與中國的商人在此兌換貨幣、辦理信用——伊斯蘭禁止放貸，這門生意多由印度教徒與猶太人經營。穹頂周邊還有商隊驛站（caravanserai）、作坊與浴場，構成完整的商業街區，貿易一直延續到
+20 世紀初。</p>
+<p><strong>建築看點</strong></p>
+<ul>
+<li><p>Toqi Zargaron 最大，約 45×43 公尺，蓋在老城兩條主街的古十字路口
+Chorsu 上，中央大穹頂周圍環繞小穹頂</p></li>
+<li><p>Toqi Telpak Furushon
+位在五條街交會處，平面因此不規則，中央廳是六邊形，穹頂下有十二邊形的採光鼓座</p></li>
+<li><p>Toqi Sarrafon 最小最古老，蓋在供水兩千多年的 Shahrud
+運河之上，裝飾相對華麗</p></li>
+<li><p>磚砌穹頂不靠木材、防火耐熱，夏天隔絕沙漠烈日，冬天擋風——是為商業而生的實用建築</p></li>
+</ul>
+<p><strong>拍照提示</strong>：穹頂內部光線從頂部開口灑下，正午到下午的光束最明顯；12
+月底日落早，傍晚店鋪燈光亮起、穹頂下人來人往，是拍市集氛圍的好時機。拍建築外觀則選清晨，巷弄人少。</p>
+<p class="guide-src">來源：Central Asia Guide「Trading Domes of
+Bukhara」<a href="https://central-asia.guide/uzbekistan/destinations-uz/bukhara/trading-domes-of-bukhara/" target="_blank" rel="noopener">https://central-asia.guide/uzbekistan/destinations-uz/bukhara/trading-domes-of-bukhara/</a>
+；Uzbekistan Wanderer「Bukhara’s Trading
+Domes」<a href="https://uzbekistanwanderer.com/bukhara-trading-domes/" target="_blank" rel="noopener">https://uzbekistanwanderer.com/bukhara-trading-domes/</a></p>
+</div></details><details class="guide-item"><summary>Lyabi-Hauz 水池廣場
+Lyabi-Hauz Ensemble</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Bukhara%2C_around_Lyabi-Hauz_Square_%286234994643%29.jpg/1600px-Bukhara%2C_around_Lyabi-Hauz_Square_%286234994643%29.jpg" target="_blank" rel="noopener" aria-label="看大圖：Lyabi-Hauz 水池廣場 Lyabi-Hauz Ensemble"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Bukhara%2C_around_Lyabi-Hauz_Square_%286234994643%29.jpg/1280px-Bukhara%2C_around_Lyabi-Hauz_Square_%286234994643%29.jpg" alt="Lyabi-Hauz 水池廣場 Lyabi-Hauz Ensemble" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p><strong>建造年代與建造者</strong>：水池與西側的 Nadir Divan-Beghi
+修道院（khanqah）建於 1619–1620 年，東側的 Nadir Divan-Beghi 神學院建於
+1622–1623 年，都是阿斯特拉罕王朝維齊爾 Nadir Divan-Beghi（Imam Quli Khan
+的叔父）出資；北側的 Kukeldash 神學院更早，建於 1568–1569
+年，是布哈拉最大的神學院。</p>
+<p><strong>歷史故事</strong>：「Lyabi-Hauz」波斯語意為「水池邊」。17
+世紀的布哈拉有八十多座這樣的水池，是全城的飲水來源，池邊有茶館、理髮店與市集；蘇聯時期因傳染病問題幾乎全數填平，Lyabi-Hauz
+是極少數保留下來、仍作為公共廣場中心的一座（中間曾乾涸多年，1950
+年代才重新注水）。水池約 42–46×36 公尺、深約 5 公尺，水由 Shahrud
+運河引入，沒有排水口，靠挑水夫一桶桶取走。</p>
+<p>有個流傳很廣的傳說：維齊爾看中這塊地，但一位猶太寡婦拒絕出售，他便命人挖引水渠繞過她家，地基被水侵蝕後房屋傾斜，寡婦只好換地離開，社區在新地建了布哈拉第一座猶太會堂——這是傳說，不是史實，但說明了這座池子在民間記憶中的份量。東側神學院原本是商隊驛站，建成後被汗下令改為神學院；它的門樓上有布哈拉最有名的馬賽克：兩隻神鳥
+Simurgh
+抓著白鹿，飛向一顆有著人臉的太陽——在伊斯蘭建築中出現具象生物圖案相當罕見。</p>
+<p><strong>建築看點</strong></p>
+<ul>
+<li><p>三面建築圍水池：北 Kukeldash 神學院（160 間學生房，約 80×60
+公尺）、西修道院（蘇菲行者住宿處）、東神學院</p></li>
+<li><p>東神學院門樓的 Simurgh 神鳥與人面太陽馬賽克，必看</p></li>
+<li><p>池邊老桑樹與石砌階梯狀池岸，是布哈拉人喝茶乘涼的日常場景</p></li>
+<li><p>廣場上有納斯魯丁（Nasreddin）騎驢的雕像——這位中亞民間故事的智者是熱門拍照點</p></li>
+</ul>
+<p><strong>拍照提示</strong>：清晨池面平靜，修道院與神學院的倒影完整；傍晚茶館燈光亮起、當地人聚集，是拍生活氣息的時刻。12
+月底日落約 17:20，藍調時刻池邊燈火與建築剪影最有味道。</p>
+<p class="guide-src">來源：Wikipedia「Lab-i Hauz」<a href="http://en.wikipedia.org/wiki/Lab-i_Hauz" target="_blank" rel="noopener">http://en.wikipedia.org/wiki/Lab-i_Hauz</a>
+；Tour to
+Uzbekistan「Lyabi-Hauz」<a href="https://tourtouzbekistan.com/destinations/uzbekistan/bukhara/lyabi-hauz/" target="_blank" rel="noopener">https://tourtouzbekistan.com/destinations/uzbekistan/bukhara/lyabi-hauz/</a></p>
+</div></details><details class="guide-item"><summary>Chor Minor 四塔門樓 Chor
+Minor</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Chor_Minor%2C_Bukhara.jpg/1600px-Chor_Minor%2C_Bukhara.jpg" target="_blank" rel="noopener" aria-label="看大圖：Chor Minor 四塔門樓 Chor Minor"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Chor_Minor%2C_Bukhara.jpg/1280px-Chor_Minor%2C_Bukhara.jpg" alt="Chor Minor 四塔門樓 Chor Minor" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p><strong>建造年代與建造者</strong>：1807 年由富裕的土庫曼裔布哈拉人
+Khalif Niyazkul 出資興建，當時是 Manghit 王朝埃米爾 Haydar
+在位期間；Niyazkul 也是 Kalyan 清真寺的伊瑪目。</p>
+<p><strong>歷史故事</strong>：Chor Minor
+波斯語意為「四座宣禮塔」，但這是第一個要破除的誤會：四座塔都不是宣禮塔，沒有宣禮員在上面呼喚過禮拜。它其實是一座神學院的門樓（darvazakhana）：原本的學院有學生房、庭院與水池，蘇聯時期學生房改成住宅、建築被拆去回收磚塊，只剩這座門樓孤零零地立在民居巷弄裡。門樓下層是入口廳，上層穹頂房間據說曾是圖書館；四座塔中一座有樓梯，其餘三座是儲藏室。</p>
+<p>四座塔的裝飾各不相同，引發了最受歡迎的解讀：有人在紋樣中看出十字架、基督教的魚、佛教轉經輪，以及祆教與伊斯蘭元素，說四塔代表四種宗教；也有人說是紀念建造者的四個女兒，或象徵布哈拉的四個王朝。這些都是後人的詮釋，Niyazkul
+的真正意圖沒有文獻記載。1995 年地下水沖蝕地基，東南塔倒塌，UNESCO
+緊急援助重建，仔細看有一座塔明顯較新。</p>
+<p><strong>建築看點</strong></p>
+<ul>
+<li><p>四座塔各有不同的磚砌與釉面紋樣，繞建築走一圈逐一比較</p></li>
+<li><p>塔頂藍色釉面小穹頂，遠看像四朵藍色花苞，是布哈拉明信片與紀念品的常見圖案</p></li>
+<li><p>建築本體比照片看起來小得多，約一棟大房子的尺度，藏在 Lyabi-Hauz
+東北方的巷弄裡</p></li>
+<li><p>旁邊還留著石砌水池與少數學生房遺跡</p></li>
+</ul>
+<p><strong>拍照提示</strong>：巷弄狹窄，廣角鏡頭才拍得全四塔；清晨或傍晚斜光下藍穹頂與磚牆對比最鮮明，正午頂光會讓紋樣變平。</p>
+<p class="guide-src">來源：Wikipedia「Chor Minor」<a href="https://en.wikipedia.org/wiki/Chor_Minor" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Chor_Minor</a>
+；Uzbekistan Wanderer「Chor
+Minor」<a href="https://uzbekistanwanderer.com/chor-minor-bukhara/" target="_blank" rel="noopener">https://uzbekistanwanderer.com/chor-minor-bukhara/</a></p>
+</div></details><details class="guide-item"><summary>薩曼王朝陵墓 Samanid
+Mausoleum（時間允許時）</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Samanid_Mausoleum%2C_Bukhara.jpg/1600px-Samanid_Mausoleum%2C_Bukhara.jpg" target="_blank" rel="noopener" aria-label="看大圖：薩曼王朝陵墓 Samanid Mausoleum（時間允許時）"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Samanid_Mausoleum%2C_Bukhara.jpg/1280px-Samanid_Mausoleum%2C_Bukhara.jpg" alt="薩曼王朝陵墓 Samanid Mausoleum（時間允許時）" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p><strong>建造年代與建造者</strong>：約 892–943
+年間建成，是薩曼王朝的家族陵寢，與開國君主伊斯瑪儀（Ismail
+Samani，892–907 年在位）關係最深；有文獻顯示伊斯瑪儀捐出墓地土地為父親
+Ahmad 建陵，入口銘文則出現其孫 Nasr II
+的名字，確切葬者至今仍有爭論。</p>
+<p><strong>歷史故事</strong>：這是布哈拉最古老的現存建築，也是薩曼王朝唯一留存至今的紀念性建築，UNESCO
+稱它是「10 世紀穆斯林建築在全世界保存最好的範例」。它能活過 1220
+年蒙古征服，靠的不是堅固，而是「消失」：陵墓位在低窪的墓園中，數百年間洪水淤泥與層層下葬的墳土逐漸把它埋到只剩穹頂，人們在上面繼續埋葬親人、把土丘當聖地祭拜，蒙古軍到來時根本不知道底下有座王陵。直到
+20 世紀初蘇聯考古學家才將它挖出，發現幾乎完好無損。</p>
+<p>正統遜尼派教法本來禁止在墓上建陵，這座陵墓的出現本身就標誌著中亞伊斯蘭建築的一個轉折：它把粟特、薩珊波斯的建築傳統與伊斯蘭的穹頂、尖拱結合，成為後來中亞陵墓建築的原型。</p>
+<p><strong>建築看點</strong></p>
+<ul>
+<li><p>平面約 10.8×10.8 公尺、高約 15 公尺，牆厚 1.8
+公尺，四面完全對稱，沒有正背面之分</p></li>
+<li><p>全建築只用燒磚一種材料，磚同時是結構也是裝飾：平放、側放、直立、成對、編織狀、玫瑰花結與圓盤紋，全靠排列方式變化，沒有上釉、沒有彩繪</p></li>
+<li><p>四角用
+squinch（帆拱）把方形平面轉成八邊形再托起圓穹頂，是波斯建築傳統的經典解法</p></li>
+<li><p>穹頂下方有一圈小拱廊，每面十個開口，讓厚重的立方體顯得輕盈，也引入光線</p></li>
+</ul>
+<p><strong>拍照提示</strong>：磚紋靠光影顯形，清晨與傍晚的低角度陽光會讓牆面像編織品一樣浮出紋理；12
+月底日出約
+07:55，陵墓在老城西側公園裡，清晨人少、光線斜射，是最佳時機。正午頂光下磚紋會幾乎消失。</p>
+<p class="guide-src">來源：Wikipedia「Samanid
+Mausoleum」<a href="https://en.wikipedia.org/wiki/Samanid_Mausoleum" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Samanid_Mausoleum</a> ；Uzbekistan
+Wanderer「Ismail Samani
+Mausoleum」<a href="https://uzbekistanwanderer.com/ismail-samani-mausoleum/" target="_blank" rel="noopener">https://uzbekistanwanderer.com/ismail-samani-mausoleum/</a></p>
+</div></details></div><div class="card pend-group guide-group" id="guide-g2"><h3>希瓦・沙漠城堡<span class="cnt">12/27–28</span></h3><details class="guide-item"><summary>希瓦 Khiva（城市介紹）</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/%D0%A1%D1%82%D0%B5%D0%BD%D0%B0_%D0%98%D1%87%D0%B0%D0%BD-%D0%9A%D0%B0%D0%BB%D1%8B_%28Ichan-kal%E2%80%99a_devori%2C_Itchan_Kala_walls%29.jpg/1600px-%D0%A1%D1%82%D0%B5%D0%BD%D0%B0_%D0%98%D1%87%D0%B0%D0%BD-%D0%9A%D0%B0%D0%BB%D1%8B_%28Ichan-kal%E2%80%99a_devori%2C_Itchan_Kala_walls%29.jpg" target="_blank" rel="noopener" aria-label="看大圖：希瓦 Khiva（城市介紹）"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/%D0%A1%D1%82%D0%B5%D0%BD%D0%B0_%D0%98%D1%87%D0%B0%D0%BD-%D0%9A%D0%B0%D0%BB%D1%8B_%28Ichan-kal%E2%80%99a_devori%2C_Itchan_Kala_walls%29.jpg/1280px-%D0%A1%D1%82%D0%B5%D0%BD%D0%B0_%D0%98%D1%87%D0%B0%D0%BD-%D0%9A%D0%B0%D0%BB%D1%8B_%28Ichan-kal%E2%80%99a_devori%2C_Itchan_Kala_walls%29.jpg" alt="希瓦 Khiva（城市介紹）" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p>希瓦位在烏茲別克西部的花剌子模（Khorezm）綠洲，阿姆河下游南岸，四周是克孜勒庫姆與卡拉庫姆兩片沙漠。花剌子模自古就是灌溉農業文明的中心，希瓦則是商隊穿越沙漠前往伊朗之前最後的補給站。城的起源可追溯到西元前數世紀，但今天看到的建築大多建於
+18、19 世紀。</p>
+<p>1511 年烏茲別克人控制花剌子模，建立希瓦汗國；17
+世紀阿姆河改道、舊都烏爾根奇缺水，首都才遷到希瓦。1804
+年起掌權的昆格拉特（Qungrat）王朝是希瓦的建設高峰期，今天內城裡的宮殿、經學院與宣禮塔，多半出自這一時期歷任可汗之手。</p>
+<p>希瓦也有沉重的一面。17 世紀到 1873
+年間，這裡是中亞主要的奴隸市場之一，土庫曼騎兵從波斯與俄國邊境擄人，送到希瓦販賣；1873
+年俄軍攻占希瓦時，汗國內據記載有約 29,300 名波斯奴隸。1873 年 6
+月俄軍由考夫曼將軍率領攻下希瓦，汗國成為俄國保護國，奴隸貿易被廢除；汗國名義上存續到
+1920 年才告終。</p>
+<p>內城伊欽卡拉（Ichan Kala）1990 年列入 UNESCO
+世界遺產，是中亞第一個入選的遺址。UNESCO
+稱它為中亞穆斯林建築保存完整、格局連貫的典範：約 10 公尺高的城牆內，有
+51 座重要建築與約 250
+棟傳統民居。希瓦不像撒馬爾罕或布哈拉那樣被大規模重建，走進城門，看到的幾乎是一座完整的汗國時代城市。</p>
+<p class="guide-src">來源：UNESCO 世界遺產中心
+<a href="https://whc.unesco.org/fr/list/?cid=31&amp;l=fr&amp;search&amp;id_states=uz&amp;description=1&amp;order=year&amp;type=cultural&amp;mode=list" target="_blank" rel="noopener">https://whc.unesco.org/fr/list/?cid=31&amp;l=fr&amp;search&amp;id_states=uz&amp;description=1&amp;order=year&amp;type=cultural&amp;mode=list</a>
+；大英百科全書 1911 年版「Khiva
+(khanate)」<a href="https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Khiva_(khanate" target="_blank" rel="noopener">https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Khiva_(khanate</a>)</p>
+</div></details><details class="guide-item"><summary>伊欽卡拉內城 Ichan Kala</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/%D0%A1%D1%82%D0%B5%D0%BD%D0%B0_%D0%98%D1%87%D0%B0%D0%BD-%D0%9A%D0%B0%D0%BB%D1%8B_%28Ichan-kal%E2%80%99a_devori%2C_Itchan_Kala_walls%29.jpg/1600px-%D0%A1%D1%82%D0%B5%D0%BD%D0%B0_%D0%98%D1%87%D0%B0%D0%BD-%D0%9A%D0%B0%D0%BB%D1%8B_%28Ichan-kal%E2%80%99a_devori%2C_Itchan_Kala_walls%29.jpg" target="_blank" rel="noopener" aria-label="看大圖：伊欽卡拉內城 Ichan Kala"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/%D0%A1%D1%82%D0%B5%D0%BD%D0%B0_%D0%98%D1%87%D0%B0%D0%BD-%D0%9A%D0%B0%D0%BB%D1%8B_%28Ichan-kal%E2%80%99a_devori%2C_Itchan_Kala_walls%29.jpg/1280px-%D0%A1%D1%82%D0%B5%D0%BD%D0%B0_%D0%98%D1%87%D0%B0%D0%BD-%D0%9A%D0%B0%D0%BB%D1%8B_%28Ichan-kal%E2%80%99a_devori%2C_Itchan_Kala_walls%29.jpg" alt="伊欽卡拉內城 Ichan Kala" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p><strong>建造年代與建造者</strong>：城牆基礎可追溯至西元前 5–4
+世紀，現存牆體與城內建築多為 17–19 世紀，昆格拉特王朝時期陸續建成；1990
+年列入 UNESCO 世界遺產。</p>
+<p><strong>歷史故事</strong></p>
+<p>「伊欽卡拉」意為「內城」或「內堡」。希瓦分為內城與外城迪尚卡拉（Dishan
+Kala）兩部分，外城的城牆與 11 座城門多已消失，內城則完整保留下來。內城約
+650×400
+公尺，南北向的長方形，走完一圈不用半小時，但裡面擠了宮殿、清真寺、經學院、陵墓、市集與民居。</p>
+<p>因為希瓦位置偏遠、汗國結束得晚，內城沒有經歷其他中亞古城那種大拆大建。1967
+年起它被劃為博物館保護區，1990
+年成為世界遺產。城裡至今仍有人居住，巷弄裡的土牆民居與紀念性建築並存，是它與撒馬爾罕、布哈拉最不一樣的地方。</p>
+<p><strong>建築看點</strong></p>
+<ul>
+<li><p>主街由西門奧塔門直通東門帕爾萬門，主要建築沿街分布</p></li>
+<li><p>51 座重要建築與約 250 棟傳統民居同在牆內</p></li>
+<li><p>土磚牆面、藍綠色釉磚與雕花木柱是全城的共同語言</p></li>
+<li><p>登上城牆或宣禮塔，可俯瞰完整的古城格局</p></li>
+</ul>
+<p><strong>拍照提示</strong>：12 月底日出約 08:15、日落約
+17:35。清晨主街人少，低角度陽光打在土牆與釉磚上最有層次；傍晚登牆拍全城剪影。</p>
+<p class="guide-src">來源：UNESCO
+<a href="https://whc.unesco.org/fr/list/?cid=31&amp;l=fr&amp;search&amp;id_states=uz&amp;description=1&amp;order=year&amp;type=cultural&amp;mode=list" target="_blank" rel="noopener">https://whc.unesco.org/fr/list/?cid=31&amp;l=fr&amp;search&amp;id_states=uz&amp;description=1&amp;order=year&amp;type=cultural&amp;mode=list</a>
+；Itchan Kala 條目 <a href="https://en.wikipedia.org/wiki/Itchan_Kala" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Itchan_Kala</a></p>
+</div></details><details class="guide-item"><summary>卡爾塔宣禮塔 Kalta Minor</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Kalta_Minor_01.jpg/1600px-Kalta_Minor_01.jpg" target="_blank" rel="noopener" aria-label="看大圖：卡爾塔宣禮塔 Kalta Minor"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Kalta_Minor_01.jpg/1280px-Kalta_Minor_01.jpg" alt="卡爾塔宣禮塔 Kalta Minor" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p><strong>建造年代與建造者</strong>：1852 年由穆罕默德·阿明汗（Muhammad
+Amin Khan，在位 1845–1855）下令興建，1855 年停工。</p>
+<p><strong>歷史故事</strong></p>
+<p>「卡爾塔」在烏茲別克語是「短」的意思，這座塔名副其實：現高約 29
+公尺，底座直徑卻有 14.2
+公尺，粗壯得像一隻鑲滿藍磚的巨桶。阿明汗原本計畫把它蓋到 70–80
+公尺，甚至想超越印度 73 公尺的顧特卜塔，成為伊斯蘭世界最高的宣禮塔。</p>
+<p>1855
+年，阿明汗在薩拉赫斯（Sarakhs）附近的戰役中陣亡，工程就此停擺，繼任者再也沒有續建。民間還流傳另一種說法：布哈拉的埃米爾想搶走建築師蓋更高的塔，可汗得知後下令處決，建築師逃走，塔便半途而廢——這是傳說，史實是可汗戰死。</p>
+<p><strong>建築看點</strong></p>
+<ul>
+<li><p>中亞唯一整座塔身、從底座到塔頂全部覆滿釉磚與馬約利卡磚的宣禮塔</p></li>
+<li><p>青綠、鈷藍、白色磚帶層層環繞，圖案每層不同</p></li>
+<li><p>塔身與旁邊的穆罕默德·阿明汗經學院相連，原設計為一組</p></li>
+<li><p>塔內不開放攀登，頂部就是未完工的平切面</p></li>
+</ul>
+<p><strong>拍照提示</strong>：西門進來第一眼就是它。上午順光時藍磚最鮮豔；日落前後側光能拍出磚帶的立體感，站在主街退遠一點用長焦壓縮塔與經學院。</p>
+<p class="guide-src">來源：Kaltaminor 條目 <a href="http://en.m.wikipedia.org/wiki/Kaltaminor" target="_blank" rel="noopener">http://en.m.wikipedia.org/wiki/Kaltaminor</a>
+；Uzbekistan Wanderer
+<a href="https://uzbekistanwanderer.com/kalta-minor-khiva/" target="_blank" rel="noopener">https://uzbekistanwanderer.com/kalta-minor-khiva/</a></p>
+</div></details><details class="guide-item"><summary>庫尼亞城堡 Kunya Ark</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Konya_Ark_towers_%28%D0%A6%D0%B8%D1%82%D0%B0%D0%B4%D0%B5%D0%BB%D1%8C_%D0%9A%D1%83%D0%BD%D1%8F-%D0%90%D1%80%D0%BA%2C_Ko%CA%BBhna_ark%29%2C_Itchan_Kala%2C_Khiva.jpg/1600px-Konya_Ark_towers_%28%D0%A6%D0%B8%D1%82%D0%B0%D0%B4%D0%B5%D0%BB%D1%8C_%D0%9A%D1%83%D0%BD%D1%8F-%D0%90%D1%80%D0%BA%2C_Ko%CA%BBhna_ark%29%2C_Itchan_Kala%2C_Khiva.jpg" target="_blank" rel="noopener" aria-label="看大圖：庫尼亞城堡 Kunya Ark"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Konya_Ark_towers_%28%D0%A6%D0%B8%D1%82%D0%B0%D0%B4%D0%B5%D0%BB%D1%8C_%D0%9A%D1%83%D0%BD%D1%8F-%D0%90%D1%80%D0%BA%2C_Ko%CA%BBhna_ark%29%2C_Itchan_Kala%2C_Khiva.jpg/1280px-Konya_Ark_towers_%28%D0%A6%D0%B8%D1%82%D0%B0%D0%B4%D0%B5%D0%BB%D1%8C_%D0%9A%D1%83%D0%BD%D1%8F-%D0%90%D1%80%D0%BA%2C_Ko%CA%BBhna_ark%29%2C_Itchan_Kala%2C_Khiva.jpg" alt="庫尼亞城堡 Kunya Ark" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p><strong>建造年代與建造者</strong>：1686–1688 年由阿朗汗（Arang
+Khan）始建，現存建築多為 19 世紀：謁見廳建於 1804–1806
+年艾爾圖扎爾汗時期，夏日清真寺建於阿拉庫利汗時期（1825–1842）。</p>
+<p><strong>歷史故事</strong></p>
+<p>庫尼亞城堡意為「舊城堡」，是可汗的堡壘宮殿，貼著內城西牆，面積約 1.2
+公頃。城中城裡有可汗的住所、謁見廳、最高法院、鑄幣廠、兵工廠、火藥庫、后宮、廚房與馬廄，等於把整個政權裝進一道牆裡。19
+世紀阿拉庫利汗在城東另建塔什霍夫利宮後，這裡才被叫作「舊」城堡，但可汗一直住到
+1920 年汗國覆滅。</p>
+<p>謁見廳（Kurinish
+Khana）院子中央有一座圓形平台，上面搭蒙古包接待遊牧鄰邦的使節——可汗用對方熟悉的方式接見他們。廳內的王座是複製品：1816
+年製的原座包著銀箔，1873
+年俄軍攻占希瓦後被運到莫斯科，至今藏於克里姆林宮。</p>
+<p><strong>建築看點</strong></p>
+<ul>
+<li><p>藍磚雙塔夾著的東門，是城堡唯一入口</p></li>
+<li><p>謁見廳伊萬（iwan）由兩根雕花木柱支撐，柱礎刻有詩人歷史學家阿加希的詩句</p></li>
+<li><p>夏日清真寺的藍白馬約利卡磚牆與木柱廊</p></li>
+<li><p>阿克謝赫博博（Ak Sheikh
+Bobo）瞭望塔是城堡最高點，俯瞰全城</p></li>
+</ul>
+<p><strong>拍照提示</strong>：瞭望塔是希瓦經典的日落點，12 月底約 17:35
+日落，建議 16:45 前登塔；冬季塔上風大，注意保暖與腳下土磚台階。</p>
+<p class="guide-src">來源：Konya Ark 條目 <a href="https://en.wikipedia.org/wiki/Konya_Ark" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Konya_Ark</a> ；All
+Uzbekistan <a href="https://alluzbekistan.com/en/joylar/kohna-ark" target="_blank" rel="noopener">https://alluzbekistan.com/en/joylar/kohna-ark</a></p>
+</div></details><details class="guide-item"><summary>朱瑪清真寺 Juma Mosque</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Juma_Mosque_%28Khiva%29_01.jpg/1600px-Juma_Mosque_%28Khiva%29_01.jpg" target="_blank" rel="noopener" aria-label="看大圖：朱瑪清真寺 Juma Mosque"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Juma_Mosque_%28Khiva%29_01.jpg/1280px-Juma_Mosque_%28Khiva%29_01.jpg" alt="朱瑪清真寺 Juma Mosque" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p><strong>建造年代與建造者</strong>：原址在 10
+世紀已有聚禮清真寺，阿拉伯地理學家穆卡達西曾記載；現存建築為 1788–1789
+年由汗國大臣阿卜杜拉赫曼·梅赫塔爾（Abdurahman Mehtar）主持重建。</p>
+<p><strong>歷史故事</strong></p>
+<p>朱瑪清真寺是希瓦的聚禮清真寺（週五清真寺），外觀卻低調得像一座土磚倉庫：沒有圓頂、沒有高聳門樓、沒有庭院。推門進去才發現，約
+55×46 公尺的單一禮拜大廳裡，立著約 212–213
+根雕花木柱，撐起一整片平屋頂，靠屋頂兩個採光口透進微光。</p>
+<p>重建時工匠沿用了舊寺與花剌子模各地建築的木柱，所以柱子年代橫跨近千年：約
+25 根屬 10–16
+世紀，其中最古老的幾根刻有庫法體阿拉伯銘文，可能來自花剌子模舊都卡特（Kath）；多數則是
+18 世紀以後雕的。站在柱林裡，等於走進一座花剌子模木雕博物館。</p>
+<p><strong>建築看點</strong></p>
+<ul>
+<li><p>約 212 根榆木柱排成 17 列，每根雕刻圖案都不相同</p></li>
+<li><p>柱身植物捲紋、幾何紋與銘文並存，柱礎是不同高度的石座，墊齊長短不一的柱子</p></li>
+<li><p>南門雕花木門刻有重建年代（伊斯蘭曆 1203 年，即西元 1788
+年）</p></li>
+<li><p>旁邊的宣禮塔約 32.5 公尺高，可登塔看屋頂與古城</p></li>
+</ul>
+<p><strong>拍照提示</strong>：室內光線昏暗，冬季更暗。建議用大光圈或拉高
+ISO，拍柱列縱深與採光口的光束；上午人少時最安靜。</p>
+<p class="guide-src">來源：Tour to Uzbekistan
+<a href="https://tourtouzbekistan.com/destinations/uzbekistan/khiva/juma-mosque-khiva/" target="_blank" rel="noopener">https://tourtouzbekistan.com/destinations/uzbekistan/khiva/juma-mosque-khiva/</a>
+；Uzbekistan Wanderer
+<a href="https://uzbekistanwanderer.com/juma-mosque-khiva/" target="_blank" rel="noopener">https://uzbekistanwanderer.com/juma-mosque-khiva/</a></p>
+</div></details><details class="guide-item"><summary>塔什霍夫利宮 Tash Khovli
+Palace</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Toshhovli_saroyi_devoriy_bezaklaridan_biri_03.jpg/1600px-Toshhovli_saroyi_devoriy_bezaklaridan_biri_03.jpg" target="_blank" rel="noopener" aria-label="看大圖：塔什霍夫利宮 Tash Khovli Palace"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Toshhovli_saroyi_devoriy_bezaklaridan_biri_03.jpg/1280px-Toshhovli_saroyi_devoriy_bezaklaridan_biri_03.jpg" alt="塔什霍夫利宮 Tash Khovli Palace" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p><strong>建造年代與建造者</strong>：1830–1841 年（多數記載 1830–1838
+年完工）由阿拉庫利汗（Allah Kuli Khan，在位 1825–1842）下令興建。</p>
+<p><strong>歷史故事</strong></p>
+<p>塔什霍夫利意為「石頭庭院」，是阿拉庫利汗在內城東側新建的王宮，與他同時興建的經學院、商隊驛站和有頂市集一起，把城市重心從西邊的舊城堡拉到東邊。宮殿占地約
+80×80 公尺，房間數各家說法不一，約 160 至 260
+間以上，圍繞三座庭院：北邊的后宮、東南的接見院（Ishrat
+Khovli）、西南的司法院（Arz Khovli）。</p>
+<p>相傳可汗要求兩年內完工，第一位建築師說做不到而被處死，工程實際花了約八年；據記載施工動用了約一千名奴隸勞工。后宮庭院南側五座高大的伊萬一字排開，四座屬四位合法妻子，最大的一座屬可汗本人，伊萬朝北背陽，是為躲避夏季烈日。</p>
+<p><strong>建築看點</strong></p>
+<ul>
+<li><p>后宮五座伊萬的藍白馬約利卡磚牆，從地面鋪到屋頂</p></li>
+<li><p>每座伊萬由單根雕花木柱支撐，柱身紋樣層層不同，柱礎為雕花大理石</p></li>
+<li><p>接見院與司法院院中有圓形平台，原用於搭蒙古包接待遊牧使節</p></li>
+<li><p>彩繪木天花板與磚牆的藍形成強烈對比</p></li>
+</ul>
+<p><strong>拍照提示</strong>：后宮伊萬朝北，冬季整天多為散射光，藍磚顏色最準；上午開門不久人最少，站在庭院北側拍五座伊萬全景。</p>
+<p class="guide-src">來源：Toshhovli Palace 條目
+<a href="https://en.wikipedia.org/wiki/Toshhovli_Palace" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Toshhovli_Palace</a>
+；Archnet（MIT）<a href="https://www.archnet.org/sites/2463" target="_blank" rel="noopener">https://www.archnet.org/sites/2463</a></p>
+</div></details><details class="guide-item"><summary>帕拉萬·馬哈茂德陵墓
+Pahlavan Mahmud Mausoleum</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Pahlavan_Mahmud_mausoleum.jpg/1600px-Pahlavan_Mahmud_mausoleum.jpg" target="_blank" rel="noopener" aria-label="看大圖：帕拉萬·馬哈茂德陵墓 Pahlavan Mahmud Mausoleum"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Pahlavan_Mahmud_mausoleum.jpg/1280px-Pahlavan_Mahmud_mausoleum.jpg" alt="帕拉萬·馬哈茂德陵墓 Pahlavan Mahmud Mausoleum" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p><strong>建造年代與建造者</strong>：墓主帕拉萬·馬哈茂德（1247–1326）；現存建築群形成於
+1664–1913 年，主體由穆罕默德·拉希姆汗一世於 1810
+年前後重建，阿拉庫利汗時期覆上馬約利卡磚。</p>
+<p><strong>歷史故事</strong></p>
+<p>希瓦的守護聖人是一位摔角手。馬哈茂德以製皮為業，同時是寫波斯語四行詩的詩人，傳說他走遍伊朗、阿富汗與印度參賽，一生未嘗敗績。他死後依遺願葬在自己的皮革作坊裡，墓地很快成為朝聖地。</p>
+<p>19
+世紀初，昆格拉特王朝把這裡改建為王室陵寢，讓歷代可汗葬在聖人腳邊，建築群陸續增建了可汗卡、朝聖者房舍與誦經室，占地約
+50×30
+公尺。它至今仍是活的聖地，不只是博物館，參觀時請保持安靜、衣著得體。</p>
+<p><strong>建築看點</strong></p>
+<ul>
+<li><p>青綠色肋形圓頂是希瓦最大的圓頂，也是內城唯一的大型青綠圓頂，頂端有鎏金飾球</p></li>
+<li><p>室內從地面到穹頂覆滿藍白馬約利卡磚，銘文帶抄錄馬哈茂德自己的詩句</p></li>
+<li><p>木雕門、石雕與金屬工藝集中一室，是希瓦工藝的精華</p></li>
+<li><p>陵墓不含在內城聯票內，需在門口另購票（現金）</p></li>
+</ul>
+<p><strong>拍照提示</strong>：圓頂從城牆或宣禮塔上看最完整；清晨 08:15
+日出後側光照在青綠磚上，顏色最飽和。室內拍攝前先確認現場規定。</p>
+<p class="guide-src">來源：Archnet（MIT）<a href="https://www.archnet.org/sites/2133" target="_blank" rel="noopener">https://www.archnet.org/sites/2133</a> ；Pahlavon
+Mahmud Complex 條目
+<a href="https://en.wikipedia.org/wiki/Pahlavon_Mahmud_Complex" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Pahlavon_Mahmud_Complex</a></p>
+</div></details><details class="guide-item"><summary>伊斯蘭·霍加宣禮塔與經學院
+Islam Khoja Minaret and Madrasa</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Khiva._Minaret_Islam_Khoja.jpg/1600px-Khiva._Minaret_Islam_Khoja.jpg" target="_blank" rel="noopener" aria-label="看大圖：伊斯蘭·霍加宣禮塔與經學院 Islam Khoja Minaret and Madrasa"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Khiva._Minaret_Islam_Khoja.jpg/1280px-Khiva._Minaret_Islam_Khoja.jpg" alt="伊斯蘭·霍加宣禮塔與經學院 Islam Khoja Minaret and Madrasa" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p><strong>建造年代與建造者</strong>：1908–1910
+年由大維齊爾（首相）伊斯蘭·霍加（Islam Khoja，1872–1913）出資興建。</p>
+<p><strong>歷史故事</strong></p>
+<p>伊斯蘭·霍加是可汗伊斯凡迪亞爾的岳父兼首相，也是汗國的改革派：他出錢辦醫院、郵電局、新式學校與發電廠。這組建築是他留給希瓦的紀念碑——全城最高的宣禮塔，配上全城最小的經學院，強烈對比據說是刻意的設計。</p>
+<p>塔高多數資料記載為 56.6 公尺，底座直徑 9.5
+公尺，塔身急遽收分，是希瓦最後也最高的一座宣禮塔。1913
+年，伊斯蘭·霍加在回家的路上遇刺身亡，距完工僅三年；七年後汗國覆滅，這座塔成了汗國末期的絕唱。</p>
+<p><strong>建築看點</strong></p>
+<ul>
+<li><p>塔身以青綠、藍、白釉磚帶環繞，磚帶圖案逐層變化</p></li>
+<li><p>塔內約 175 級陡峭旋轉磚梯，觀景台約在 45
+公尺高處，是全城最高觀景點</p></li>
+<li><p>經學院僅 42
+間學生房圍著小庭院，現為花剌子模應用藝術博物館</p></li>
+<li><p>造型借鑑 11–12 世紀花剌子模宣禮塔的傳統</p></li>
+</ul>
+<p><strong>拍照提示</strong>：登塔看日出或日落是希瓦最佳全景，12
+月底日落約 17:35，建議 16:30
+前上塔；梯道昏暗陡峭，冬季注意結冰與保暖。地面拍塔，退到巷口用廣角帶入經學院小庭院的對比。</p>
+<p class="guide-src">來源：Islam Khodja 條目 <a href="https://en.wikipedia.org/wiki/Islam_Khodja" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Islam_Khodja</a>
+；Uzbekistan Wanderer
+<a href="https://uzbekistanwanderer.com/islam-khoja-minaret/" target="_blank" rel="noopener">https://uzbekistanwanderer.com/islam-khoja-minaret/</a></p>
+</div></details><details class="guide-item"><summary>穆罕默德·阿明汗經學院
+Mohammed Amin Khan Madrasa</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Madrasa_Mohammed_Amin_Khan_Portail.JPG/1600px-Madrasa_Mohammed_Amin_Khan_Portail.JPG" target="_blank" rel="noopener" aria-label="看大圖：穆罕默德·阿明汗經學院 Mohammed Amin Khan Madrasa"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Madrasa_Mohammed_Amin_Khan_Portail.JPG/1280px-Madrasa_Mohammed_Amin_Khan_Portail.JPG" alt="穆罕默德·阿明汗經學院 Mohammed Amin Khan Madrasa" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p><strong>建造年代與建造者</strong>：1851–1855
+年（各家記載略有出入）由穆罕默德·阿明汗下令興建，設計出自工匠阿卜杜拉「金」之手。</p>
+<p><strong>歷史故事</strong></p>
+<p>這是希瓦最大的經學院，建成時也是中亞最大的經學院之一，規模大到必須拆掉一段城牆才容得下。兩層樓約
+125 間學生房（hujra）圍著大庭院，可容約 260
+名學生，並設有圖書館；據記載汗國最高法院也曾設在此。它與旁邊未完工的卡爾塔宣禮塔原是一組設計：一座完成、一座中斷，並肩紀念阿明汗的野心與結局。</p>
+<p>20 世紀後期起，經學院改為旅館，現在是 Orient Star
+Hotel，客人就睡在當年的學生房裡。非住客通常只能在門外與入口處參觀，庭院是否開放視飯店當日安排。</p>
+<p><strong>建築看點</strong></p>
+<ul>
+<li><p>面對西門廣場的高大門樓，藍磚裝飾為希瓦經學院之最</p></li>
+<li><p>上層學生房朝外開著深邃的尖拱涼廊，是希瓦經學院首創</p></li>
+<li><p>門樓壁龕裡的雕花木陽台</p></li>
+<li><p>與卡爾塔宣禮塔、庫尼亞城堡構成西門廣場的三角景觀</p></li>
+</ul>
+<p><strong>拍照提示</strong>：站在西門廣場把經學院門樓與卡爾塔宣禮塔同框，是希瓦最經典的畫面；清晨順光、遊客未到時最佳。</p>
+<p class="guide-src">來源：Muhammad Aminkhan Madrasah 條目
+<a href="https://en.wikipedia.org/wiki/Muhammad_Aminkhan_Madrasah" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Muhammad_Aminkhan_Madrasah</a> ；Central Asia
+Guide
+<a href="https://central-asia.guide/uzbekistan/destinations-uz/khiva/madrasahs-of-khiva/" target="_blank" rel="noopener">https://central-asia.guide/uzbekistan/destinations-uz/khiva/madrasahs-of-khiva/</a></p>
+</div></details><details class="guide-item"><summary>城牆與城門 City Walls and
+Gates</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/%D0%A1%D1%82%D0%B5%D0%BD%D0%B0_%D0%98%D1%87%D0%B0%D0%BD-%D0%9A%D0%B0%D0%BB%D1%8B_%28Ichan-kal%E2%80%99a_devori%2C_Itchan_Kala_walls%29.jpg/1600px-%D0%A1%D1%82%D0%B5%D0%BD%D0%B0_%D0%98%D1%87%D0%B0%D0%BD-%D0%9A%D0%B0%D0%BB%D1%8B_%28Ichan-kal%E2%80%99a_devori%2C_Itchan_Kala_walls%29.jpg" target="_blank" rel="noopener" aria-label="看大圖：城牆與城門 City Walls and Gates"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/%D0%A1%D1%82%D0%B5%D0%BD%D0%B0_%D0%98%D1%87%D0%B0%D0%BD-%D0%9A%D0%B0%D0%BB%D1%8B_%28Ichan-kal%E2%80%99a_devori%2C_Itchan_Kala_walls%29.jpg/1280px-%D0%A1%D1%82%D0%B5%D0%BD%D0%B0_%D0%98%D1%87%D0%B0%D0%BD-%D0%9A%D0%B0%D0%BB%D1%8B_%28Ichan-kal%E2%80%99a_devori%2C_Itchan_Kala_walls%29.jpg" alt="城牆與城門 City Walls and Gates" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p><strong>建造年代與建造者</strong>：牆基可追溯至西元前 5–4
+世紀，歷代以土磚重修加固，現存牆體與城門多為 17–19 世紀；西門奧塔門建於
+1842 年，1920 年被毀，1975 年依原貌修復。</p>
+<p><strong>歷史故事</strong></p>
+<p>伊欽卡拉的城牆以曬乾土磚（pakhsa）砌成，建在抬高的土壘上，高 8–10
+公尺，基部厚 5–6 公尺，全長約 2.2 公里，圍成約 650×400
+公尺的長方形。每隔約 30
+公尺突出一座圓形塔樓，牆頂有垛口。外城迪尚卡拉原本也有一圈約 6
+公里的城牆與 11 座城門，如今大多消失，只剩內城這一圈完整保留。</p>
+<p>四座城門各據一方：西門奧塔門（Ota
+Darvoza，「父親門」）是正門與售票處，進門左邊是庫尼亞城堡，右邊是阿明汗經學院與卡爾塔宣禮塔；東門帕爾萬門（Polvon
+Darvoza，「勇士門」）通往市集，1804–1806 年建；北門博格恰門（Bogcha
+Darvoza，「花園門」）附近有可登牆的路段；南門托什門（Tosh
+Darvoza，「石門」）外還看得到護城河遺跡。</p>
+<p><strong>建築看點</strong></p>
+<ul>
+<li><p>土磚牆體與圓塔的連續曲線，夕陽下呈金黃色</p></li>
+<li><p>城門通道兩側的塔樓與上方迴廊，原為防禦與收稅空間</p></li>
+<li><p>北段城牆可登牆步行，俯瞰內城屋頂與宣禮塔群</p></li>
+<li><p>南門外的護城河痕跡</p></li>
+</ul>
+<p><strong>拍照提示</strong>：傍晚在城牆外西側拍牆體與塔樓的長影，日落約
+17:35；登牆則選日出後或日落前一小時，拍帕拉萬圓頂與伊斯蘭·霍加塔同框。</p>
+<p class="guide-src">來源：Itchan Kala 條目 <a href="https://en.wikipedia.org/wiki/Itchan_Kala" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Itchan_Kala</a>
+；Tour to Uzbekistan
+<a href="https://tourtouzbekistan.com/destinations/uzbekistan/khiva/khiva-city-walls/" target="_blank" rel="noopener">https://tourtouzbekistan.com/destinations/uzbekistan/khiva/khiva-city-walls/</a></p>
+</div></details><details class="guide-item"><summary>花剌子模沙漠城堡（12/28
+前往努庫斯途中）</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Ayaz-Kala_03.jpg/1600px-Ayaz-Kala_03.jpg" target="_blank" rel="noopener" aria-label="看大圖：花剌子模沙漠城堡（12/28 前往努庫斯途中）"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Ayaz-Kala_03.jpg/1280px-Ayaz-Kala_03.jpg" alt="花剌子模沙漠城堡（12/28 前往努庫斯途中）" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p>阿姆河北岸、克孜勒庫姆沙漠邊緣，散布著數十座古代土磚城堡遺跡，傳統上稱為「埃利克卡拉」（Elliq
+Qala，意為「五十座城堡」）。它們是古代花剌子模沿綠洲邊緣防禦游牧民族的防線，2008
+年以「古代花剌子模沙漠城堡」之名列入 UNESCO
+世界遺產預備名單（尚未正式列入世界遺產）。12/28
+參觀的托普拉克卡拉與阿亞茲卡拉，是其中最具代表性的兩座。</p>
+</div></details><details class="guide-item"><summary>托普拉克卡拉 Toprak Kala</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Toprak-Kala_01.jpg/1600px-Toprak-Kala_01.jpg" target="_blank" rel="noopener" aria-label="看大圖：托普拉克卡拉 Toprak Kala"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Toprak-Kala_01.jpg/1280px-Toprak-Kala_01.jpg" alt="托普拉克卡拉 Toprak Kala" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p><strong>建造年代與建造者</strong>：西元 1–2
+世紀由花剌子模國王阿爾塔夫（Artav）始建，2–3
+世紀為花剌子模首都，城址使用至 5–6 世紀。</p>
+<p><strong>歷史故事</strong></p>
+<p>托普拉克卡拉不只是城堡，而是一座規劃完整的宮殿城市：約 500×350
+公尺的長方形城牆內，主街兩側是住宅區，東南角有神廟，西北角的高台上矗立國王宮殿。極盛時期人口約
+2,500 人。西元 305
+年前後阿弗里格王朝興起、政治中心遷往卡特之後，宮殿逐漸廢棄，城鎮延續到
+5–6 世紀才完全荒廢。</p>
+<p>1938 年，蘇聯考古學家謝爾蓋·托爾斯托夫（Sergey
+Tolstov）率領花剌子模考古隊在此展開發掘，挖出約 150
+間廳室、壁畫、泥塑浮雕，以及寫在皮革與木片上的宮殿檔案——這些文書是理解古代花剌子模行政與語言的關鍵。最好的壁畫與雕塑現藏聖彼得堡冬宮博物館，現場留下的是土磚宮殿的骨架。</p>
+<p><strong>建築看點</strong></p>
+<ul>
+<li><p>西北角三塔宮殿建在約 14
+公尺高的土磚平台上，遠望如一座土山</p></li>
+<li><p>發掘者依裝飾命名的大廳：國王廳、武士廳、舞面廳、鹿廳</p></li>
+<li><p>規整的街道與住宅遺跡，可辨認灶台與樓梯</p></li>
+<li><p>四周是鹽鹼平原與沙漠，冬季一片蒼茫</p></li>
+</ul>
+<p><strong>拍照提示</strong>：冬季日照低，土磚遺跡的陰影層次在上午與傍晚最明顯；登上宮殿平台俯拍全城格局，再退到城外用長焦拍宮殿與荒原的對比。遺跡無遮蔽，風大寒冷，注意保暖。</p>
+<p class="guide-src">來源：Toprak-Kala 條目 <a href="https://en.wikipedia.org/wiki/Toprak-Kala" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Toprak-Kala</a>
+；UNESCO 預備名單說明見
+<a href="https://en.wikipedia.org/wiki/Desert_castles_of_ancient_Khorezm" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Desert_castles_of_ancient_Khorezm</a></p>
+</div></details><details class="guide-item"><summary>阿亞茲卡拉 Ayaz Kala</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Ayaz-Kala-2.jpg/1600px-Ayaz-Kala-2.jpg" target="_blank" rel="noopener" aria-label="看大圖：阿亞茲卡拉 Ayaz Kala"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Ayaz-Kala-2.jpg/1280px-Ayaz-Kala-2.jpg" alt="阿亞茲卡拉 Ayaz Kala" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p><strong>建造年代與建造者</strong>：三座城堡分屬不同年代——阿亞茲卡拉 1
+號建於西元前 4 世紀末至前 3 世紀初，3 號為西元 1–2 世紀的駐軍城堡，2
+號為 6–8 世紀的封建城堡。</p>
+<p><strong>歷史故事</strong></p>
+<p>阿亞茲卡拉其實是三座城堡。最壯觀的 1 號堡立在約 100
+公尺高的山丘上，平面約 182×152
+公尺，建於花剌子模脫離波斯帝國獨立的年代，雙重城牆高逾 10
+公尺，牆內有拱形走廊，牆上開箭孔，是綠洲農民躲避游牧騎兵的避難所與駐軍堡壘，使用至西元
+1
+世紀。民間傳說中，牧羊人阿亞茲受國王之託築城，國王食言不肯把女兒嫁他，他便停工離去——考古發現這座堡確實從未完工。</p>
+<p>山丘下西南方的 2 號堡是 6–8
+世紀地主貴族的城堡，曾兩度遭火災；平原上的 3 號堡面積最大，約 260×180
+公尺，是西元 1–2
+世紀的駐軍城，周圍曾有農田、葡萄園與灌溉渠的痕跡。1937–1938
+年托爾斯托夫的考古隊發現並開始發掘此地；據說他正是站在阿亞茲卡拉的城牆上，望見遠方托普拉克卡拉的輪廓。</p>
+<p><strong>建築看點</strong></p>
+<ul>
+<li><p>1 號堡雙重土磚城牆與半圓形塔樓，保存驚人完整</p></li>
+<li><p>南門雙塔夾峙的甕城式入口，攻入者會暴露在弓箭手之下</p></li>
+<li><p>從 1 號堡俯瞰 2 號、3 號堡與克孜勒庫姆沙漠邊緣</p></li>
+<li><p>冬季枯草與鹽鹼地襯托土黃色牆體，荒涼感十足</p></li>
+</ul>
+<p><strong>拍照提示</strong>：爬上 1
+號堡山丘需要一點體力，冬季路面可能濕滑。日落前一小時登頂，低角度陽光把城牆染成金紅色，是沙漠城堡最經典的畫面；12/28
+日落約 17:35，留意回程時間。</p>
+<p class="guide-src">來源：Ayaz-Kala 條目 <a href="https://en.wikipedia.org/wiki/Ayaz-Kala" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Ayaz-Kala</a>
+；Central Asia Guide
+<a href="https://central-asia.guide/uzbekistan/destinations-uz/karakalpakstan/kalas-of-karakalpakstan/" target="_blank" rel="noopener">https://central-asia.guide/uzbekistan/destinations-uz/karakalpakstan/kalas-of-karakalpakstan/</a></p>
+</div></details></div><div class="card pend-group guide-group" id="guide-g3"><h3>努庫斯・Muynak<span class="cnt">12/29–30</span></h3><details class="guide-item"><summary>卡拉卡爾帕克斯坦與努庫斯
+Karakalpakstan &amp;amp; Nukus</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Nukus.jpg/1600px-Nukus.jpg" target="_blank" rel="noopener" aria-label="看大圖：卡拉卡爾帕克斯坦與努庫斯 Karakalpakstan &amp;amp;amp; Nukus"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Nukus.jpg/1280px-Nukus.jpg" alt="卡拉卡爾帕克斯坦與努庫斯 Karakalpakstan &amp;amp;amp; Nukus" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p>我們行程的最後一段，會離開烏茲別克人熟悉的綠洲城市，進入一個在行政上、語言上、風景上都不太一樣的地方：卡拉卡爾帕克斯坦共和國（Republic
+of
+Karakalpakstan）。它是烏茲別克境內的自治共和國，位在國土西北角，首府是努庫斯（Nukus）。它的面積約
+16.6
+萬平方公里，是烏茲別克各行政區中最大的，約占全國三分之一強，但人口只有約
+200
+萬。站在地圖上看，它夾在哈薩克與土庫曼之間，東邊是克孜勒庫姆沙漠（Kyzylkum），南邊接卡拉庫姆沙漠（Karakum），西邊是烏斯秋爾特高原（Ustyurt
+Plateau），中間則是阿姆河（Amu
+Darya）下游的河谷與三角洲——這條河，是這片土地幾千年來的生命線。</p>
+<p>這裡的主體民族卡拉卡爾帕克人（Karakalpaks），名字直譯就是「黑帽子」。他們是突厥語民族，語言和文化跟哈薩克人、諾蓋人比較接近，和烏茲別克語反而沒那麼像；卡拉卡爾帕克語與烏茲別克語同為當地官方語言。歷史上他們以遊牧、漁獵為生，16
+世紀末才首次出現在外人的文字紀錄裡，18
+世紀逐漸在阿姆河三角洲定居下來。1873
+年，希瓦汗國把阿姆河右岸割讓給俄羅斯帝國；蘇聯時期這裡先後成為自治州、自治共和國，1932
+年首府遷到努庫斯，1936 年併入烏茲別克蘇維埃社會主義共和國，1991
+年烏茲別克獨立後，維持自治共和國的地位至今。</p>
+<p>不過，別以為這裡自古就是荒漠。卡拉卡爾帕克斯坦正是古代花剌子模（Khorezm）文明的核心地帶：西元前
+500 年到西元 500
+年前後，靠著發達的灌溉系統，這裡是繁榮的農業區，阿姆河兩岸留下了五十多座古代堡壘遺址。這也是為什麼，後面要介紹的薩維茨基博物館裡，會有一整個展區是古代花剌子模的考古出土物。</p>
+<p>努庫斯這座城市本身年輕得很：1932
+年成為首府後才在蘇聯規劃下長出來，市區大致是棋盤格街道與蘇聯式建築，人口約
+30
+多萬。它不像希瓦有完整古城，也不像布哈拉有層層疊疊的宗教建築；來到這裡，節奏會慢下來，街道上聽到的語言、招牌上的文字（卡拉卡爾帕克語與烏茲別克語並列）都提醒你：這已經是另一個共和國了。也正因為這種「邊疆感」，當年薩維茨基把被禁的畫運到這裡，才沒有引起莫斯科文化官僚的注意——偏遠，在這裡曾經是一種保護。</p>
+<p>今天的卡拉卡爾帕克斯坦則以乾燥聞名：年降雨量只有約 75–100
+毫米，冬天冷、夏天熱。再加上鹹海（Aral
+Sea）萎縮帶來的鹽塵與氣候變化，這裡被視為中亞環境壓力最沉重的地區之一。努庫斯本身是一座蘇聯時期規劃的城市，街道寬直、建築方正，沒有撒馬爾罕或希瓦那樣的古蹟天際線；它的重要性不在城市本身，而在於它是通往鹹海地區的門戶，以及那座收藏了世界級藝術品、卻低調得不可思議的博物館。</p>
+<p><strong>來源</strong></p>
+<ul>
+<li><p>Britannica,
+Karakalpakstan：<a href="https://www.britannica.com/place/karakalpakstan" target="_blank" rel="noopener">https://www.britannica.com/place/karakalpakstan</a></p></li>
+<li><p>Wikipedia,
+Karakalpakstan：<a href="https://en.wikipedia.org/wiki/Karakalpakstan" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Karakalpakstan</a></p></li>
+</ul>
+</div></details><details class="guide-item"><summary>薩維茨基博物館
+Savitsky Museum（卡拉卡爾帕克斯坦國家藝術博物館）</summary><div class="guide-body"><figure class="guide-fig"><a href="https://upload.wikimedia.org/wikipedia/commons/5/5d/Uzbekistan_Nukus_museum.jpg" target="_blank" rel="noopener" aria-label="看大圖：薩維茨基博物館 Savitsky Museum（卡拉卡爾帕克斯坦國家藝術博物館）"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/5/5d/Uzbekistan_Nukus_museum.jpg" alt="薩維茨基博物館 Savitsky Museum（卡拉卡爾帕克斯坦國家藝術博物館）" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<h3 id="背景與歷史">背景與歷史</h3>
+<p>這座博物館正式名稱是「以 I. V.
+薩維茨基命名的卡拉卡爾帕克斯坦共和國國家藝術博物館」，大家都簡稱它薩維茨基博物館，常被形容為「沙漠中的羅浮宮」。它收藏了全世界第二大的俄羅斯前衛藝術（Russian
+avant-garde）收藏，規模僅次於聖彼得堡的俄羅斯博物館；館藏總數各來源說法不一，從
+82,000 件到超過 100,000
+件都有——數字差異來自計算方式與年份，可以確定的是，它是烏茲別克最大的博物館之一。我們安排在
+12 月 30 日上午參觀。</p>
+<p>故事的主角伊戈爾・薩維茨基（Igor
+Savitsky，1915–1984）是莫斯科出身的畫家兼考古學者。1950
+年他跟著考古學家托爾斯托夫（Sergey
+Tolstov）帶領的花剌子模考古民族學考察隊第一次來到卡拉卡爾帕克斯坦，愛上這片土地與文化，後來索性定居努庫斯。他先是搶救性地收集正在消失的卡拉卡爾帕克民間藝術——刺繡、地毯、銀飾、服飾、蒙古包配件；1966
+年他說服地方當局成立博物館，並成為首任館長，早期展品正是花剌子模堡壘的考古出土物與民間工藝品，大多是他親手收集來的。</p>
+<p>真正讓這座博物館名留青史的，是他接下來做的事。1930
+年代史達林定調「社會主義寫實主義」為唯一正確風格後，構成主義、立體主義、未來主義、新原始主義等前衛流派被打成「頹廢藝術」，許多藝術家被逮捕、流放、封殺，作品被銷毀或封存。1960–70
+年代，薩維茨基跑遍莫斯科、列寧格勒與各地，向這些藝術家的遺孀、子女和工作室買畫——常常是賒帳買，先打欠條、承諾多年後付款，博物館在他過世後還花了好幾年才還清債務。然後他把畫運回努庫斯這個「文化官僚根本不會注意的小城」。</p>
+<p>收藏能倖存，靠的正是偏遠。在莫斯科，這些畫可能被銷毀、賣到國外或鎖進地下室；在努庫斯，它們以「地方博物館藏品」的身分被編目、甚至掛上牆，地方當局多少知道他在買什麼，但選擇放手不管。薩維茨基生前，絕大多數藏品從未公開展出；直到
+1984 年他過世、1985 年蘇聯開始改革（Perestroika），以及 1991
+年烏茲別克獨立之後，外界才逐漸意識到這批收藏的規模與重要性。博物館現址的新館
+2003 年啟用，之後又擴建了兩棟建築。繼任館長巴巴納扎羅娃（Marinika
+Babanazarova，1984–2015
+年在任）把收藏帶到法國、德國、俄羅斯、美國巡展；這段故事也被拍成紀錄片《The
+Desert of Forbidden Art》（禁忌藝術的沙漠）。</p>
+<p>參觀時有個心理準備：這座博物館的展品密度遠超一般地方博物館，牆面掛滿、展櫃塞滿，很多畫作的作者在西方藝術史課本裡只占一行字，甚至完全缺席——不是因為他們不重要，而是因為他們的作品在蘇聯時期被封殺、在西方又無人知曉，幾乎只存在於這裡。換句話說，你在努庫斯看到的，有一部分是「如果沒有薩維茨基，世界就永遠看不到」的東西。這也是為什麼藝術史學界近年重新評價
+1920–30 年代蘇聯前衛藝術時，努庫斯成了繞不開的一站。我們 12 月 30
+日上午的時間有限，建議先直奔前衛藝術展廳，再回頭看民間藝術與古代花剌子模，不要平均用力。</p>
+<h3 id="看點">看點</h3>
+<ul>
+<li><p><strong>俄羅斯前衛藝術</strong>：館藏約 10,000
+件前衛藝術作品（繪畫、版畫、雕塑、素描），留意柳博芙・波波娃（Lyubov
+Popova）、羅伯特・法爾克（Robert Falk）、亞歷山大・舍甫琴科（Alexander
+Shevchenko）、克里門特・列德科（Kliment
+Redko）、雕塑家薇拉・穆希娜（Vera
+Mukhina）等在歐洲也享有盛名的名字。</p></li>
+<li><p><strong>亞歷山大・沃爾科夫（Alexander
+Volkov）</strong>：被視為烏茲別克前衛藝術之父，在塔什干創作、把中亞的城市與市集畫成帶有立體主義切面的形象。館內藏有他約
+100 幅畫，是全世界收藏他作品最多的博物館。</p></li>
+<li><p><strong>「東方前衛」（Avanguardia
+Orientalis）</strong>：定居中亞的藝術家用當代語言描繪本地生活，如烏斯托・穆明（Usto
+Mumin，本名 Alexander Nikolaev）細膩的風格、烏拉爾・坦西克巴耶夫（Ural
+Tansykbaev）與尼古拉・卡拉漢（Nikolai Karakhan）的早期作品。</p></li>
+<li><p><strong>卡拉卡爾帕克民間藝術</strong>：近萬件的銀飾、地毯、刺繡、服飾與木雕，是薩維茨基最早搶救的收藏，也是理解當地文化最直接的入口。</p></li>
+<li><p><strong>古代花剌子模展區</strong>：來自托普拉克卡拉（Toprak-kala）、托克卡拉（Tok-kala）、米茲達赫坎（Mizdakhkhan）等遺址的出土物，時間可追溯到西元前
+3 世紀，和我們前幾天在希瓦、沙漠堡壘看到的歷史正好接上。</p></li>
+</ul>
+<h3 id="拍照提示">拍照提示</h3>
+<p>館內拍攝規定以現場公告為準，先確認再舉機；12
+月底上午入館前，努庫斯冬日斜射的低角度陽光適合拍博物館建築外觀與周邊街道，進館後把時間留給畫本身。</p>
+<p><strong>來源</strong></p>
+<ul>
+<li><p>Wikipedia, Nukus Museum of
+Art：<a href="https://en.wikipedia.org/wiki/Nukus_Museum_of_Art" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Nukus_Museum_of_Art</a></p></li>
+<li><p>Karakalpakstan
+官方旅遊網站：<a href="https://karakalpakstan.travel/media-and-resources/media-and-resources-31/?lang=en" target="_blank" rel="noopener">https://karakalpakstan.travel/media-and-resources/media-and-resources-31/?lang=en</a></p></li>
+<li><p>Karakalpakstan
+官方旅遊網站（參觀理由）：<a href="https://karakalpakstan.travel/media-and-resources/media-and-resources-42/?lang=en" target="_blank" rel="noopener">https://karakalpakstan.travel/media-and-resources/media-and-resources-42/?lang=en</a></p></li>
+</ul>
+</div></details><details class="guide-item"><summary>木伊納克與鹹海 Muynak &amp;amp;
+the Aral Sea</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/%D0%9A%D0%BB%D0%B0%D0%B4%D0%B1%D0%B8%D1%89%D0%B5_%D0%BA%D0%BE%D1%80%D0%B0%D0%B1%D0%BB%D0%B5%D0%B9_%281%29.jpg/1600px-%D0%9A%D0%BB%D0%B0%D0%B4%D0%B1%D0%B8%D1%89%D0%B5_%D0%BA%D0%BE%D1%80%D0%B0%D0%B1%D0%BB%D0%B5%D0%B9_%281%29.jpg" target="_blank" rel="noopener" aria-label="看大圖：木伊納克與鹹海 Muynak &amp;amp;amp; the Aral Sea"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/%D0%9A%D0%BB%D0%B0%D0%B4%D0%B1%D0%B8%D1%89%D0%B5_%D0%BA%D0%BE%D1%80%D0%B0%D0%B1%D0%BB%D0%B5%D0%B9_%281%29.jpg/1280px-%D0%9A%D0%BB%D0%B0%D0%B4%D0%B1%D0%B8%D1%89%D0%B5_%D0%BA%D0%BE%D1%80%D0%B0%D0%B1%D0%BB%D0%B5%D0%B9_%281%29.jpg" alt="木伊納克與鹹海 Muynak &amp;amp;amp; the Aral Sea" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<h3 id="背景與歷史-1">背景與歷史</h3>
+<p>12 月 29 日我們要去的木伊納克（Muynak，烏茲別克語
+Moʻynoq），曾經是鹹海南岸一座繁忙的漁港。1960 年的鹹海面積約 68,000
+平方公里，是世界第四大湖（僅次於裏海、蘇必略湖、維多利亞湖），水位約海拔
+53.4 公尺，靠阿姆河與錫爾河（Syr
+Darya）兩條大河注入。木伊納克有港口、有漁船隊，還有一座全蘇聯最大的魚類加工廠之一，罐頭供應整個蘇聯；1963
+年它升格為市，和北岸的阿拉爾斯克（Aralsk）是鹹海沿岸唯二的城市。</p>
+<p>災難的起點是棉花。1950–60
+年代，蘇聯決心把中亞變成棉花（「白金」）產地，大規模把阿姆河與錫爾河的水引去灌溉沙漠農田，渠道總長數萬公里，許多未做防滲，漏水與蒸發驚人。注入鹹海的水量因此崩落，湖面從
+1960 年代開始退縮：1970–80 年代加速，鹽度上升、魚群大量死亡；1989
+年湖面分裂成北邊哈薩克境內的「小鹹海」（北鹹海）與南邊烏茲別克境內的「大鹹海」（南鹹海）；到
+2007 年，鹹海只剩原來面積的約一成。NASA
+引述長期研究鹹海的地理學者米克林（Philip Micklin）的估計：自 1960
+年以來，鹹海失去了約 88% 的表面積與 92% 的水量。2014 年 8 月，NASA
+衛星影像顯示南鹹海的東部盆地完全乾涸——這被認為是現代史上第一次，很可能也是約
+600 年來第一次。</p>
+<p>對木伊納克來說，海是一年一年「走掉」的。1980
+年代中後期海岸線已退到船隻無法出海，罐頭廠一度靠從俄羅斯運冷凍魚進來維持，1990
+年代初終究關廠，居民大量外移。乾涸的湖床變成一片含鹽與農藥殘留的荒漠，當地人稱它為「鹹海沙漠」（Aralkum）；強風捲起鹽塵，引發呼吸與其他健康問題，沒有了湖水調節，夏天更熱、冬天更冷。2010
+年聯合國秘書長潘基文親自到木伊納克，稱鹹海萎縮「顯然是世界最嚴重的環境災難之一」。至於木伊納克現在離水多遠，各來源數字不一——常見說法約
+100–150
+公里，端看量的是西邊較深的殘存水體還是東邊淺盆地、以及量測年份；可以確定的是，海岸線早已退到地平線之外，站在鎮上完全看不到水。</p>
+<p>復原的故事要分南北看，這點很容易被新聞標題誤導。北鹹海在哈薩克境內，2005
+年哈薩克在世界銀行貸款支持下完成科卡拉爾堤壩（Dike Kokaral，又譯
+Kok-Aral Dam），把錫爾河的水攔在北邊；到 2008 年北鹹海水位比 2003
+年回升約 12 公尺，鹽度下降，鯉魚、梭鱸等原生魚種回來，2013
+年前後漁業再度可行，阿拉爾斯克港也重新接近水邊。但我們要去的木伊納克在南鹹海——這裡沒有這樣的工程，阿姆河的水至今大多到不了鹹海，東部盆地已成沙漠，殘存水體主要縮在西側一條狹長地帶。換句話說，「鹹海復活」的消息是真的，但發生在幾百公里外的北邊；木伊納克看到的，是另一半故事。</p>
+<h3 id="看點-1">看點</h3>
+<ul>
+<li><p><strong>船隻墓園（Ship
+Graveyard）</strong>：舊港址、鹹海紀念碑下方的乾涸湖床上，十多艘鏽蝕的漁船與駁船擱在沙地上——過去曾有上百艘，多數已在困頓年代被拆賣廢鐵。船沒有沉，是海自己退開，把它們留在原地。</p></li>
+<li><p><strong>鹹海紀念碑與舊海岸線</strong>：站在原本是岸邊的土丘上往北望，眼前整片平坦荒漠曾經是海；紀念碑一帶有標示與方向牌，幫助想像當年的水位與距離。</p></li>
+<li><p><strong>木伊納克地方歷史／鹹海博物館</strong>：小而樸實，展出港口全盛期的照片、繪畫、漁網、船錨，甚至當年的魚罐頭；先看博物館再走下船隻墓園，感受會完全不同。</p></li>
+<li><p><strong>鎮上的痕跡</strong>：入口的魚形標誌、舊罐頭廠的殘骸、鹹鹹的白色表土與貝殼——這些細節比任何解說牌都更能說明這座城的過去。</p></li>
+<li><p><strong>新生的另一面</strong>：2018
+年起，木伊納克在乾涸湖床上舉辦電子音樂節
+Stihia，是中亞具代表性的音樂節之一；小鎮沒有隨海一起消失，只是換了一種方式存在。</p></li>
+</ul>
+<h3 id="拍照提示-1">拍照提示</h3>
+<p>12 月底日落約在 17:30
+前後，低角度冬陽會把鏽船的紅褐色與鹽地蒼白拉出強烈對比；風大且冷，鹽塵會傷器材，換鏡頭避開迎風面，也預留時間拍紀念碑往下俯瞰整片墓園的全景。</p>
+<p><strong>來源</strong></p>
+<ul>
+<li><p>NASA Earth Observatory, The Shrinking Aral Sea
+Recovers：<a href="https://science.nasa.gov/earth/earth-observatory/the-shrinking-aral-sea-recovers-46685/" target="_blank" rel="noopener">https://science.nasa.gov/earth/earth-observatory/the-shrinking-aral-sea-recovers-46685/</a></p></li>
+<li><p>Wikipedia, Aral
+Sea：<a href="https://en.wikipedia.org/wiki/Aral_Sea" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Aral_Sea</a></p></li>
+<li><p>Karakalpakstan 官方旅遊網站，Muynak
+船隻墓園：<a href="https://karakalpakstan.travel/museums-and-exhibitions/ship-graveyard/" target="_blank" rel="noopener">https://karakalpakstan.travel/museums-and-exhibitions/ship-graveyard/</a></p></li>
+<li><p>Karakalpakstan 官方旅遊網站，Muynak
+專文：<a href="https://karakalpakstan.travel/media-and-resources/media-and-resources-62/" target="_blank" rel="noopener">https://karakalpakstan.travel/media-and-resources/media-and-resources-62/</a></p></li>
+</ul>
+</div></details></div><div class="card pend-group guide-group" id="guide-g4"><h3>土庫曼（Leo 段）<span class="cnt">1/1–5</span></h3><details class="guide-item"><summary>土庫曼 Turkmenistan</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Camel-in-karakum-desert.jpg/1600px-Camel-in-karakum-desert.jpg" target="_blank" rel="noopener" aria-label="看大圖：土庫曼 Turkmenistan"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Camel-in-karakum-desert.jpg/1280px-Camel-in-karakum-desert.jpg" alt="土庫曼 Turkmenistan" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<p>土庫曼位於中亞西南部，西臨裏海，北接哈薩克與烏茲別克，南鄰伊朗與阿富汗。首都阿什哈巴德（Ashgabat）靠近南邊的科佩特山脈（Kopet-Dag）。這個國家最鮮明的地理印象是「沙漠中的綠洲」：大英百科全書指出，沙漠約占全國九成土地，其中卡拉庫姆沙漠（Karakum）占據中部廣大地區，是世界上最大的沙漠之一；人口與城市主要分布在山麓、阿姆河等河流沿岸的綠洲。</p>
+<p>卡拉庫姆不只是背景風景，也塑造了土庫曼的歷史與經濟。古代商隊在綠洲城市之間移動，留下梅爾夫、古烏爾根奇等絲路遺址；到了現代，沙漠地下豐富的天然氣成為國家重要收入來源。換句話說，同一片沙漠既保存了中世紀帝國的廢墟，也藏著讓達爾瓦扎火坑燃燒數十年的燃料。</p>
+<p>政治上，土庫曼在1925至1991年間是蘇聯的加盟共和國，1991年10月27日宣布獨立。大英百科全書形容它獨立後以威權、封閉的政府聞名。對旅客而言，這種封閉感很具體：行程通常須事先安排，並透過持牌旅行社與當地導遊進行，不像鄰近的烏茲別克那樣可以自由走動。拍照、網路與換匯也都有不少限制，出發前最好先有心理準備。</p>
+<p>不過，封閉不等於沒有看點。恰恰因為外國旅客少，古城遺址常顯得空曠安靜，沙漠夜空也少了光害。這趟1月初的旅程從北邊的古烏爾根奇進入，再深入卡拉庫姆住一晚蒙古包，正好把土庫曼的兩面放在同一天：白天看八百年前的帝國廢墟，晚上看蘇聯時代留下的燃燒火坑。</p>
+<p><strong>來源</strong></p>
+<ul>
+<li><p>Encyclopaedia Britannica,
+“Turkmenistan”：<a href="https://britannica.com/place/turkmenistan" target="_blank" rel="noopener">https://britannica.com/place/turkmenistan</a></p></li>
+<li><p>UNESCO World Heritage Centre,
+“Kunya-Urgench”：<a href="https://whc.unesco.org/en/list/1199/" target="_blank" rel="noopener">https://whc.unesco.org/en/list/1199/</a></p></li>
+</ul>
+</div></details><details class="guide-item"><summary>古烏爾根奇 Kunya-Urgench</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Kunya-Urgench-130381.jpg/1600px-Kunya-Urgench-130381.jpg" target="_blank" rel="noopener" aria-label="看大圖：古烏爾根奇 Kunya-Urgench"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Kunya-Urgench-130381.jpg/1280px-Kunya-Urgench-130381.jpg" alt="古烏爾根奇 Kunya-Urgench" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<h3 id="建造年代與背景">建造年代與背景</h3>
+<p>古烏爾根奇位於土庫曼西北部、阿姆河左岸，靠近烏茲別克邊境。這裡曾是花剌子模（Khorezm）的首都古爾甘吉（Gurganj），現存建築主要來自11至16世紀，2005年列入UNESCO世界遺產。UNESCO認為，這裡的建築技藝影響了伊朗、阿富汗，甚至16世紀印度蒙兀兒帝國的建築。</p>
+<h3 id="歷史故事">歷史故事</h3>
+<p>12世紀時，花剌子模沙王朝以古爾甘吉為都，城市繁盛，伊爾阿爾斯蘭與泰凱什等君主的名字與現存陵墓連結在一起。1221年，成吉思汗的兒子們率蒙古軍圍攻此城，城市在數月圍城後陷落並遭到大規模屠殺與摧毀；史料記載蒙古軍還破壞了阿姆河上的堤壩，水淹廢墟。這是蒙古征服花剌子模過程中最慘烈的戰役之一。</p>
+<p>城市後來在金帳汗國統治下復興，14世紀初總督庫特魯格帖木兒時期再度繁榮，圖拉貝克哈努姆陵墓與宣禮塔的修復都和這個時期有關。但1388年帖木兒又攻陷並夷平此城，加上阿姆河改道、水源減少，居民最終遷往他處。UNESCO指出，這裡被廢棄三百多年、後來作為墓地使用，反而讓遺址保存得比中亞許多古城完整。</p>
+<p>所以今天看到的不是一座「古城街道」，而是散落在空曠平原上的孤立紀念建築：宣禮塔、幾座陵墓、堡壘殘跡彼此相隔。空曠感本身就是歷史的一部分——城市消失了，只剩最堅固的磚造建築還站著。</p>
+<h3 id="看點">看點</h3>
+<ul>
+<li><p><strong>圖拉貝克哈努姆陵墓（Turabek Khanum
+Mausoleum）</strong>：傳統上與金帳汗國總督庫特魯格帖木兒之妻圖拉貝克哈努姆有關，但確切建造年代仍有爭議，可能在14世紀30年代，也可能晚至1360–70年代。最大看點是主廳穹頂內側保存完整的彩色馬賽克，星形與花卉幾何圖案像一片星空；外層的藍色錐形頂大多已崩塌。</p></li>
+<li><p><strong>庫特魯格帖木兒宣禮塔（Kutlug Timur
+Minaret）</strong>：高約60公尺，底部直徑約12公尺、頂部僅約2公尺，是遺址中最醒目的地標。塔身磚紋與庫法體銘文顯示它可能建於11至12世紀，庫特魯格帖木兒約在1330年修復它，因此以他的名字流傳。</p></li>
+<li><p><strong>蘇丹泰凱什陵墓（Sultan Tekesh
+Mausoleum）</strong>：傳統上認為是1172至1200年在位的花剌子模沙泰凱什之墓。方形磚造基座上是高聳的圓形鼓座與錐形帳篷頂，頂面有藍綠色釉磚幾何紋，規模明顯大於伊爾阿爾斯蘭陵墓。</p></li>
+<li><p><strong>伊爾阿爾斯蘭陵墓（Il Arslan
+Mausoleum）</strong>：約建於12世紀下半葉，被視為古烏爾根奇現存最古老的建築，傳統上歸於1156至1172年在位的伊爾阿爾斯蘭。磚造立方體配多面錐形頂，入口有雕刻陶土裝飾，形制樸素，正好和後來華麗的圖拉貝克哈努姆陵墓對照。</p></li>
+</ul>
+<h3 id="拍照提示">拍照提示</h3>
+<p>1月初日照角度低、光線斜，磚牆紋理與錐形頂的陰影會很立體；平原空曠，適合用長焦把孤塔與陵墓壓縮在同一畫面，也別忘了拍一張「建築很小、天地很大」的廣角，交代這座消失之城的尺度。</p>
+<h3 id="來源">來源</h3>
+<ul>
+<li><p>UNESCO World Heritage Centre,
+“Kunya-Urgench”：<a href="https://whc.unesco.org/en/list/1199/" target="_blank" rel="noopener">https://whc.unesco.org/en/list/1199/</a></p></li>
+<li><p>UNESCO俄羅斯網站，〈Kunya-Urgench: the Gem of
+Khoresm〉：<a href="https://unesco.ru/en/news/46-kunya-urgench/" target="_blank" rel="noopener">https://unesco.ru/en/news/46-kunya-urgench/</a></p></li>
+</ul>
+</div></details><details class="guide-item"><summary>達爾瓦扎地獄之門 Darvaza
+Gas Crater</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Darvasa_gas_crater_panorama_crop.jpg/1600px-Darvasa_gas_crater_panorama_crop.jpg" target="_blank" rel="noopener" aria-label="看大圖：達爾瓦扎地獄之門 Darvaza Gas Crater"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Darvasa_gas_crater_panorama_crop.jpg/1280px-Darvasa_gas_crater_panorama_crop.jpg" alt="達爾瓦扎地獄之門 Darvaza Gas Crater" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<h3 id="建造年代與背景-1">建造年代與背景</h3>
+<p>地獄之門位於卡拉庫姆沙漠中部、首都阿什哈巴德以北約260公里，靠近達爾瓦扎村。火坑直徑約60至70公尺、深約20至30公尺（不同來源量測略有差異），坑底與坑壁不斷冒出天然氣並燃燒。土庫曼官方稱它為「卡拉庫姆之光」（Shining
+of Karakum），「地獄之門」則是外國旅客熟悉的暱稱。</p>
+<h3 id="歷史故事-1">歷史故事</h3>
+<p>最廣為流傳的說法是：1971年蘇聯地質人員鑽探天然氣時，鑽穿地下氣穴，地面塌陷形成火坑；為了避免有毒氣體擴散，工程人員點火燃燒，原以為幾天或幾週就會熄滅，結果一燒數十年。但必須強調，這個版本缺乏公開的當時文件佐證，屬於流傳最廣的說法，而非完全證實的歷史。</p>
+<p>另一種說法來自當地地質人員：2013年首位下降到坑底的探險家喬治・庫魯尼斯（George
+Kourounis）告訴《國家地理》，當地地質人員認為塌陷可能發生在1960年代，火坑直到1980年代才被點燃；他也說找不到當年的事故紀錄。因此「1971年點火」常被引用，卻不能當成定論；能確定的是，這裡是鑽探事故後形成的天然氣火坑，且已燃燒數十年。</p>
+<p>政府多次表示想熄滅它：2010年時任總統別爾德穆哈梅多夫就曾要求專家處理；2022年1月他再次在電視上指示官員「找到熄滅火焰的方法」，理由包括環境與健康影響，以及寶貴天然氣白白燒掉。2025年6月，土庫曼國家天然氣公司（Turkmengaz）表示，透過在火坑周邊鑽新井、重啟舊井抽走氣源，燃燒強度已降低三倍以上，火光從幾公里外可見變成只能在近處看到。換句話說，火還在燒，但已明顯變小，未來景象可能和經典照片不同。</p>
+<h3 id="看點-1">看點</h3>
+<ul>
+<li><p><strong>坑緣俯瞰</strong>：站在坑邊能感受到熱氣與氣流，坑底數百處小火苗隨風搖曳，和照片裡「整坑大火」的印象可能不同，尤其在火勢減弱後。</p></li>
+<li><p><strong>日落到入夜的變化</strong>：天色越暗，火光越突出；沙漠地平線平坦，夕陽、暮色與火坑同框是經典畫面。</p></li>
+<li><p><strong>蒙古包營地夜景</strong>：在附近過夜能拍到營地燈光、星空與火坑微光同框，這是白天到訪看不到的。</p></li>
+<li><p><strong>沙漠本身</strong>：前往火坑的路穿越卡拉庫姆，沿途沙丘與荒漠公路同樣值得拍，別只盯著火坑。</p></li>
+</ul>
+<h3 id="拍照提示-1">拍照提示</h3>
+<p>1月初夜晚寒冷且風大，腳架務必穩固並注意保暖與電池耗電；火勢已減弱，建議用較長曝光與大光圈拍星空加火光，並在暮色未全暗時先拍一輪，保留沙漠與天空的層次。</p>
+<h3 id="來源-1">來源</h3>
+<ul>
+<li><p>National Geographic，〈Q&amp;A: The First-Ever Expedition to
+Turkmenistan’s “Door to
+Hell”〉：<a href="https://www.nationalgeographic.com/adventure/article/140716-door-to-hell-darvaza-crater-george-kourounis-expedition" target="_blank" rel="noopener">https://www.nationalgeographic.com/adventure/article/140716-door-to-hell-darvaza-crater-george-kourounis-expedition</a></p></li>
+<li><p>Smithsonian
+Magazine（2022年總統指示熄火報導）：<a href="https://www.smithsonianmag.com/smart-news/the-quest-to-extinguish-the-flames-of-turkmenistans-terrifying-gates-of-hell-firepit-180979458/" target="_blank" rel="noopener">https://www.smithsonianmag.com/smart-news/the-quest-to-extinguish-the-flames-of-turkmenistans-terrifying-gates-of-hell-firepit-180979458/</a></p></li>
+<li><p>土庫曼政府網站（2025年6月火勢降低三倍以上）：<a href="https://turkmenistan.gov.tm/en/post/95714/turkmenistans-achievements-reducing-methane-emissions-announced-tesc-2025" target="_blank" rel="noopener">https://turkmenistan.gov.tm/en/post/95714/turkmenistans-achievements-reducing-methane-emissions-announced-tesc-2025</a></p></li>
+</ul>
+</div></details><details class="guide-item"><summary>阿什哈巴德 Ashgabat</summary><div class="guide-body">
+<p>阿什哈巴德位在科佩特山脈北麓、卡拉庫姆沙漠邊緣的綠洲上，距伊朗邊境不遠。現代城市始於
+1881 年俄國建立的軍事要塞，1924
+年成為土庫曼蘇維埃社會主義共和國首都，1991
+年土庫曼獨立後續為首都。它不像布哈拉、希瓦那樣保存著中世紀街區，而是一座幾乎被二十世紀重寫過的城市：蘇聯式寬闊街道、整齊公園，加上獨立後鋪天蓋地的白色大理石。</p>
+<p>1948 年 10 月 6 日凌晨，規模約 7.3
+的強震重創全城，多數土磚與磚造建築倒塌或嚴重損毀，死亡人數至今眾說紛紜，估計從數萬到約十一萬不等。城市隨後依蘇聯規劃重建；到了
+1990
+年代以後，政府又以大理石立面、金色圓頂、噴泉與紀念碑，把首都塑造成國家形象的展示櫥窗。</p>
+<p>這份「白」並非只是形容詞。2013
+年，吉尼斯世界紀錄認定阿什哈巴德擁有全球密度最高的白色大理石覆面建築群：22
+平方公里內有 543 棟新建築，覆面面積達 4,513,584 平方公尺；長 12.6
+公里的中立土庫曼大道兩旁，就有 170
+棟。冬日一月初造訪，低角度陽光會讓整座城市在清晨與傍晚泛著柔和金光，但也要注意：政府建築、總統府、軍警與機場等處嚴禁拍照，拍攝前先問導遊，是在這裡最實用的禮貌與自保。</p>
+<p><strong>來源</strong>：Guinness World Records
+<a href="https://www.guinnessworldrecords.com/world-records/highest-density-of-white-marble-clad-buildings" target="_blank" rel="noopener">https://www.guinnessworldrecords.com/world-records/highest-density-of-white-marble-clad-buildings</a>
+；Britannica（Ashgabat
+條目摘要）<a href="https://mendel-preview.dev-ext.britannica.com/print/article/38218" target="_blank" rel="noopener">https://mendel-preview.dev-ext.britannica.com/print/article/38218</a>
+；英國政府旅遊建議
+<a href="https://www.gov.uk/foreign-travel-advice/turkmenistan/safety-and-security" target="_blank" rel="noopener">https://www.gov.uk/foreign-travel-advice/turkmenistan/safety-and-security</a></p>
+</div></details><details class="guide-item"><summary>土庫曼國家博物館
+National Museum of Turkmenistan</summary><div class="guide-body">
+<h3 id="建造年代與背景-2">建造年代與背景</h3>
+<p>現址的國家博物館於 1998 年 11 月 12
+日開幕，由歷史與民族誌博物館、美術博物館合併而成；其收藏源頭可追溯至
+1894 年籌設、1899 年開幕的裏海地區博物館。2009
+年兩側再增建民族誌與總統博物館，2013
+年改稱國家文化中心所屬國家博物館。</p>
+<h3 id="歷史故事-2">歷史故事</h3>
+<p>這裡是理解土庫曼歷史敘事的起點：從史前聚落、青銅時代的馬爾吉亞納（Margush）文明、帕提亞帝國的尼薩，到中世紀的梅爾夫與庫尼亞烏爾根奇，再到當代國家象徵，展廳把數千年壓縮在同一棟大理石建築裡。</p>
+<p>館藏規模各來源說法不一，常被引用的數字超過五十萬件，涵蓋考古、民族誌、繪畫、地毯、服飾、珠寶、武器與文件。對剛從烏茲別克過來的旅人而言，最值得對照的是尼薩出土的帕提亞象牙來通杯（rhyton，角形飲酒器）與戈努爾德佩的印章、金飾——它們提醒人：絲路不只經過撒馬爾罕與布哈拉，這片土地本身也曾是帝國與文明的中心。</p>
+<h3 id="看點-2">看點</h3>
+<ul>
+<li><p>尼薩帕提亞象牙來通杯與女神像</p></li>
+<li><p>戈努爾德佩的印章、珠寶與馬爾吉亞納文物</p></li>
+<li><p>梅爾夫、庫尼亞烏爾根奇相關的中世紀展品與模型</p></li>
+<li><p>土庫曼地毯、傳統服飾與銀飾</p></li>
+<li><p>1998
+年落在庫尼亞烏爾根奇附近的隕石等自然史展品（據旅遊資料）</p></li>
+</ul>
+<h3 id="拍照提示-2">拍照提示</h3>
+<p>據旅遊資料，館內通常禁止拍照且有工作人員陪同參觀；把相機收好，專心看展，建築外觀與對街旗杆再於導遊確認後拍攝。</p>
+<h3 id="來源-2">來源</h3>
+<p>土庫曼國家博物館官方網站 <a href="https://www.museum.gov.tm/en/content/1306" target="_blank" rel="noopener">https://www.museum.gov.tm/en/content/1306</a>
+；Advantour
+<a href="https://www.advantour.com/turkmenistan/ashgabat/history-and-ethnography-museum.htm" target="_blank" rel="noopener">https://www.advantour.com/turkmenistan/ashgabat/history-and-ethnography-museum.htm</a></p>
+</div></details><details class="guide-item"><summary>獨立紀念碑 Independence
+Monument</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Independence_Monument_%282%29_%2845993948702%29.jpg/1600px-Independence_Monument_%282%29_%2845993948702%29.jpg" target="_blank" rel="noopener" aria-label="看大圖：獨立紀念碑 Independence Monument"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Independence_Monument_%282%29_%2845993948702%29.jpg/1280px-Independence_Monument_%282%29_%2845993948702%29.jpg" alt="獨立紀念碑 Independence Monument" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<h3 id="建造年代與背景-3">建造年代與背景</h3>
+<p>紀念碑由土耳其 Polimeks 公司承建，2000 年動工、2001
+年落成，紀念土庫曼獨立十週年。總高 118 公尺：91 公尺塔身加上 27
+公尺鍍金構造，數字對應 1991 年 10 月 27 日的獨立日期。</p>
+<h3 id="歷史故事-3">歷史故事</h3>
+<p>這座紀念碑把國家象徵一次疊滿：基座形似傳統土庫曼氈帳（yurt），設計也取材於土庫曼少女的傳統頭飾；塔頂金色新月與五顆星，象徵五大土庫曼部落的團結。基座內設有展示土庫曼歷史與獨立歷程的展廳，塔上有直徑
+10 公尺的觀景台。</p>
+<p>紀念碑坐落在約 84,500 平方公尺的景觀園區中，階梯式水池、寬闊步道與 27
+尊土庫曼歷史英雄雕像環繞其間，中央另有首任總統薩帕爾穆拉特・尼亞佐夫的金色雕像。它既是紀念建築，也是一堂露天的國家歷史課——只是課本的編者，是國家本身。</p>
+<h3 id="看點-3">看點</h3>
+<ul>
+<li><p>91＋27 公尺的數字象徵與金色新月五星</p></li>
+<li><p>氈帳造型的基座與內部展廳</p></li>
+<li><p>27 尊英雄雕像與尼亞佐夫金像</p></li>
+<li><p>紀念公園的噴泉、水池與對稱軸線</p></li>
+</ul>
+<h3 id="拍照提示-3">拍照提示</h3>
+<p>一月初傍晚光線低斜，最適合拍金色塔頂與白色塔身的對比；紀念碑屬一般可拍的觀光地標，但仍先向導遊確認角度，避開警衛與政府建築入鏡。</p>
+<h3 id="來源-3">來源</h3>
+<p>Polimeks 資料經 Wikipedia 引用
+<a href="https://en.wikipedia.org/wiki/Independence_Monument_(Turkmenistan" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Independence_Monument_(Turkmenistan</a>)
+；Advantour
+<a href="https://www.advantour.com/turkmenistan/ashgabat/independence-park.htm" target="_blank" rel="noopener">https://www.advantour.com/turkmenistan/ashgabat/independence-park.htm</a></p>
+</div></details><details class="guide-item"><summary>中立拱門 Arch of Neutrality</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Ashgabat_monument_of_neutrality_IMG_5906_%2826044793751%29.jpg/1600px-Ashgabat_monument_of_neutrality_IMG_5906_%2826044793751%29.jpg" target="_blank" rel="noopener" aria-label="看大圖：中立拱門 Arch of Neutrality"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Ashgabat_monument_of_neutrality_IMG_5906_%2826044793751%29.jpg/1280px-Ashgabat_monument_of_neutrality_IMG_5906_%2826044793751%29.jpg" alt="中立拱門 Arch of Neutrality" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<h3 id="建造年代與背景-4">建造年代與背景</h3>
+<p>拱門建於 1998 年，原址在市中心，高 75
+公尺，由尼亞佐夫下令興建，紀念土庫曼的永久中立地位——該地位於 1995 年 12
+月 12 日獲聯合國大會決議承認與支持。2010
+年，繼任總統別爾德穆哈梅多夫下令將它拆遷至市區南端重組，現高約 95
+公尺。</p>
+<h3 id="歷史故事-4">歷史故事</h3>
+<p>三腳拱門頂端原有一尊 12
+公尺高的鍍金尼亞佐夫像，設計成隨太陽緩緩旋轉、永遠面向陽光，因而被戲稱為「追隨太陽的金人」。這是尼亞佐夫個人崇拜最著名的象徵之一；2010
+年遷移時，金像一度被拆下，後來裝回新址，但已不再旋轉。</p>
+<p>官方說法是遷移為了改善都市景觀，外界則普遍視為淡化前總統個人崇拜的一步。無論如何，今天它站在城市南緣的公園裡，少了市中心的壓迫感，反而更像一件被搬進博物館庭院的時代展品。</p>
+<h3 id="看點-4">看點</h3>
+<ul>
+<li><p>三腳拱門造型與頂端的鍍金尼亞佐夫像</p></li>
+<li><p>「金像曾追著太陽轉」的旋轉機制故事</p></li>
+<li><p>遷移前後高度與位置的變化</p></li>
+<li><p>拱門腿部的斜行電梯與觀景平台（開放狀況依當日安排）</p></li>
+</ul>
+<h3 id="拍照提示-4">拍照提示</h3>
+<p>冬日上午順光時金像最亮眼；用長焦壓縮三腳結構與科佩特山背景。屬觀光地標可拍，但勿把附近警衛或官方建築拍入畫面。</p>
+<h3 id="來源-4">來源</h3>
+<p>聯合國大會決議 A/RES/50/80
+<a href="https://digitallibrary.un.org/record/202725/files/A_RES_50_80-EN.pdf" target="_blank" rel="noopener">https://digitallibrary.un.org/record/202725/files/A_RES_50_80-EN.pdf</a>
+；Wikipedia <a href="https://en.wikipedia.org/wiki/Neutrality_Monument" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Neutrality_Monument</a> ；Atlas
+Obscura <a href="https://www.atlasobscura.com/places/arch-of-neutrality" target="_blank" rel="noopener">https://www.atlasobscura.com/places/arch-of-neutrality</a></p>
+</div></details><details class="guide-item"><summary>吉普恰克清真寺
+Gypjak Mosque / Turkmenbashi Ruhy Mosque</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Rustam_Minnikhanov%27s_trip_to_Turkmenistan_2008_11.jpg/1600px-Rustam_Minnikhanov%27s_trip_to_Turkmenistan_2008_11.jpg" target="_blank" rel="noopener" aria-label="看大圖：吉普恰克清真寺 Gypjak Mosque / Turkmenbashi Ruhy Mosque"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Rustam_Minnikhanov%27s_trip_to_Turkmenistan_2008_11.jpg/1280px-Rustam_Minnikhanov%27s_trip_to_Turkmenistan_2008_11.jpg" alt="吉普恰克清真寺 Gypjak Mosque / Turkmenbashi Ruhy Mosque" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<h3 id="建造年代與背景-5">建造年代與背景</h3>
+<p>清真寺位於阿什哈巴德以西的吉普恰克村——尼亞佐夫的故鄉，由法國 Bouygues
+公司承建，2004 年 10 月 22
+日開放。可容納約一萬名禮拜者，常被稱為中亞最大的清真寺之一；四座宣禮塔各高
+91 公尺，象徵 1991 年獨立。</p>
+<h3 id="歷史故事-5">歷史故事</h3>
+<p>它的爭議不在規模，而在牆上的字。清真寺內外同時刻有《古蘭經》經文與尼亞佐夫所著《魯赫納瑪》（Ruhnama，《靈魂之書》）的段落，主入口拱門上甚至寫著「《魯赫納瑪》是聖書，《古蘭經》是真主之書」。尼亞佐夫死後，其他清真寺已停止這種做法，唯獨這裡保留至今。</p>
+<p>清真寺旁是尼亞佐夫的陵墓，他於 2006 年 12
+月逝世後葬於此，與母親、兩位兄弟相鄰——他們死於 1948
+年大地震；父親的墓位則為象徵性設置。整座建築因此不只是禮拜場所，也是尼亞佐夫為自己預先安排的身後紀念地。</p>
+<h3 id="看點-5">看點</h3>
+<ul>
+<li><p>白色大理石、金色圓頂與四座 91 公尺宣禮塔</p></li>
+<li><p>《古蘭經》與《魯赫納瑪》並刻的銘文</p></li>
+<li><p>旁側的尼亞佐夫陵墓（通常不對外開放）</p></li>
+<li><p>容納萬人的主禮拜廳與地下停車場規模</p></li>
+</ul>
+<h3 id="拍照提示-5">拍照提示</h3>
+<p>一月初清晨或傍晚，金色圓頂在低光下最有層次；陵墓有士兵守衛，拍攝前務必問導遊，勿拍守衛，入內參觀需著裝端莊並遵守現場指示。</p>
+<h3 id="來源-5">來源</h3>
+<p>Wikipedia
+<a href="https://en.wikipedia.org/wiki/T%C3%BCrkmenba%C5%9Fy_Ruhy_Mosque" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/T%C3%BCrkmenba%C5%9Fy_Ruhy_Mosque</a> ；Atlas
+Obscura <a href="https://www.Atlasobscura.Com/places/turkmenbasy-ruhy-mosque" target="_blank" rel="noopener">https://www.Atlasobscura.Com/places/turkmenbasy-ruhy-mosque</a></p>
+</div></details><details class="guide-item"><summary>俄羅斯市集 Russian
+Bazaar / Gulistan Bazaar</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/A%C5%A1kabat_Gulistan_%282%29.JPG/1600px-A%C5%A1kabat_Gulistan_%282%29.JPG" target="_blank" rel="noopener" aria-label="看大圖：俄羅斯市集 Russian Bazaar / Gulistan Bazaar"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/A%C5%A1kabat_Gulistan_%282%29.JPG/1280px-A%C5%A1kabat_Gulistan_%282%29.JPG" alt="俄羅斯市集 Russian Bazaar / Gulistan Bazaar" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<h3 id="建造年代與背景-6">建造年代與背景</h3>
+<p>正式名稱為「古利斯坦貿易中心」，是土庫曼最大、最古老的室內市場之一，位在市中心。現今建築建於
+1972–1982 年間，屬蘇聯現代主義風格，由建築師弗拉基米爾・維索京設計；2001
+年由土耳其 Ekol 公司整修並覆上白色大理石。</p>
+<h3 id="歷史故事-6">歷史故事</h3>
+<p>「俄羅斯市集」之名可追溯至十九世紀末：當時俄國移民聚居、經商於此，市集因此得名，鄰近地區的商人也帶著貨物前來交易。一百多年後，它仍是阿什哈巴德日常生活的縮影——在大理石紀念碑與空曠大道之外，這裡有討價還價聲、香料氣味與真正的人群。</p>
+<p>市場內販售蔬果、香料、乾果、肉類、服飾與日用品，也能找到土庫曼地毯、羊皮帽
+telpek、刺繡小帽與紀念品。建築一角有雕塑家克雷奇・亞爾馬梅多夫的抽象雕塑，兼具通風口功能，是蘇聯時代公共藝術的典型手筆。</p>
+<h3 id="看點-6">看點</h3>
+<ul>
+<li><p>蘇聯現代主義屋頂結構與抽象雕塑</p></li>
+<li><p>香料、乾果、甜瓜乾與在地食材攤位</p></li>
+<li><p>地毯、telpek 羊皮帽、刺繡與銀飾紀念品</p></li>
+<li><p>觀察當地人日常採買的市井氣息</p></li>
+</ul>
+<h3 id="拍照提示-6">拍照提示</h3>
+<p>市集是全城最有生活感的拍攝地，但英國政府建議拍攝市場前先徵得同意；先買點小東西、微笑詢問攤主，比舉起相機硬拍更順利，冬日室內光線偏暗，宜用大光圈或提高
+ISO。</p>
+<h3 id="來源-6">來源</h3>
+<p>Wikipedia <a href="https://en.wikipedia.org/wiki/Russian_Bazaar,_Ashgabat" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Russian_Bazaar,_Ashgabat</a>
+；Stantrips
+<a href="https://www.stantrips.com/en/turkmenistan/sights/oriental-bazaars" target="_blank" rel="noopener">https://www.stantrips.com/en/turkmenistan/sights/oriental-bazaars</a>
+；英國政府旅遊建議
+<a href="https://www.gov.uk/foreign-travel-advice/turkmenistan/safety-and-security" target="_blank" rel="noopener">https://www.gov.uk/foreign-travel-advice/turkmenistan/safety-and-security</a></p>
+</div></details><details class="guide-item"><summary>木鹿古城 Merv</summary><div class="guide-body"><figure class="guide-fig"><a href="https://upload.wikimedia.org/wikipedia/commons/d/df/Sultan_Sanjar_mausoleum.jpg" target="_blank" rel="noopener" aria-label="看大圖：木鹿古城 Merv"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/d/df/Sultan_Sanjar_mausoleum.jpg" alt="木鹿古城 Merv" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<h3 id="建造年代與背景-7">建造年代與背景</h3>
+<p>木鹿位於穆爾加布河（Murgab）沖積綠洲、卡拉庫姆沙漠南緣，是絲路中亞段最古老、保存最完整的綠洲城市之一，1999年以「古木鹿國家歷史文化公園」列入UNESCO世界遺產。這裡不是一座城，而是幾座相鄰的圍牆城市排在一起：最古老的埃爾克卡拉（Erk
+Kala）、希臘化至薩珊時期的蓋奧爾卡拉（Gyaur
+Kala），以及中世紀的蘇丹卡拉（Sultan
+Kala）。9世紀初它曾是阿拔斯哈里發的首都，11至12世紀則是大塞爾柱帝國的首都。</p>
+<h3 id="歷史故事-7">歷史故事</h3>
+<p>埃爾克卡拉約建於西元前5世紀阿契美尼德波斯時期，是一座有護城河的多邊形要塞，城牆殘高約30米。塞琉古國王安條克一世（在位西元前281–261年）在此擴建希臘化城市「馬爾吉亞納的安條克」，即後來的蓋奧爾卡拉，方整的城牆每邊約2公里；它歷經帕提亞、薩珊到早期伊斯蘭時期，使用了約一千五百年，城內留有清真寺、佛塔與修道院遺跡，顯示這座絲路樞紐曾同時容納多種信仰。</p>
+<p>塞爾柱時期的蘇丹卡拉11世紀築起城牆，中心是蘇丹桑賈爾陵（Sultan Sanjar
+Mausoleum）。桑賈爾在位1118–1157年，陵墓約建於1157年前後，原屬大型宗教建築群；邊長約27米的磚造立方體上頂著直徑約17–18米的圓頂，精緻磚工、雕刻灰泥與壁畫殘跡，被UNESCO視為塞爾柱建築的傑作。城西外的大基茲卡拉（Great
+Kyz
+Kala）則是另一種震撼：約建於8世紀末至9世紀初（年代仍有爭議），是權貴的堡壘式宅邸（köshk），約42×38米，泥磚外牆做成一排排垂直的半八角形波紋壁柱，殘高約12米。</p>
+<p>1221年，成吉思汗之子拖雷攻陷木鹿，屠城成為中世紀史最慘烈的一頁。當代史家伊本・阿西爾（Ibn
+al-Athir）記載死者約70萬，稍晚的志費尼（Juvayni）更寫到130萬；但現代歷史人口學者估計當時木鹿人口僅略高於7萬，認為這些數字嚴重誇大——不過屠殺規模之大、城市就此衰落，並無疑義。站在空曠的土牆之間，很難想像這裡曾是絲路上數一數二的大都會。</p>
+<h3 id="看點-7">看點</h3>
+<ul>
+<li><p><strong>蘇丹桑賈爾陵</strong>：整片遺址唯一完整聳立的建築，入內抬頭看圓頂與拱券過渡結構。</p></li>
+<li><p><strong>大基茲卡拉</strong>：波紋狀泥磚外牆，近看才感受得到它的體量；旁邊還有較小的小基茲卡拉。</p></li>
+<li><p><strong>埃爾克卡拉與蓋奧爾卡拉</strong>：從高處俯瞰兩座古城的輪廓，一眼讀懂「城市搬家」的歷史。</p></li>
+<li><p><strong>蘇丹卡拉城牆</strong>：11–13世紀軍事建築，塔樓、暗門與城牆步道仍可辨認。</p></li>
+</ul>
+<h3 id="拍照提示-7">拍照提示</h3>
+<p>1月冬日太陽低斜，清晨與傍晚的側光最能打出基茲卡拉波紋牆的陰影節奏；桑賈爾陵用廣角低角度拍，能強調它在空原上的孤絕感。</p>
+<h3 id="來源-7">來源</h3>
+<ul>
+<li><p>UNESCO「Ancient
+Merv」：<a href="https://whc.unesco.org/en/list/886/" target="_blank" rel="noopener">https://whc.unesco.org/en/list/886/</a></p></li>
+<li><p>Britannica「Great Kyz
+Kala」：<a href="https://www.Britannica.Com/print/article/2238034" target="_blank" rel="noopener">https://www.Britannica.Com/print/article/2238034</a></p></li>
+<li><p>Archnet「Ahmed Sanjar
+Mausoleum」：<a href="https://www.archnet.org/sites/3954" target="_blank" rel="noopener">https://www.archnet.org/sites/3954</a></p></li>
+<li><p>蒙古屠城數字考證（學術論文）：<a href="http://eieco.org/files/ccl-article-2_zardykhan_f5L4.pdf" target="_blank" rel="noopener">http://eieco.org/files/ccl-article-2_zardykhan_f5L4.pdf</a></p></li>
+</ul>
+</div></details><details class="guide-item"><summary>科瓦塔地下湖 Kow-Ata
+Underground Lake</summary><div class="guide-body"><figure class="guide-fig"><a href="https://upload.wikimedia.org/wikipedia/commons/b/b7/Kow_Ata_Underground_Lake_-_Turkmenistan%2C_Baharden_%28Baharly%29_-_panoramio.jpg" target="_blank" rel="noopener" aria-label="看大圖：科瓦塔地下湖 Kow-Ata Underground Lake"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Kow_Ata_Underground_Lake_-_Turkmenistan%2C_Baharden_%28Baharly%29_-_panoramio.jpg" alt="科瓦塔地下湖 Kow-Ata Underground Lake" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<h3 id="建造年代與背景-8">建造年代與背景</h3>
+<p>科瓦塔是天然形成的喀斯特洞穴湖，位於科佩特山（Kopet
+Dag）北麓、巴哈爾利（Baharly／Bäherden）附近，距阿什哈巴德約100公里。「Kow-Ata」意為「洞穴之父」。洞穴全長約230–250米、寬12–50米不等；湖面位於洞口下方約55–60米處，沿長階梯下行才能抵達，陽光從未照進湖面。</p>
+<h3 id="歷史故事-8">歷史故事</h3>
+<p>這裡自古就是土庫曼人尋求療癒的地方，傳說（僅為傳說）講述一位牧羊人跟著一頭陌生的牛走進洞穴，遇見老人贈他一袋無花果葉，葉子原來是金子，他卻半路丟棄，回到洞口只剩一株無花果樹苗——據說至今仍在洞口附近生長。土庫曼官方資料記載，洞穴與地下湖的存在於1856年首次有科學紀錄，1896年當地報刊介紹後，巴哈爾利車站員工修了木梯方便下行，此後成為居民與旅客的熱門去處，現為國家保護的自然紀念物。</p>
+<p>湖水是溫泉性質，全年水溫維持約33–38°C；官方數據稱湖長約80米、寬約30米、最深約16米（不同測量略有出入，平均水深約10米）。水中含硫等礦物質，帶有淡淡硫磺味，當地人相信泡浴對風濕、皮膚與神經有益——這是民間說法，療效未經醫學證實。1月天寒地凍時鑽進洞裡泡一池溫水，是這趟行程最超現實的對比。</p>
+<h3 id="看點-8">看點</h3>
+<ul>
+<li><p><strong>下行長階梯</strong>：官方稱約350級，越往下空氣越暖、硫磺味越明顯。</p></li>
+<li><p><strong>湖面本身</strong>：無光的洞穴裡，藍綠色溫水在燈光下泛著霧氣。</p></li>
+<li><p><strong>洞穴大廳</strong>：高達約20米的石灰岩穹頂，規模出乎意料地宏大。</p></li>
+</ul>
+<h3 id="拍照提示-8">拍照提示</h3>
+<p>洞內光線昏暗且濕氣重，建議帶防水袋保護相機；用慢速快門拍水面霧氣與燈光倒影，比閃光燈直打更有氣氛。</p>
+<h3 id="來源-8">來源</h3>
+<ul>
+<li><p>土庫曼政府官方站「Kow-ata – underground lake of
+Baharly」：<a href="https://www.turkmenistan.gov.tm/en/post/1492/%E2%80%9Ckow-ata%E2%80%9D-%E2%80%93-underground-lake-of-baharly" target="_blank" rel="noopener">https://www.turkmenistan.gov.tm/en/post/1492/%E2%80%9Ckow-ata%E2%80%9D-%E2%80%93-underground-lake-of-baharly</a></p></li>
+<li><p>Kow Ata
+條目（洞穴尺寸彙整）：<a href="https://en.wikipedia.org/wiki/Kow_Ata" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Kow_Ata</a></p></li>
+</ul>
+</div></details><details class="guide-item"><summary>諾胡爾村 Nokhur Village</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Nokhur_village_%282%29_%2845390979642%29.jpg/1600px-Nokhur_village_%282%29_%2845390979642%29.jpg" target="_blank" rel="noopener" aria-label="看大圖：諾胡爾村 Nokhur Village"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Nokhur_village_%282%29_%2845390979642%29.jpg/1280px-Nokhur_village_%282%29_%2845390979642%29.jpg" alt="諾胡爾村 Nokhur Village" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<h3 id="建造年代與背景-9">建造年代與背景</h3>
+<p>諾胡爾是科佩特山中的山村，海拔約1,000米以上，在阿什哈巴德以西約兩小時車程的山谷裡。村民諾胡爾人（Nokhurli）是土庫曼人的一支，因地處偏遠，保留了許多獨特習俗，最著名的是村東的墓園：許多墓碑與木柱上固定著野山羊與公羊的彎角。</p>
+<h3 id="歷史故事-9">歷史故事</h3>
+<p>當地信仰認為，山羊角能驅逐邪靈、保護亡者，並幫助靈魂平安前往天堂；同樣的想法也出現在住家門口——有些人家門外掛著山羊頭骨。諾胡爾人自古敬重山羊的耐力與力量，這種崇拜被認為源自伊斯蘭傳入之前的信仰；如今村民是虔誠的穆斯林，羊角習俗卻與伊斯蘭葬禮並存，成為中亞「信仰融合」的經典例子，賓夕法尼亞大學的俄羅斯與東歐研究中心也如此介紹這座墓園。</p>
+<p>村民還流傳著自己是亞歷山大大帝士兵後裔的說法——這是地方傳說，並無史料證實，但它說明了這個封閉山村如何理解自己的來歷。部分墓旁有階梯狀石塊，據說是幫助亡者登天的台階。</p>
+<h3 id="看點-9">看點</h3>
+<ul>
+<li><p><strong>羊角墓園</strong>：成排墓碑頂著彎曲的羊角，全世界少見的景象。</p></li>
+<li><p><strong>村莊本身</strong>：石屋、陡峭巷弄與山谷景色，與阿什哈巴德的白色大理石完全是兩個世界。</p></li>
+<li><p><strong>門口的山羊頭骨</strong>：留意住家入口，同樣的護佑觀念延伸到日常生活。</p></li>
+</ul>
+<h3 id="拍照提示-9">拍照提示</h3>
+<p>1月山區光線清冷，墓園以長焦壓縮羊角的排列最有力量；但這是仍在使用的墓園，務必先問導遊、不要走進墓區（多數參訪指引要求在牆外觀看）、放低音量，有人掃墓時不要拍照；拍村民前先徵得同意，衣著宜端莊。</p>
+<h3 id="來源-9">來源</h3>
+<ul>
+<li><p>賓夕法尼亞大學 REES「Nokhur
+Cemetery」：<a href="https://rees.sas.upenn.edu/about/spotlight/nokhur-cemetery-turkmenistan" target="_blank" rel="noopener">https://rees.sas.upenn.edu/about/spotlight/nokhur-cemetery-turkmenistan</a></p></li>
+<li><p>Atlas Obscura「Nokhur
+Cemetery」：<a href="https://www.atlasobscura.com/places/3996" target="_blank" rel="noopener">https://www.atlasobscura.com/places/3996</a></p></li>
+<li><p>參訪禮儀整理：<a href="https://hiturkmenistan.com/blog/nokhur-village-turkmenistan" target="_blank" rel="noopener">https://hiturkmenistan.com/blog/nokhur-village-turkmenistan</a></p></li>
+</ul>
+</div></details><details class="guide-item"><summary>尼薩 Nisa</summary><div class="guide-body"><figure class="guide-fig"><a href="https://upload.wikimedia.org/wikipedia/commons/b/b2/Nisa_Fortress.jpg" target="_blank" rel="noopener" aria-label="看大圖：尼薩 Nisa"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/b/b2/Nisa_Fortress.jpg" alt="尼薩 Nisa" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
+<h3 id="建造年代與背景-10">建造年代與背景</h3>
+<p>尼薩位於阿什哈巴德以西約18公里、科佩特山腳下、巴吉爾村（Bagyr）旁，是帕提亞帝國最早、最重要的城市之一，2007年以「尼薩帕提亞要塞」列入UNESCO世界遺產。遺址分兩部分：山丘上的舊尼薩（Old
+Nisa）是王室堡壘與儀式中心，14公頃、不規則五邊形，夯土城牆基部厚8–9米、帶40多座矩形塔樓；新尼薩（New
+Nisa）則是25公頃的市鎮。帕提亞帝國從西元前3世紀中期延續到西元3世紀，是羅馬在東方最強勁的對手。</p>
+<h3 id="歷史故事-10">歷史故事</h3>
+<p>舊尼薩的古代名稱見於出土陶片文書，叫「米特里達特克特」（Mithradatkert），意為「米特里達特的堡壘」，一般認為與把帕提亞擴張成帝國的米特里達特一世（在位約西元前171–138年）有關。堡壘內有宮殿、神廟、寶庫與巨大的葡萄酒窖；出土的兩千多片帕提亞語陶片，記錄了王室莊園的酒類收支，是研究帕提亞語言與經濟的重要材料。</p>
+<p>最轟動的發現是1948–49年在「方形屋」（Square
+House）寶庫出土的數十件象牙來通杯（rhyton）：以象牙雕成彎角狀酒器，末端是翼獅、半人馬等神話生物，杯口浮雕刻著宙斯、赫拉、雅典娜等希臘神祇與酒神祭典場景，大型者容量可達2–3公升，是祭祀用的禮器而非日常酒杯。希臘神話刻在中亞工匠的象牙上，正是UNESCO所說的「中亞與地中海文化交匯」。珍品現多藏於阿什哈巴德的博物館，現場只剩土牆與地基。</p>
+<h3 id="看點-10">看點</h3>
+<ul>
+<li><p><strong>舊尼薩城牆與塔樓</strong>：夯土牆的體量感，站在牆下最能體會帕提亞王權。</p></li>
+<li><p><strong>方形屋與圓廳遺跡</strong>：寶庫與儀式大廳的地基，來通杯的出土地。</p></li>
+<li><p><strong>科佩特山背景</strong>：遺址背靠山脈，1月清晨光線斜照土牆，層次分明。</p></li>
+</ul>
+<h3 id="拍照提示-10">拍照提示</h3>
+<p>1月5日若清晨造訪，低角度陽光會把夯土牆的紋理與塔樓陰影拉得很立體；用城牆做前景、山脈做背景，能交代遺址的地理位置。</p>
+<h3 id="來源-10">來源</h3>
+<ul>
+<li><p>UNESCO「Parthian Fortresses of
+Nisa」：<a href="http://whc.unesco.org/en/list/1242" target="_blank" rel="noopener">http://whc.unesco.org/en/list/1242</a></p></li>
+<li><p>UNESCO俄羅斯委員會尼薩介紹（來通杯細節）：<a href="https://unesco.ru/en/news/48-nisa/" target="_blank" rel="noopener">https://unesco.ru/en/news/48-nisa/</a></p></li>
+</ul>
+</div></details></div>
+  </section>
+
   <section class="tab-panel" id="panel-reminders" role="tabpanel" aria-labelledby="tab-reminders" tabindex="0" hidden>
     <div class="panel-head">
       <span class="medallion" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-bag"/></svg></span>
@@ -3553,7 +4922,7 @@ function renderAll(){
 }
 
 /* ================= Tabs & navigation ================= */
-var TABS = ['overview','daily','reminders','tools','costs','pending','turkmen'];
+var TABS = ['overview','daily','guide','reminders','tools','costs','pending','turkmen'];
 function currentTab(){ var t = $('[role=tab][aria-selected=true]'); return t ? t.dataset.tab : 'overview'; }
 function activateTab(id, opts){
   opts = opts || {};
