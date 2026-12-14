@@ -2353,6 +2353,7 @@ footer .foot-title{display:block;font-family:var(--serif);font-size:.92rem;font-
       <div><h2>景點詳細介紹</h2></div>
     </div>
     <p class="guide-intro">依行程順序整理的城市與景點介紹：歷史、建築看點與冬季拍照提示。內容經 UNESCO、Britannica 等來源查證，傳說與史實有分開標明；每篇最後附來源。點標題展開。</p>
+    <div style="margin:12px 0 4px"><input id="guideSearch" type="search" placeholder="搜尋景點，例如：雷吉斯坦、Darvaza、博物館" aria-label="搜尋景點介紹" style="width:100%;padding:10px 14px;border:1px solid var(--hair-strong,#ccc);border-radius:12px;font-size:1rem;background:transparent;color:inherit"></div>
     <div class="dayjump" role="navigation" aria-label="快速跳到城市"><button type="button" class="dj-chip" data-goto="guide-g0">塔什干・撒馬爾罕</button><button type="button" class="dj-chip" data-goto="guide-g1">Nuratau・Gijduvan・布哈拉</button><button type="button" class="dj-chip" data-goto="guide-g2">希瓦・沙漠城堡</button><button type="button" class="dj-chip" data-goto="guide-g3">努庫斯・Muynak</button><button type="button" class="dj-chip" data-goto="guide-g4">土庫曼（Leo 段）</button></div>
     <div class="card pend-group guide-group" id="guide-g0"><h3>塔什干・撒馬爾罕<span class="cnt">12/21–23</span></h3><details class="guide-item"><summary>塔什干 Tashkent（城市介紹）</summary><div class="guide-body"><figure class="guide-fig"><a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Panama._Chorsu_bazaar001.jpg/1600px-Panama._Chorsu_bazaar001.jpg" target="_blank" rel="noopener" aria-label="看大圖：塔什干 Tashkent（城市介紹）"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Panama._Chorsu_bazaar001.jpg/1280px-Panama._Chorsu_bazaar001.jpg" alt="塔什干 Tashkent（城市介紹）" onerror="this.parentNode.parentNode.style.display='none'"></a><figcaption>點照片看大圖・照片來源 Wikimedia Commons</figcaption></figure>
 <p>塔什干是烏茲別克的首都，也是中亞最大的城市。它位在東北部的奇爾奇克河（Chirchiq
@@ -3915,6 +3916,7 @@ Nisa」：<a href="http://whc.unesco.org/en/list/1242" target="_blank" rel="noop
       </div>
     </section>
 
+    <p class="pay-sub">狀態說明：下方是還沒定案、等回覆的事項，勾選代表已解決（存在自己手機）；已確認的事項不在這裡重複列。金額或時間標「約」的是估計，以最終確認為準。</p>
     <div class="legend-row"><span class="legend-lbl">負責方</span><span class="owner agency">旅行社</span><span class="owner leo">Leo</span><span class="owner all">全員</span><span class="owner tm">Leo 段</span></div>
     <div class="dayjump" id="pendJump" role="navigation" aria-label="快速跳到待確認分組"></div>
     <div id="pendingGroups"></div>
@@ -5337,7 +5339,7 @@ function applyToday(){
   if (phase === 'before') {
     box.innerHTML = '<h3>第一天預覽 ・ 12/20（日）</h3>MU5008 桃園 T2 15:00 → 浦東 T1 17:05，晚上外灘夜景。<br><button type="button" class="btn small" data-goto="day-1220">看第一天行程 →</button>';
   } else if (phase === 'during' && d) {
-    box.innerHTML = '<h3>今天 ・ ' + md(d.key) + '（' + d.dow + '）</h3>' + esc(d.plan) + '<br><button type="button" class="btn small" data-goto="' + ids[0] + '">看今日行程 →</button>';
+    box.innerHTML = '<h3>今天 ・ ' + md(d.key) + '（' + d.dow + '）</h3>' + esc(d.plan) + (d.meet ? '<br>集合：' + esc(d.meet) : '') + (d.stay ? '<br>今晚住：' + esc(d.stay) : '') + (d.sun ? '<br>' + esc(d.sun) : '') + '<br><button type="button" class="btn small" data-goto="' + ids[0] + '">看今日行程 →</button>';
   } else {
     box.innerHTML = '<h3>旅程已結束</h3>願絲路的風景留在記憶裡。';
   }
@@ -6264,6 +6266,27 @@ document.addEventListener('visibilitychange', function(){ if (!document.hidden) 
       if(tr) tr.classList.toggle('paid-done',cb.checked);
     });
   });
+})();
+
+(function(){
+  var gs=document.getElementById('guideSearch');
+  if(gs){ gs.addEventListener('input',function(){
+    var q=gs.value.trim().toLowerCase();
+    document.querySelectorAll('#panel-guide .guide-item').forEach(function(it){
+      var hit=!q || it.textContent.toLowerCase().indexOf(q)>=0;
+      it.style.display=hit?'':'none';
+      if(q && hit) it.open=true;
+    });
+    document.querySelectorAll('#panel-guide .guide-group').forEach(function(g){
+      var any=false; g.querySelectorAll('.guide-item').forEach(function(it){ if(it.style.display!=='none') any=true; });
+      g.style.display=any?'':'none';
+    });
+  }); }
+  var who=''; try{ who=localStorage.getItem('silkroad-who')||''; }catch(e){}
+  if(who==='Faith'||who==='Megan'){
+    var tm=document.getElementById('tab-turkmen');
+    if(tm) tm.style.opacity='.55';
+  }
 })();
 </script>
 </body>
