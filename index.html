@@ -137,6 +137,16 @@ svg.ico{width:1.1em;height:1.1em;vertical-align:-.18em;flex:none}
 .split .n.na{font-size:.76rem;font-weight:400;color:var(--ink-soft);letter-spacing:.06em}
 .split tbody th[scope="row"]{font-weight:600;color:var(--ink)}
 .split .meta{display:block;margin-top:2px;font-size:.75rem;font-weight:400;color:var(--ink-soft);letter-spacing:.01em}
+.cashplan{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 6px}
+.cashplan .cp{background:var(--paper-2,#fff);border:1px solid var(--hair);border-radius:14px;padding:14px 14px 12px;position:relative}
+.cashplan .cp.me{border-color:rgba(162,70,42,.6);box-shadow:0 0 0 3px rgba(162,70,42,.1)}
+.cashplan .cp .who{font-size:.8rem;letter-spacing:.1em;color:var(--ink-2)}
+.cashplan .cp .big{font-size:1.45rem;font-weight:700;margin:2px 0 6px}
+.cashplan .cp ul{margin:0;padding-left:16px;font-size:.82rem;line-height:1.65;color:var(--ink-2)}
+.cashplan .cp .est{border-bottom:1px dashed rgba(150,115,40,.7)}
+@media(max-width:640px){.cashplan{grid-template-columns:1fr}}
+.paidchk{width:18px;height:18px;accent-color:#3d6b4c;vertical-align:-3px;margin-right:6px}
+tr.paid-done th,tr.paid-done td{opacity:.45;text-decoration:line-through}
 .split .cardpay{display:inline-block;margin-left:6px;padding:0 6px;border-radius:var(--r-pill);border:1px solid rgba(70,110,80,.3);background:rgba(70,110,80,.08);color:#3d6b4c;font-size:.66rem;font-weight:600;letter-spacing:.08em;line-height:1.6;vertical-align:1px}
 .split .maybe{display:inline-block;margin-left:6px;padding:0 6px;border-radius:var(--r-pill);border:1px solid rgba(150,115,40,.35);background:rgba(150,115,40,.08);color:#8a6a24;font-size:.66rem;font-weight:600;letter-spacing:.08em;line-height:1.6;vertical-align:1px}
 .split .cash{display:inline-block;margin-left:6px;padding:0 6px;border-radius:var(--r-pill);border:1px solid rgba(162,70,42,.28);background:var(--terra-pale);color:var(--terra);font-size:.66rem;font-weight:600;letter-spacing:.08em;line-height:1.6;vertical-align:1px}
@@ -3768,6 +3778,15 @@ Nisa」：<a href="http://whc.unesco.org/en/list/1242" target="_blank" rel="noop
       <span class="medallion" aria-hidden="true"><svg class="wide" viewBox="0 0 200 80"><use href="#i-wall"/></svg></span>
       <div><h2>費用備忘</h2><p>三人分攤以 MIMFRI 修正後的數字計算；Leo 未用機票與住宿扣除 US$115 已確認，逐項明細以旅行社最終帳單為準。Leo 全程還要付多少見下方總覽；Leo 後段行程的明細在最後一頁</p></div>
     </div>
+    <section class="block" aria-labelledby="cash-title">
+      <h3 class="sec-title" id="cash-title"><svg class="ico" aria-hidden="true"><use href="#i-coins"/></svg>出發前：每人換多少美金（12/18 前換好）</h3>
+      <div class="cashplan">
+        <div class="cp" data-who="Leo"><div class="who">LEO</div><div class="big">現金需求約 US$3,718</div><ul><li>尾款 1,187＋飯店 347＋還 Megan 311</li><li>土庫曼尾款 1,565＋接送 35</li><li><span class="est">落地簽約 70</span>・<span class="est">邊境約 60</span>・<span class="est">小費約 43</span>・<span class="est">Nukus 接送約 100</span></li></ul></div>
+        <div class="cp" data-who="Faith"><div class="who">FAITH</div><div class="big">換 US$1,900</div><ul><li>尾款 1,206＋飯店 259＋還 Megan 311</li><li><span class="est">落地簽約 70</span>・<span class="est">小費約 43</span>（當下三人分）</li><li>小鈔留 10×2＋5×3＋1×8</li></ul></div>
+        <div class="cp" data-who="Megan"><div class="who">MEGAN</div><div class="big">換 US$1,600</div><ul><li>尾款 1,206＋飯店 259</li><li><span class="est">落地簽約 70</span>・<span class="est">小費約 43</span>（當下三人分）</li><li>另收 Leo、Faith 各還 311</li><li>小鈔留 10×2＋5×3＋1×8</li></ul></div>
+      </div>
+      <p class="pay-sub">虛線底＝估計金額，其餘為已確認。鈔票要 2013 年後新版、票面乾淨平整；尾款抵達塔什干當天付美金現金，記得拿收據。最終帳單未到，尾款分配約 ±US$84，以旅行社最終帳單為準。</p>
+    </section>
     <section class="block" aria-labelledby="fee-title">
       <h3 class="sec-title" id="fee-title"><svg class="ico" aria-hidden="true"><use href="#i-coins"/></svg>烏茲別克團費（每人）</h3>
       <div class="fee-grid">
@@ -3802,18 +3821,18 @@ Nisa」：<a href="http://whc.unesco.org/en/list/1242" target="_blank" rel="noop
           </thead>
           <tbody>
             <tr class="sg"><th scope="rowgroup" colspan="4">團體飯店（旅行社代訂）</th></tr>
-            <tr><th scope="row">Premiere<b class="cardpay">可刷卡</b><span class="meta">Tashkent・12/21・1 晚・無另計稅費</span></th><td class="n">$40</td><td class="n">$28</td><td class="n c-sum">$96</td></tr>
-            <tr><th scope="row">Registon Saroy<b class="maybe">刷卡不穩・備現金</b><span class="meta">Samarkand・12/22–24・2 晚・每人含稅 7</span></th><td class="n">$54</td><td class="n">$51</td><td class="n c-sum">$156</td></tr>
-            <tr><th scope="row">Riad Nur<b class="cash">只收現金</b><span class="meta">Nurata・12/24–25・1 晚・每人含稅 2</span></th><td class="n">$30</td><td class="n">$24</td><td class="n c-sum">$78</td></tr>
-            <tr><th scope="row">Eshoni PIR<b class="maybe">可刷卡・可能加收 2%</b><span class="meta">Bukhara・12/25–27・2 晚・每人含稅 12</span></th><td class="n">$77</td><td class="n">$45</td><td class="n c-sum">$167</td></tr>
-            <tr><th scope="row">Art House<b class="cash">只收現金</b><span class="meta">Khiva・12/27–28・1 晚・每人含稅 2</span></th><td class="n">$42</td><td class="n">$29</td><td class="n c-sum">$100</td></tr>
-            <tr><th scope="row">Jipek Joli Inn<b class="cardpay">可刷卡</b><span class="meta">Nukus・12/28–30・2 晚・每人含稅 7</span></th><td class="n">$75</td><td class="n">$58</td><td class="n c-sum">$191</td></tr>
-            <tr><th scope="row">MIMFRI<b class="maybe">刷卡未確認・備現金</b><span class="meta">Tashkent・12/30–31・1 晚・每人含稅 2</span></th><td class="n na">未住</td><td class="n">$24</td><td class="n c-sum">$48</td></tr>
+            <tr><th scope="row"><input type="checkbox" class="paidchk" data-paid="hotel-Premiere" aria-label="Premiere 已付">Premiere<b class="cardpay">可刷卡</b><span class="meta">Tashkent・12/21・1 晚・無另計稅費</span></th><td class="n">$40</td><td class="n">$28</td><td class="n c-sum">$96</td></tr>
+            <tr><th scope="row"><input type="checkbox" class="paidchk" data-paid="hotel-Registon Saroy" aria-label="Registon Saroy 已付">Registon Saroy<b class="maybe">刷卡不穩・備現金</b><span class="meta">Samarkand・12/22–24・2 晚・每人含稅 7</span></th><td class="n">$54</td><td class="n">$51</td><td class="n c-sum">$156</td></tr>
+            <tr><th scope="row"><input type="checkbox" class="paidchk" data-paid="hotel-Riad Nur" aria-label="Riad Nur 已付">Riad Nur<b class="cash">只收現金</b><span class="meta">Nurata・12/24–25・1 晚・每人含稅 2</span></th><td class="n">$30</td><td class="n">$24</td><td class="n c-sum">$78</td></tr>
+            <tr><th scope="row"><input type="checkbox" class="paidchk" data-paid="hotel-Eshoni PIR" aria-label="Eshoni PIR 已付">Eshoni PIR<b class="maybe">可刷卡・可能加收 2%</b><span class="meta">Bukhara・12/25–27・2 晚・每人含稅 12</span></th><td class="n">$77</td><td class="n">$45</td><td class="n c-sum">$167</td></tr>
+            <tr><th scope="row"><input type="checkbox" class="paidchk" data-paid="hotel-Art House" aria-label="Art House 已付">Art House<b class="cash">只收現金</b><span class="meta">Khiva・12/27–28・1 晚・每人含稅 2</span></th><td class="n">$42</td><td class="n">$29</td><td class="n c-sum">$100</td></tr>
+            <tr><th scope="row"><input type="checkbox" class="paidchk" data-paid="hotel-Jipek Joli Inn" aria-label="Jipek Joli Inn 已付">Jipek Joli Inn<b class="cardpay">可刷卡</b><span class="meta">Nukus・12/28–30・2 晚・每人含稅 7</span></th><td class="n">$75</td><td class="n">$58</td><td class="n c-sum">$191</td></tr>
+            <tr><th scope="row"><input type="checkbox" class="paidchk" data-paid="hotel-MIMFRI" aria-label="MIMFRI 已付">MIMFRI<b class="maybe">刷卡未確認・備現金</b><span class="meta">Tashkent・12/30–31・1 晚・每人含稅 2</span></th><td class="n na">未住</td><td class="n">$24</td><td class="n c-sum">$48</td></tr>
             <tr class="sub"><th scope="row">團體小計</th><td class="n">$318</td><td class="n">$259</td><td class="n c-sum">$836</td></tr>
           </tbody>
           <tbody>
             <tr class="sg own"><th scope="rowgroup" colspan="4">Leo 自訂</th></tr>
-            <tr class="own-row"><th scope="row">Sarzamin Guest House<b class="cardpay">可刷卡</b><span class="meta">Khiva・12/30–1/1・2 晚</span></th><td class="n">$29</td><td class="n na">未住</td><td class="n c-sum">$29</td></tr>
+            <tr class="own-row"><th scope="row"><input type="checkbox" class="paidchk" data-paid="hotel-Sarzamin" aria-label="Sarzamin 已付">Sarzamin Guest House<b class="cardpay">可刷卡</b><span class="meta">Khiva・12/30–1/1・2 晚</span></th><td class="n">$29</td><td class="n na">未住</td><td class="n c-sum">$29</td></tr>
           </tbody>
           <tfoot>
             <tr class="tot"><th scope="row">現場付合計</th><td class="n">$347</td><td class="n">$259</td><td class="n c-sum">$865</td></tr>
@@ -6231,6 +6250,20 @@ document.addEventListener('visibilitychange', function(){ if (!document.hidden) 
   });
   window.__onSharedRender = syncDash;
   syncDash();
+})();
+
+(function(){
+  var who=''; try{ who=localStorage.getItem('silkroad-who')||''; }catch(e){}
+  document.querySelectorAll('.cashplan .cp').forEach(function(c){ if(c.dataset.who===who) c.classList.add('me'); });
+  var paid={}; try{ paid=JSON.parse(localStorage.getItem('paidDone')||'{}'); }catch(e){}
+  document.querySelectorAll('.paidchk').forEach(function(cb){
+    var k=cb.dataset.paid; cb.checked=!!paid[k];
+    var tr=cb.closest('tr'); if(tr) tr.classList.toggle('paid-done',cb.checked);
+    cb.addEventListener('change',function(){
+      paid[k]=cb.checked; try{ localStorage.setItem('paidDone',JSON.stringify(paid)); }catch(e){}
+      if(tr) tr.classList.toggle('paid-done',cb.checked);
+    });
+  });
 })();
 </script>
 </body>
