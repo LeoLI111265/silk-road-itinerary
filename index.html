@@ -496,6 +496,17 @@ body.show-hidden .checklist li.is-hidden{display:block;opacity:.55}
 .progress{flex:1;min-width:180px;height:8px;border-radius:var(--r-pill);background:var(--paper-3);overflow:hidden;box-shadow:inset 0 1px 2px rgba(40,28,18,.1)}
 .progress span{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--turq),var(--turq-2));transition:width .6s var(--ease)}
 .progress-text{font-family:var(--num);font-size:1.15rem;font-weight:600;color:var(--turq);min-width:7.5em;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1}
+.pack-search{display:grid;gap:10px}
+.pack-search-row{display:flex;gap:10px;align-items:center}
+.pack-search-row input{flex:1;min-width:0;padding:11px 14px;border:1px solid var(--hair);border-radius:var(--r-pill);background:var(--card);color:var(--ink);font:inherit;font-size:1rem}
+.pack-search-row input:focus{outline:2px solid var(--turq-2);outline-offset:1px;border-color:var(--turq)}
+.pack-suggest{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pack-suggest span{font-size:.85rem;color:var(--ink-soft)}
+.pack-suggest button{border:1px solid var(--hair);background:var(--paper-2,var(--card));color:var(--ink);border-radius:var(--r-pill);padding:5px 12px;font:inherit;font-size:.9rem;cursor:pointer}
+.pack-suggest button:hover{background:var(--turq-pale)}
+.pack-search-note{font-size:.9rem;color:var(--ink-soft)}
+.checklist li.search-off{display:none}
+.rem-grid .card.search-empty{display:none}
 .mini-count{font-family:var(--num);font-size:1rem;color:var(--ink-soft);font-weight:500;margin-left:auto;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1;letter-spacing:.04em}
 
 /* ---------- Tools ---------- */
@@ -3712,6 +3723,15 @@ Nisa」：<a href="http://whc.unesco.org/en/list/1242" target="_blank" rel="noop
         <button class="btn small terra no-print" type="button" id="resetChecks" aria-label="重設所有打包清單勾選">重設</button>
         <button class="btn small no-print" type="button" id="toggleHidden" hidden>顯示已隱藏</button>
       </div>
+      <div class="pack-search no-print">
+        <div class="pack-search-row">
+          <input type="search" id="packSearch" list="packSuggestList" placeholder="搜尋打包項目，例如：護照、充電、藥" aria-label="搜尋打包清單項目" autocomplete="off">
+          <button class="btn small" type="button" id="packSearchClear" hidden>清除</button>
+        </div>
+        <datalist id="packSuggestList"></datalist>
+        <div class="pack-suggest" id="packSuggest"><span>常用搜尋：</span></div>
+        <div class="pack-search-note" id="packSearchNote" aria-live="polite" hidden></div>
+      </div>
     </div>
 
     <div class="rem-grid" id="packCats"></div>
@@ -4567,10 +4587,11 @@ var PACK_CATS = [
    '免洗內褲（長途移動日用）']},
  {t:'鞋襪', icon:'i-flag', items:[
    '防滑防水保暖鞋（穿合腳的舊鞋，雪地不打滑）',
-   '室內拖鞋（蒙古包與飯店用）',
+   '室內拖鞋',
    '備用鞋墊']},
  {t:'盥洗與保養', icon:'i-sun', items:[
    '牙刷、牙膏',
+   '指甲刀',
    '洗髮精與沐浴乳（旅行瓶分裝）',
    '保濕面霜與護手霜（當地很乾燥）',
    '護唇膏',
@@ -4604,7 +4625,7 @@ var PACK_CATS = [
    '讀卡機與行動硬碟（照片備份）',
    'CPL 與 ND 濾鏡',
    '快門線或遙控器（夜景與星空）',
-   '相機防潮袋（蒙古包溫差大）',
+   '相機防潮袋',
    '鏡頭紙與備用電池充電器']},
  {t:'女性用品', icon:'i-diamond', items:[
    '生理用品（衛生棉／棉條，帶足量）',
@@ -5176,8 +5197,16 @@ function migratePackKeys(){
   saveState(remap(loadState())); saveHidden(remap(loadHidden()));
   try { localStorage.setItem('silkroad-pack-mig1', '1'); } catch(e) {}
 }
+function migratePackRenames(){
+  try { if (localStorage.getItem('silkroad-pack-mig2')) return; } catch(e) { return; }
+  var renames = [['室內拖鞋（蒙古包與飯店用）','室內拖鞋'], ['相機防潮袋（蒙古包溫差大）','相機防潮袋']];
+  function remap(obj){ var out = {}; Object.keys(obj || {}).forEach(function(k){ out[k] = obj[k]; });
+    renames.forEach(function(r){ var o = packId(r[0]), n = packId(r[1]); if (o in out) { out[n] = out[o]; delete out[o]; } }); return out; }
+  saveState(remap(loadState())); saveHidden(remap(loadHidden()));
+  try { localStorage.setItem('silkroad-pack-mig2', '1'); } catch(e) {}
+}
 function renderChecklist(){
-  migratePackKeys();
+  migratePackKeys(); migratePackRenames();
   var st = loadState();
   $('#packCats').innerHTML = PACK_CATS.map(function(cat, ci){
     var items = cat.items.map(function(txt, i){
@@ -5214,6 +5243,40 @@ $('#resetChecks').addEventListener('click', function(){
   if (!confirm('確定要清除所有勾選嗎？')) return;
   saveState({}); $$('[data-ck]').forEach(function(c){ c.checked = false; }); updateProgress();
 });
+/* Packing search with suggestions */
+(function(){
+  var input = $('#packSearch'); if (!input) return;
+  var clearBtn = $('#packSearchClear'), note = $('#packSearchNote');
+  var allItems = [];
+  PACK_CATS.forEach(function(cat){ cat.items.forEach(function(txt){ allItems.push(txt); }); });
+  $('#packSuggestList').innerHTML = allItems.map(function(t){ return '<option value="' + esc(t) + '">'; }).join('');
+  var chips = ['護照','充電','藥','暖暖包','指甲刀','行動電源','台胞證','現金'];
+  var sug = $('#packSuggest');
+  chips.forEach(function(w){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = w;
+    b.addEventListener('click', function(){ input.value = w; applySearch(); input.focus(); });
+    sug.appendChild(b);
+  });
+  function applySearch(){
+    var q = input.value.trim().toLowerCase();
+    clearBtn.hidden = !q;
+    var shown = 0;
+    $$('#packCats .card').forEach(function(card){
+      var any = false;
+      card.querySelectorAll('[data-item]').forEach(function(li){
+        var hit = !q || li.textContent.toLowerCase().indexOf(q) !== -1;
+        li.classList.toggle('search-off', !hit);
+        if (hit) { any = true; shown++; }
+      });
+      card.classList.toggle('search-empty', !any);
+    });
+    if (!q) { note.hidden = true; note.textContent = ''; return; }
+    note.hidden = false;
+    note.textContent = shown ? '找到 ' + shown + ' 項，點清除回到全部清單。' : '沒有符合「' + input.value.trim() + '」的項目，換個關鍵字試試。';
+  }
+  input.addEventListener('input', applySearch);
+  clearBtn.addEventListener('click', function(){ input.value = ''; applySearch(); input.focus(); });
+})();
 
 /* ================= Live FX rates (USD base) ================= */
 (function(){
