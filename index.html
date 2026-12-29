@@ -5028,7 +5028,7 @@ function bindNav(){
     var tg = e.target.closest('.card-toggle');
     if (tg) { var card = tg.closest('.card'); setExpanded(card, tg.getAttribute('aria-expanded') !== 'true'); return; }
     var sp = e.target.closest('.spots-toggle');
-    if (sp) { var panel = sp.parentElement.querySelector('.spots'); var open = panel.classList.toggle('open'); sp.setAttribute('aria-expanded', open ? 'true' : 'false'); sp.classList.toggle('open', open); if (open) panel.querySelectorAll('img[data-src]').forEach(function(im){ im.src = im.dataset.src; im.removeAttribute('data-src'); }); return; }
+    if (sp) { var panel = sp.parentElement.querySelector('.spots'); var open = panel.classList.toggle('open'); sp.setAttribute('aria-expanded', open ? 'true' : 'false'); sp.classList.toggle('open', open); if (open) { panel.querySelectorAll('img[data-src]').forEach(function(im){ im.src = im.dataset.src; im.removeAttribute('data-src'); }); var toTop = function(){ var y = sp.getBoundingClientRect().top + window.scrollY - ((document.querySelector('.tabs-wrap')||{}).offsetHeight || 0) - 12; window.scrollTo({top: Math.max(0, y), behavior: 'smooth'}); }; requestAnimationFrame(toTop); setTimeout(toTop, 480); } return; }
     var ex = e.target.closest('[data-expand]');
     if (ex) { $$('.card.day', document.getElementById(ex.dataset.expand)).forEach(function(c){ setExpanded(c, true); }); return; }
     var co = e.target.closest('[data-collapse]');
