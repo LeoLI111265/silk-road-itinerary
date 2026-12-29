@@ -145,6 +145,11 @@ svg.ico{width:1.1em;height:1.1em;vertical-align:-.18em;flex:none}
 .cashplan .cp ul{margin:0;padding-left:16px;font-size:.82rem;line-height:1.65;color:var(--ink-2)}
 .cashplan .cp .est{border-bottom:1px dashed rgba(150,115,40,.7)}
 @media(max-width:640px){.cashplan{grid-template-columns:1fr}}
+.paymethod{display:flex;align-items:center;gap:14px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--hair);font-size:.88rem}
+.paymethod .pm-label{color:var(--ink-soft);letter-spacing:.06em}
+.paymethod label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:6px 12px;border:1px solid var(--hair-strong);border-radius:var(--r-pill);background:var(--card)}
+.paymethod label:has(input:checked){border-color:rgba(61,107,76,.55);background:rgba(70,110,80,.1);font-weight:600}
+.paymethod input{width:18px;height:18px;accent-color:#3d6b4c;margin:0}
 .paidchk{width:18px;height:18px;accent-color:#3d6b4c;vertical-align:-3px;margin-right:6px}
 tr.paid-done th,tr.paid-done td{opacity:.45;text-decoration:line-through}
 .split .cardpay{display:inline-block;margin-left:6px;padding:0 6px;border-radius:var(--r-pill);border:1px solid rgba(70,110,80,.3);background:rgba(70,110,80,.08);color:#3d6b4c;font-size:.66rem;font-weight:600;letter-spacing:.08em;line-height:1.6;vertical-align:1px}
@@ -4693,6 +4698,30 @@ function applyHotelStates(){
   });
 }
 
+
+function initPayMethod(){
+  var KEY='silkroad-paymethod-v1', saved={};
+  try{ saved=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){}
+  $$('.hotel').forEach(function(card){
+    var body=card.querySelector('.hotel-body'); if(!body||body.querySelector('.paymethod')) return;
+    var id=card.id||card.querySelector('.hotel-name').textContent.trim();
+    var div=document.createElement('div'); div.className='paymethod';
+    div.innerHTML='<span class="pm-label">付款方式</span>'+
+      '<label><input type="checkbox" data-pm="card">刷卡</label>'+
+      '<label><input type="checkbox" data-pm="cash">付現</label>';
+    var actions=body.querySelector('.card-actions');
+    if(actions) body.insertBefore(div,actions); else body.appendChild(div);
+    div.querySelectorAll('input').forEach(function(inp){
+      inp.checked = saved[id]===inp.dataset.pm;
+      inp.addEventListener('change',function(){
+        if(inp.checked){ div.querySelectorAll('input').forEach(function(o){ if(o!==inp) o.checked=false; }); saved[id]=inp.dataset.pm; }
+        else delete saved[id];
+        try{ localStorage.setItem(KEY,JSON.stringify(saved)); }catch(e){}
+      });
+    });
+  });
+}
+
 function renderAll(){
   $('#overviewTable tbody').innerHTML = tableRows(DAYS, 'day-');
   $('#tmTable tbody').innerHTML = tableRows(TM, 'tm-');
@@ -5364,6 +5393,7 @@ window.addEventListener('resize', function(){
 });
 setNavH();
 renderAll();
+initPayMethod();
 renderChecklist();
 var fromHash = bindNav();
 var t = applyToday();
